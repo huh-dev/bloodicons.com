@@ -126,53 +126,6 @@ Hide an icon that stands beside a word. When a button has only an icon, name the
 <button aria-label="Search"><span class="icon" aria-hidden="true">…</span></button>
 ```
 
-## Run it locally
-
-You need [Blood](https://blood-lang.org) 0.0.26.
-
-```sh
-git clone https://github.com/huh-dev/bloodicons.com.git
-cd bloodicons.com
-blood run serve.main
-```
-
-The site is now at [localhost:4321](http://localhost:4321). After a change, build and check it:
-
-```sh
-blood run build.main             # write dist/, lib/bloodicons.blood and the pages in site/
-blood run build.main -- --check  # fail if any of them is out of date
-blood check && blood test && blood lint
-```
-
-| | |
-| --- | --- |
-| [`icons`](icons) | The drawings, and `icons.json` with their names, groups and search words |
-| [`build`](build) | What makes the rest from them, and the text of the pages: `page.html` is the front page with the header and footer of all three, `docs.html` and `about.html` the other two |
-| [`site`](site) | The styles and scripts of the site, and its built pages |
-| [`serve`](serve) | Shows the site and counts its visits |
-| [`lib`](lib), [`dist`](dist) | The Blood package, and what goes to npm |
-
-Do not edit `dist`, `lib/bloodicons.blood` or an `index.html` in `site`. They are built, and committed so that using the icons does not need Blood.
-
-### Hosting
-
-`site` is plain files, so any static host will do. Only the sign with the visits on the about page needs more, and without it the sign stays hidden. To have it, run `serve.main` behind a server that has the certificate, sends on all requests and sets `X-Real-IP`. It keeps only a total, in `visits.txt` or in the file that `VISITS` names. Keep that file when you deploy.
-
-## Contributing
-
-**Is an icon missing?** [Request it](https://github.com/huh-dev/bloodicons.com/issues/new), or add it yourself.
-
-**Found a bug?** [Open an issue](https://github.com/huh-dev/bloodicons.com/issues) with the icon, the format you use and what it looks like.
-
-### Add an icon
-
-1. **Draw it.** Copy a file in `icons`, rename it and draw between the first and last line. An icon is a solid shape on a 24 by 24 grid, with the details cut out and nothing in the outer unit.
-2. **Let it bleed.** The blood is one path with `class="drop" fill="currentColor"`, on a line of its own and before the rest.
-3. **List it.** Add its name, group and search words to `icons/icons.json`. The gallery follows that order. `hang` is where the site hangs other blood: `[left, right, top, edge]`, where `top` is hidden behind the icon and `edge` is where the blood leaves it.
-4. **Build it** with `blood run build.main`, and run the checks above.
-
-The build shortens the paths, so draw them as you like. It refuses an icon that is empty, uses its own colours or reaches into the outer unit of the grid.
-
 ## License
 
 [MIT](LICENSE). The logos in the group Brands are not covered by it: they belong to their owners, who have their own rules for using them. The fonts of the site, Anton and OpenMono, have [their licences](site/fonts) beside them.
