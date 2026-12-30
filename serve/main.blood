@@ -1,0 +1,125 @@
+/// Shows the site and counts its visits. Run it from the root of the repository. It only answers this computer, so on a
+/// server it goes behind one that has the certificate and sends `X-Real-IP`.
+///
+/// Files are read again for every request, so an edit shows after a reload. A new file needs a restart.
+namespace serve
+
+priv const DEFAULT_PORT: u16 = 4321
+/// Where the total is, unless `VISITS` says otherwise. It is not in `site/`, so it is not served.
+priv const DEFAULT_VISITS: str = "visits.txt"
+
+/// The files have their place in the list as route.
+priv const ROUTE_TOTAL: u32 = 1000000
+priv const ROUTE_VISIT: u32 = 1000001
+
+@derive(std.Json, Copy)
+struct Total { total: u64 }
+
+/// The files in `dir`, two levels deep, as paths below it.
+fn find_files(dir: str) -> Vec<str> needs { std.sys.Fs } fails { std.sys.IoError } {
+    let out: Vec<str> = []
+    for entry in std.sys.Fs.list(dir)? {
+        if entry.name.starts_with(".") { continue }
+        if content_type(entry.name) is .Some(_) { out.push(entry.name.clone()) }
+    }
+    for page in ["docs", "about"] { out.push("$page/index.html") }
+    for entry in std.sys.Fs.list("$dir/fonts")? {
+        if entry.name.ends_with(".woff2") { out.push("fonts/${entry.name}") }
+    }
+    out
+}
+
+fn content_type(name: str) -> Option<str> {
+    let types: Vec<(str, str)> = [
+        (".html", "text/html; charset=utf-8"),
+        (".css", "text/css; charset=utf-8"),
+        (".js", "text/javascript; charset=utf-8"),
+        (".svg", "image/svg+xml"),
+        (".png", "image/png"),
+        (".jpg", "image/jpeg"),
+        (".woff2", "font/woff2"),
+    ]
+    for t in types {
+        if name.ends_with(t.0) { return .Some(t.1.clone()) }
+    }
+    .None
+}
+
+/// Counts who asks for a page, if that is an agent. A person is counted by the script on the page. The page is sent also when the total cannot be written.
+fn note_agent(req: http.Request) needs { Visits } {
+    let name = req.header("User-Agent") ?? ""
+    if visitor(name) == .Agent { Visits.agent("${req.header("X-Real-IP") ?? ""} $name") ?? () }
+}
+
+/// The page of a person says there is a visit. Only our own pages may, and only browsers send `Sec-Fetch-Site`.
+fn note_person(req: http.Request) -> u16 needs { Visits } {
+    if req.header("Sec-Fetch-Site") != .Some("same-origin") { return 403 }
+    if visitor(req.header("User-Agent") ?? "") != .Person { return 200 }
+    try { Visits.person()?; 200 } catch { std.sys.IoError { .. } => 500 }
+}
+
+/// Only the files found at the start have a route, so no request can reach another file.
+layer App.Gallery(dir: str, files: Vec<str>): http.App needs { std.sys.Fs, Visits } {
+    fn routes(mut b: http.RouterBuilder) fails { http.RouteConflict } {
+        for i in 0..files.len() {
+            b.add(.Get, "/${files[i].replace("index.html", "")}", i.to_u32())?
+        }
+        b.add(.Get, "/api/visits", ROUTE_TOTAL)?
+        b.add(.Post, "/api/visits", ROUTE_VISIT)?
+    }
+
+    fn handle(mut req: http.Request) -> http.Response {
+        if http.unmatched_response(req) is .Some(answer) { return answer }
+        if req.route_id >= ROUTE_TOTAL {
+            let status: u16 = if req.route_id == ROUTE_VISIT { note_person(req) } else { 200 }
+            if status != 200 { return http.Response.status(status) }
+            return http.Response.json(200, Total { total: Visits.total() }).with_header("Cache-Control", "no-store")
+        }
+        let name = files[req.route_id.to_u64()]
+        if name.ends_with(".html") { note_agent(req) }
+        try {
+            let bytes = std.sys.Fs.read("$dir/$name")?
+            http.Response.bytes(200, bytes).with_content_type(content_type(name) ?? "application/octet-stream").with_header("Cache-Control", "no-cache")
+        } catch { std.sys.IoError { .. } => http.Response.text(404, "$name is gone. Restart the server if you renamed it.") }
+    }
+}
+
+fn port_from(value: Option<str>) -> u16 fails { std.Malformed, std.Overflow } {
+    let .Some(text) = value else { return DEFAULT_PORT }
+    let port = std.num.parse_u64(text)?
+    if port == 0 || port > 65535 { fail std.Overflow {} }
+    port.to_u16()
+}
+
+pub fn main() -> u8 {
+    provide { std.sys.Host } {
+        try {
+            let port = port_from(std.sys.Env.var("PORT"))?
+            let files = find_files("site")?
+            let visits = std.sys.Env.var("VISITS") ?? DEFAULT_VISITS
+            let total = load_total(visits)?
+            let listener = http.listen_on(http.LOOPBACK, port)?
+            defer { std.sys.Net.close(move listener) ?? () }
+            let signals = std.sys.Signals.open([.Int, .Term])?
+            defer signals.close() ?? ()
+            provide { Visits.File(visits, total), App.Gallery("site", files) } {
+                std.sys.Stdio.eprintln("bloodicons  http://localhost:$port   (Ctrl+C stops it)")
+                http.serve_on_signals(listener, signals, http.ServeOptions {}, { _ => .Continue })?
+            }
+            0
+        } catch {
+            std.sys.IoError { path, kind } => {
+                std.sys.Stdio.eprintln("could not start: $kind $path (run it from the root of the repository; set PORT if $DEFAULT_PORT is taken)")
+                1
+            }
+            std.Malformed { .. } | std.Overflow { .. } => {
+                std.sys.Stdio.eprintln("PORT must be 1 to 65535, and the file with the visits must hold one number")
+                1
+            }
+            _clash => {
+                std.sys.Stdio.eprintln("could not start: two files in site/ have the same address")
+                1
+            }
+        }
+    }
+}
