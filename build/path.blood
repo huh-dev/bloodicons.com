@@ -1,0 +1,167 @@
+/// Path data in as few letters as possible. Every shape is written many times, so each letter counts.
+namespace build
+
+/// How many numbers each command takes. Zero is a letter that is not a command.
+priv fn takes(command: u8) -> u64 {
+    match command {
+        77 | 76 | 84 => 2,
+        72 | 86 => 1,
+        67 => 6,
+        83 | 81 => 4,
+        65 => 7,
+        _ => 0,
+    }
+}
+
+/// A number in hundredths, as short as it can be: `0.50` is `.5`.
+priv fn short(hundredths: i64) -> str {
+    let size = if hundredths < 0 { -hundredths } else { hundredths }
+    let whole = size / 100
+    let part = size % 100
+    let sign = if hundredths < 0 { "-" } else { "" }
+    let front = if whole == 0 && part != 0 { "" } else { "$whole" }
+    let back = if part == 0 { "" } else if part % 10 == 0 { ".${part / 10}" } else if part < 10 { ".0$part" } else { ".$part" }
+    "$sign$front$back"
+}
+
+/// Numbers after each other, with a space only where they would run together. `open` is what comes before them.
+priv fn run_on(numbers: [i64], open: str) -> str {
+    let out = ""
+    let before = open.clone()
+    for n in numbers {
+        let text = short(n)
+        if !before.is_empty() && !text.starts_with("-") && !(text.starts_with(".") && before.contains(".")) { out.push(" ") }
+        out.push(text)
+        before = text
+    }
+    out
+}
+
+/// Every number in `d` from `at`, up to the next command, in hundredths, and where that command is.
+priv fn numbers_from(d: str, from: u64) -> (Vec<i64>, u64) fails { std.Malformed } {
+    let out: Vec<i64> = []
+    let at = from
+    while at < d.len() {
+        let c = d.byte(at)
+        if c == 32 || c == 44 {
+            at += 1
+            continue
+        }
+        if !((c >= 48 && c <= 57) || c == 45 || c == 46) { break }
+        let start = at
+        let dot = c == 46
+        at += 1
+        while at < d.len() {
+            let next = d.byte(at)
+            if next == 46 && !dot { dot = true } else if next < 48 || next > 57 { break }
+            at += 1
+        }
+        let value = std.num.parse_f64(d[start..at].clone())? * 100.0
+        out.push(if value < 0.0 { -((0.5 - value).to_i64()) } else { (value + 0.5).to_i64() })
+    }
+    (out, at)
+}
+
+/// The same path in fewer letters, exact to a hundredth of a unit. Each part is written from the corner of the grid or from
+/// where the pen is, whichever is shorter.
+fn tight(d: str) -> str fails { std.Malformed } {
+    let out = ""
+    let last = ""
+    let before = ""
+    let x: i64 = 0
+    let y: i64 = 0
+    let start_x: i64 = 0
+    let start_y: i64 = 0
+    let at: u64 = 0
+    while at < d.len() {
+        let letter = d.byte(at)
+        if letter == 32 {
+            at += 1
+            continue
+        }
+        let own = letter >= 97
+        let command = if own { letter - 32 } else { letter }
+        if command == 90 {
+            out.push("Z")
+            last = "Z"
+            before = ""
+            x = start_x
+            y = start_y
+            at += 1
+            continue
+        }
+        let many = takes(command)
+        let read = numbers_from(d, at + 1)?
+        let all = read.0
+        if many == 0 || all.is_empty() || all.len() % many != 0 { fail std.Malformed { at } }
+        at = read.1
+        let closes = at < d.len() && (d.byte(at) == 90 || d.byte(at) == 122)
+        let i: u64 = 0
+        while i < all.len() {
+            let part = all.slice(i, i + many)
+            let kind = if command == 77 && i > 0 { 76 } else { command }
+            i += many
+            // Where each number is measured from: across, down, or neither for the radii and flags of an arc.
+            let from: Vec<i64> = []
+            for n in 0..many {
+                from.push(if kind == 65 && n < 5 { 0 } else if kind == 86 || (kind == 65 && n == 6) || (kind != 65 && n % 2 == 1) { y } else { x })
+            }
+            let there = [part[n] + (if own { from[n] } else { 0 }) for n in 0..many]
+            let to_x = if kind == 86 { x } else if kind == 72 { there[0] } else { there[many - 2] }
+            let to_y = if kind == 72 { y } else { there[many - 1] }
+            let line = kind == 76 || kind == 72 || kind == 86
+            // A line to nowhere, or one that Z draws anyway.
+            if line && ((to_x == x && to_y == y) || (closes && i == all.len() && to_x == start_x && to_y == start_y)) { continue }
+            let wide = kind
+            if line { wide = if to_y == y { 72 } else if to_x == x { 86 } else { 76 } }
+            let far: Vec<i64> = []
+            let near: Vec<i64> = []
+            if wide != 86 && line { far.push(to_x); near.push(to_x - x) }
+            if wide != 72 && line { far.push(to_y); near.push(to_y - y) }
+            if !line {
+                far = there.clone()
+                near = [there[n] - from[n] for n in 0..many]
+            }
+            let best = ""
+            let best_letter = ""
+            let best_end = ""
+            for way in [false, true] {
+                // The first move is the same either way.
+                if way && out.is_empty() { continue }
+                let name = std.bytes.Bytes.new()
+                name.push_byte(if way { wide + 32 } else { wide })
+                let called = name.to_str()?
+                let values = if way { near.clone() } else { far.clone() }
+                // A letter that repeats can be left out, but after a move it would be a line.
+                let same = called == last && wide != 77
+                let text = if same { run_on(values, before) } else { "$called${run_on(values, "")}" }
+                if best.is_empty() || text.len() < best.len() {
+                    best = text
+                    best_letter = called
+                    best_end = short(values[values.len() - 1])
+                }
+            }
+            out.push(best)
+            last = best_letter
+            before = best_end
+            x = to_x
+            y = to_y
+            if kind == 77 {
+                start_x = x
+                start_y = y
+            }
+        }
+    }
+    out
+}
+
+/// The shapes of an icon, with every path in them made tight.
+fn tighten(body: str) -> str fails { std.Malformed } {
+    let parts = body.split(" d=\"")
+    let out = parts[0].clone()
+    for i in 1..parts.len() {
+        let end = parts[i].find("\"") catch { _e => fail std.Malformed { at: 0 } }
+        out.push(" d=\"${tight(parts[i][0..end].clone())?}${parts[i][end..parts[i].len()].clone()}")
+    }
+    out
+}

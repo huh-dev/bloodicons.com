@@ -1,0 +1,6 @@
+Package {
+    name: "build"
+    version: "0.1.0"
+    entry: "build.main"
+    deps: [Dep { name: "svg", source: .Blood, caps: [] }]
+}
