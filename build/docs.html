@@ -1,0 +1,211 @@
+<!doctype html>
+<!-- note -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs, bloodicons</title>
+<meta name="description" content="How to install bloodicons, put an icon on a page, colour its blood and size it. For Blood, JavaScript, a sprite and SVG files.">
+<!-- head -->
+<script src="../docs.js" defer></script>
+</head>
+<body id="top">
+<!-- header -->
+<!-- The icons on the line that are not in the set. They are the ones of bloodtrail.dev. -->
+<svg class="defs" width="0" height="0" aria-hidden="true">
+<symbol id="i-find" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8.5 1.8a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM8.5 4.6a3.7 3.7 0 1 1 0 7.4 3.7 3.7 0 0 1 0-7.4z"/><path d="M13.2 13.2 16.7 16.7" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></symbol>
+<symbol id="i-code" viewBox="0 0 20 20"><path d="M6.8 5 2.3 10l4.5 5M13.2 5l4.5 5-4.5 5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-list" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M2 3h3.2v3H2zM7.2 3H18v3H7.2zM2 8.5h3.2v3H2zM7.2 8.5H18v3H7.2zM2 14h3.2v3H2zM7.2 14H18v3H7.2z"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 20 20"><path d="M2.5 6h15M2.5 14h15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="13" cy="6" r="3"/><circle cx="7" cy="14" r="3"/></symbol>
+<symbol id="i-right" viewBox="0 0 20 20"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<div class="docs">
+<nav class="line" aria-label="Docs">
+<a class="seek" href="../#search" aria-keyshortcuts="/ Control+K Meta+K"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-find"/></svg>Search the icons<kbd aria-hidden="true">/</kbd></a>
+<ul>
+<li class="reading"><a class="past" href="#get-started"><i><svg class="ic drips" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><!-- icon start --></svg></i><span><span class="long">Get started</span><span class="short">Start</span></span></a>
+<ul>
+<li><a href="#install"><i><svg class="ic" viewBox="<!-- frame folder -->" fill="currentColor" aria-hidden="true"><!-- dry folder --></svg></i>Install</a></li>
+<li><a href="#use"><i><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-code"/></svg></i>Use an icon</a></li>
+<li><a href="#screen-readers"><i><svg class="ic" viewBox="<!-- frame person -->" fill="currentColor" aria-hidden="true"><!-- dry person --></svg></i>Screen readers</a></li>
+</ul>
+</li>
+<li><a href="#style"><i><svg class="ic drips" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><!-- icon settings --></svg></i><span><span class="long">Colour and size</span><span class="short">Style</span></span></a>
+<ul>
+<li><a href="#colour"><i><svg class="ic" viewBox="<!-- frame drop -->" fill="currentColor" aria-hidden="true"><!-- dry drop --></svg></i>Colour</a></li>
+<li><a href="#sizes"><i><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-sliders"/></svg></i>Size</a></li>
+</ul>
+</li>
+<li><a href="#reference"><i><svg class="ic drips" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><!-- icon file --></svg></i><span>Reference</span></a>
+<ul>
+<li><a href="#names"><i><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-list"/></svg></i>Names</a></li>
+<li><a href="#functions"><i><svg class="ic" viewBox="<!-- frame keys -->" fill="currentColor" aria-hidden="true"><!-- dry keys --></svg></i>Blood functions</a></li>
+</ul>
+</li>
+</ul>
+</nav>
+<main class="text" id="main" tabindex="-1">
+<h1>Docs</h1>
+<section aria-labelledby="get-started">
+<h2 id="get-started">Get started</h2>
+<p class="intro">Add the icons to your project and put one on a page.<span class="live"> Pick a format and an icon, and the code on this page follows.</span></p>
+<!-- The format picked here decides which data-for below is shown. The rules are in pages.css. -->
+<div class="asks">
+<span id="your-format">Your format</span>
+<div class="tabs" id="ways" role="radiogroup" aria-labelledby="your-format"><label><input type="radio" name="format" value="blood" autocomplete="off" checked>Blood</label><label><input type="radio" name="format" value="js" autocomplete="off">JavaScript</label><label><input type="radio" name="format" value="sprite" autocomplete="off">Sprite</label><label><input type="radio" name="format" value="svg" autocomplete="off">SVG file</label></div>
+<span class="live" id="your-icon">Your icon</span>
+<div class="picks live" id="picks" role="group" aria-labelledby="your-icon">
+<!-- picks -->
+</div>
+</div>
+<h3 id="install">1. Install</h3>
+<div data-for="blood">
+<p>This adds the package to your project.</p>
+<figure class="block shell"><figcaption>Terminal</figcaption><pre tabindex="0"><code>blood pkg add github:huh-dev/bloodicons.com@v0.1.0 <span class="flag">--name bloodicons</span> <span class="flag">--path lib</span></code></pre></figure>
+</div>
+<div data-for="js">
+<p>Icons you do not import are left out of your bundle.</p>
+<div class="tabs with live" role="group" aria-label="Package manager"><button type="button" data-with="npm" aria-pressed="true">npm</button><button type="button" data-with="pnpm" aria-pressed="false">pnpm</button><button type="button" data-with="yarn" aria-pressed="false">yarn</button><button type="button" data-with="bun" aria-pressed="false">bun</button></div>
+<figure class="block shell"><figcaption>Terminal</figcaption><pre tabindex="0"><code><span data-install="bloodicons">npm install bloodicons</span></code></pre></figure>
+</div>
+<div data-for="sprite">
+<p>One file with every icon in it. Copy it to the folder your site serves files from.</p>
+<div class="tabs with live" role="group" aria-label="Package manager"><button type="button" data-with="npm" aria-pressed="true">npm</button><button type="button" data-with="pnpm" aria-pressed="false">pnpm</button><button type="button" data-with="yarn" aria-pressed="false">yarn</button><button type="button" data-with="bun" aria-pressed="false">bun</button></div>
+<figure class="block shell"><figcaption>Terminal</figcaption><pre tabindex="0"><code><span data-install="bloodicons">npm install bloodicons</span>
+cp node_modules/bloodicons/dist/sprite.svg public/</code></pre></figure>
+</div>
+<div data-for="svg">
+<p>One file for each icon. You can also download a single one when you open it in <a href="../">the gallery</a>.</p>
+<div class="tabs with live" role="group" aria-label="Package manager"><button type="button" data-with="npm" aria-pressed="true">npm</button><button type="button" data-with="pnpm" aria-pressed="false">pnpm</button><button type="button" data-with="yarn" aria-pressed="false">yarn</button><button type="button" data-with="bun" aria-pressed="false">bun</button></div>
+<figure class="block shell"><figcaption>Terminal</figcaption><pre tabindex="0"><code><span data-install="bloodicons">npm install bloodicons</span>
+cp node_modules/bloodicons/dist/svg/<mark data-is="name">arena</mark>.svg public/</code></pre></figure>
+</div>
+<h3 id="use">2. Use an icon</h3>
+<div data-for="blood">
+<p>Every icon is a value of <code>Icon</code>. Call <code>svg()</code> to get it as text.</p>
+<figure class="block"><figcaption>Blood</figcaption><pre tabindex="0"><code>let html = bloodicons.Icon.<mark data-is="pascal">Arena</mark>.svg()</code></pre></figure>
+</div>
+<div data-for="js">
+<p>Every icon is a string of SVG, so it works in any framework.</p>
+<figure class="block"><figcaption>JavaScript</figcaption><pre tabindex="0"><code>import { icon<mark data-is="pascal">Arena</mark> } from "bloodicons";
+
+element.innerHTML = icon<mark data-is="pascal">Arena</mark>;</code></pre></figure>
+</div>
+<div data-for="sprite">
+<p>Point at the icon by its name, after the <code>#</code>.</p>
+<figure class="block"><figcaption>HTML</figcaption><pre tabindex="0"><code>&lt;svg class="icon" width="24" height="24"&gt;
+  &lt;use href=<span class="s">"/sprite.svg#<mark data-is="name">arena</mark>"</span>/&gt;
+&lt;/svg&gt;</code></pre></figure>
+</div>
+<div data-for="svg">
+<p>Use it like any other image.</p>
+<figure class="block"><figcaption>HTML</figcaption><pre tabindex="0"><code>&lt;img src=<span class="s">"/<mark data-is="name">arena</mark>.svg"</span> width="24" height="24" alt=""&gt;</code></pre></figure>
+</div>
+<h3 id="screen-readers">Screen readers</h3>
+<div data-for="blood js sprite">
+<p>Hide an icon that stands beside a word. When a button has only an icon, name the button.</p>
+<figure class="block"><figcaption>HTML</figcaption><pre tabindex="0"><code><i>&lt;!-- beside a word --&gt;</i>
+&lt;span class="icon" aria-hidden="true"&gt;…&lt;/span&gt; Search
+
+<i>&lt;!-- alone in a button --&gt;</i>
+&lt;button aria-label="Search"&gt;
+  &lt;span class="icon" aria-hidden="true"&gt;…&lt;/span&gt;
+&lt;/button&gt;</code></pre></figure>
+</div>
+<div data-for="svg">
+<p>Leave <code>alt</code> empty for an icon that stands beside a word. When a button has only an icon, say in <code>alt</code> what the button does.</p>
+<figure class="block"><figcaption>HTML</figcaption><pre tabindex="0"><code><i>&lt;!-- beside a word --&gt;</i>
+&lt;img src="/search.svg" alt=""&gt; Search
+
+<i>&lt;!-- alone in a button --&gt;</i>
+&lt;button&gt;&lt;img src="/search.svg" alt="Search"&gt;&lt;/button&gt;</code></pre></figure>
+</div>
+</section>
+<section aria-labelledby="style">
+<h2 id="style">Colour and size</h2>
+<p class="intro">Icons take the colour of your text, and are 24 by 24 until you say otherwise.</p>
+<div class="bench live" role="group" aria-label="Try a colour and a size">
+<div class="show"><svg id="shown" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><!-- icon arena --></svg></div>
+<div class="set">
+<div class="field">
+<div class="label"><label for="size">size</label><output id="size-now" for="size">48px</output></div>
+<input type="range" id="size" min="16" max="96" step="4" value="48" autocomplete="off">
+</div>
+<div class="field" role="group" aria-labelledby="blood-label">
+<div class="label"><span id="blood-label">blood</span></div>
+<div class="swatches" id="colours">
+<button type="button" class="swatch" aria-pressed="true" value="#f23652" style="--c: #f23652" aria-label="blood red" title="blood red"></button>
+<button type="button" class="swatch" aria-pressed="false" value="#f2b01e" style="--c: #f2b01e" aria-label="yellow" title="yellow"></button>
+<button type="button" class="swatch" aria-pressed="false" value="#35c26b" style="--c: #35c26b" aria-label="green" title="green"></button>
+<button type="button" class="swatch" aria-pressed="false" value="#3d9bff" style="--c: #3d9bff" aria-label="blue" title="blue"></button>
+</div>
+<p class="why" id="dry" role="status"></p>
+</div>
+</div>
+</div>
+<h3 id="colour">Colour</h3>
+<div data-for="blood js sprite">
+<p>An icon takes the text colour. So does its blood, until you set <code class="flag">--drop</code>.<span data-for="blood js"> Put both on the element around the icon.</span></p>
+<figure class="block"><figcaption>CSS</figcaption><pre tabindex="0"><code>.icon {
+  color: #ffffff;
+  --drop: <span class="s"><mark data-is="colour">#f23652</mark></span>;
+}</code></pre></figure>
+</div>
+<div data-for="svg">
+<p>The files have one colour, because an image cannot see the CSS of your page. Use one of the other formats to colour the blood.</p>
+</div>
+<p>Some icons have no blood of their own. <a href="../">The gallery</a> can put other blood on every icon, such as drips or a puddle. Copy those as SVG, since the packages only have the icons as they were drawn.</p>
+<h3 id="sizes">Size</h3>
+<div data-for="blood">
+<figure class="block"><figcaption>Blood</figcaption><pre tabindex="0"><code>let html = bloodicons.Icon.<span data-is="pascal">Arena</span>.sized(<mark data-is="size">48</mark>)</code></pre></figure>
+</div>
+<div data-for="js">
+<figure class="block"><figcaption>CSS</figcaption><pre tabindex="0"><code>.icon svg {
+  width: <mark data-is="size">48</mark>px;
+  height: <mark data-is="size">48</mark>px;
+}</code></pre></figure>
+</div>
+<div data-for="sprite">
+<figure class="block"><figcaption>HTML</figcaption><pre tabindex="0"><code>&lt;svg class="icon" width=<span class="s">"<mark data-is="size">48</mark>"</span> height=<span class="s">"<mark data-is="size">48</mark>"</span>&gt;
+  &lt;use href=<span class="s">"/sprite.svg#<span data-is="name">arena</span>"</span>/&gt;
+&lt;/svg&gt;</code></pre></figure>
+</div>
+<div data-for="svg">
+<figure class="block"><figcaption>HTML</figcaption><pre tabindex="0"><code>&lt;img src=<span class="s">"/<span data-is="name">arena</span>.svg"</span> width=<span class="s">"<mark data-is="size">48</mark>"</span> height=<span class="s">"<mark data-is="size">48</mark>"</span> alt=""&gt;</code></pre></figure>
+</div>
+</section>
+<section aria-labelledby="reference">
+<h2 id="reference">Reference</h2>
+<p class="intro">What an icon is called in each format, and everything the Blood package can do.</p>
+<h3 id="names">Names</h3>
+<p>One name, spelled the way each format needs it.</p>
+<table>
+<thead><tr><th scope="col">Where</th><th scope="col">What you write</th></tr></thead>
+<tbody>
+<tr><th scope="row">Gallery</th><td><code data-is="name">arena</code></td></tr>
+<tr><th scope="row">Blood</th><td><code>Icon.<span data-is="pascal">Arena</span></code></td></tr>
+<tr><th scope="row">JavaScript</th><td><code>icon<span data-is="pascal">Arena</span></code></td></tr>
+<tr><th scope="row">Sprite</th><td><code>sprite.svg#<span data-is="name">arena</span></code></td></tr>
+<tr><th scope="row">SVG file</th><td><code><span data-is="name">arena</span>.svg</code></td></tr>
+</tbody>
+</table>
+<h3 id="functions">Blood functions</h3>
+<table class="functions">
+<thead><tr><th scope="col">Function</th><th scope="col">What you get</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>icon.svg()</code></th><td>The whole icon, 24 by 24.</td></tr>
+<tr><th scope="row"><code>icon.sized(48)</code></th><td>The whole icon, in the size you give.</td></tr>
+<tr><th scope="row"><code>icon.body()</code></th><td>Only the shapes, to put in an <code>&lt;svg&gt;</code> of your own.</td></tr>
+<tr><th scope="row"><code>icon.name()</code></th><td>The name used in the gallery, such as <code>drop-off</code>.</td></tr>
+<tr><th scope="row"><code>Icon.by_name("arena")</code></th><td>The icon with that name, if there is one.</td></tr>
+<tr><th scope="row"><code>Icon.names()</code></th><td>Every name, in the order of the gallery.</td></tr>
+</tbody>
+</table>
+</section>
+</main>
+</div>
+<!-- footer -->
+<p class="said" id="said" role="status"></p>
+<div class="toast" id="toast" role="status"></div>
+</body>
+</html>
