@@ -173,5 +173,20 @@
   { "name": "reaper", "group": "Horror", "tags": "death grim hood scythe", "hang": [5.8, 18.2, 14.1, 15] },
   { "name": "haunted", "group": "Horror", "tags": "house mansion halloween ghost", "hang": [4.8, 19.2, 14.1, 15] },
   { "name": "castle", "group": "Horror", "tags": "fortress tower dracula crypt", "hang": [5.4, 18.6, 13.5, 14.8] },
-  { "name": "trap", "group": "Horror", "tags": "bear teeth danger jaws", "hang": [2.5, 21.5, 14.1, 15] }
+  { "name": "trap", "group": "Horror", "tags": "bear teeth danger jaws", "hang": [2.5, 21.5, 14.1, 15] },
+  { "name": "grimoire", "group": "Horror", "tags": "spell book magic dark ritual", "hang": [7.6, 17.3, 14.1, 15] },
+  { "name": "planchette", "group": "Horror", "tags": "ouija spirit board ghost", "hang": [7.3, 16.7, 12.6, 14.8] },
+  { "name": "ankh", "group": "Horror", "tags": "egypt life cross vampire", "hang": [11.1, 12.9, 18.3, 19.7] },
+  { "name": "crucifix", "group": "Horror", "tags": "cross church holy religion jesus", "hang": [10.7, 13.3, 19.1, 20] },
+  { "name": "stake", "group": "Horror", "tags": "wood vampire kill weapon", "hang": [6.7, 9.6, 16.8, 18.6] },
+  { "name": "garlic", "group": "Horror", "tags": "vampire food repel", "hang": [8, 16, 13.3, 14.7] },
+  { "name": "stitches", "group": "Horror", "tags": "wound sew scar heal", "hang": [10.8, 13.2, 12.7, 14.2] },
+  { "name": "virus", "group": "Horror", "tags": "germ bacteria disease corona", "hang": [8.3, 15.7, 11.8, 12.8] },
+  { "name": "biohazard", "group": "Horror", "tags": "danger toxic warning science", "hang": [14, 17, 13.8, 14.8] },
+  { "name": "radioactive", "group": "Horror", "tags": "nuclear danger toxic radiation", "hang": [14.2, 18.2, 11.6, 14.5] },
+  { "name": "poison", "group": "Horror", "tags": "bottle toxic danger skull", "hang": [8.1, 15.9, 14.1, 15] },
+  { "name": "heartbreak", "group": "Horror", "tags": "broken heart love sad split", "hang": [12.3, 15.6, 11.2, 14.1] },
+  { "name": "cell", "group": "Horror", "tags": "blood red biology organ", "hang": [5.3, 18.7, 12.3, 14.5] },
+  { "name": "tape", "group": "Horror", "tags": "tape crime scene murder warning", "hang": [6.7, 9.1, 11.9, 13] },
+  { "name": "outline", "group": "Horror", "tags": "chalk crime scene body murder", "hang": [14.9, 17.2, 17.4, 19.4] }
 ]
