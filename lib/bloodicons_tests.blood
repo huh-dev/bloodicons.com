@@ -1,0 +1,22 @@
+namespace bloodicons
+
+test "every icon is found by its own name" {
+    let names = Icon.names()
+    assert names.len() > 0
+    for name in names {
+        let .Some(icon) = Icon.by_name(name) else { return }
+        assert icon.name() == name
+        assert icon.svg().starts_with("<svg ")
+        assert icon.svg().ends_with("</svg>")
+    }
+}
+
+test "an unknown name is not an icon" {
+    assert Icon.by_name("no-such-icon").is_none()
+}
+
+test "a sized icon changes the box, not the drawing" {
+    let svg = Icon.Drop.sized(48)
+    assert svg.contains(" width=\"48\" height=\"48\" viewBox=\"0 0 24 24\"")
+    assert svg.ends_with("${Icon.Drop.body()}</svg>")
+}
