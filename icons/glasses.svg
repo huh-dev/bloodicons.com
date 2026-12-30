@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+  <path class="drop" fill="currentColor" d="M5.5 14.35V18.78A0.8 0.8 0 0 0 7.1 18.78V14.35ZM8.5 13.05V15.74A0.6 0.6 0 0 0 9.7 15.74V13.05ZM16.9 14.35V21.36A0.8 0.8 0 0 0 18.5 21.36V14.35ZM19.8 13.05V16.25A0.6 0.6 0 0 0 21 16.25V13.05Z"/>
+  <path fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" d="M9.91 9.88C11.16 8.84 12.84 8.84 14.09 9.88M3.84 7.79L5.72 2.35M20.16 7.79L18.28 2.35"/>
+  <path fill-rule="evenodd" d="M2.06 10.51A4.29 4.29 0 1 1 10.64 10.51 4.29 4.29 0 1 1 2.06 10.51ZM13.36 10.51A4.29 4.29 0 1 1 21.94 10.51 4.29 4.29 0 1 1 13.36 10.51ZM4.36 10.51A1.99 1.99 0 1 1 8.34 10.51 1.99 1.99 0 1 1 4.36 10.51ZM15.66 10.51A1.99 1.99 0 1 1 19.64 10.51 1.99 1.99 0 1 1 15.66 10.51Z"/>
+</svg>
