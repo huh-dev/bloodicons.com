@@ -6,6 +6,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Docs, bloodicons</title>
 <meta name="description" content="How to install bloodicons, put an icon on a page, colour its blood and size it. For Blood, JavaScript, a sprite and SVG files.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="bloodicons">
+<meta property="og:title" content="Docs, bloodicons">
+<meta property="og:description" content="How to install bloodicons, put an icon on a page, colour its blood and size it. For Blood, JavaScript, a sprite and SVG files.">
+<meta property="og:url" content="https://bloodicons.com/docs/">
+<meta property="og:image" content="https://bloodicons.com/card.png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="Bloodicons: solid icons that bleed, for Blood, JavaScript and anything that shows an SVG.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a0a0a">
 <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
 <link rel="icon" href="../favicon.svg">
@@ -13,6 +23,7 @@
 <link rel="preload" href="../fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/openmono-kinky-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../site.css">
+<link rel="alternate" type="text/plain" href="../llms.txt" title="All the icons as text, for AI agents">
 <link rel="stylesheet" href="../pages.css">
 <script src="../common.js" defer></script>
 <script src="../inner.js" defer></script>
@@ -27,13 +38,15 @@
 <path id="logo" fill-rule="evenodd" d="M32 2C14 2 4 13 4 28C4 38 8.5 44.5 16 48V56Q16 62 22 62H23.5V53.5H27.5V62H36.5V53.5H40.5V62H42Q48 62 48 56V48C55.5 44.5 60 38 60 28C60 13 50 2 32 2ZM18.97 16.08A1.21 1.21 0 0 1 21.03 16.08L28.18 28.27A9.5 9.5 0 1 1 11.82 28.27ZM42.97 16.08A1.21 1.21 0 0 1 45.03 16.08L52.18 28.27A9.5 9.5 0 1 1 35.82 28.27ZM16.1 33A3.9 3.9 0 1 0 23.9 33A3.9 3.9 0 1 0 16.1 33ZM40.1 33A3.9 3.9 0 1 0 47.9 33A3.9 3.9 0 1 0 40.1 33Z"/>
 </svg>
 <a class="skip" href="#main">Skip to the text</a>
+<!-- This early because an agent may not read as far as the footer. -->
+<a class="skip" href="../llms.txt">For AI agents: all the icons as text</a>
 <header>
 <a class="mark" id="mark" href="../" aria-label="Bloodicons, the icons"><svg viewBox="0 0 64 64" aria-hidden="true">
 <g class="spray"><path style="--a: 20deg; --far: 43px" d="M31.57 26.57A0.51 0.51 0 0 1 32.43 26.57L35.45 31.7A4 4 0 1 1 28.55 31.7Z"/><path style="--a: 68deg; --far: 40px" d="M31.67 27.92A0.38 0.38 0 0 1 32.33 27.92L34.58 31.77A3 3 0 1 1 29.42 31.77Z"/><path style="--a: 112deg; --far: 44px" d="M31.51 25.89A0.57 0.57 0 0 1 32.49 25.89L35.88 31.66A4.5 4.5 0 1 1 28.12 31.66Z"/><path style="--a: 155deg; --far: 40px" d="M31.67 27.92A0.38 0.38 0 0 1 32.33 27.92L34.58 31.77A3 3 0 1 1 29.42 31.77Z"/><path style="--a: 200deg; --far: 43px" d="M31.57 26.57A0.51 0.51 0 0 1 32.43 26.57L35.45 31.7A4 4 0 1 1 28.55 31.7Z"/><path style="--a: 245deg; --far: 41px" d="M31.67 27.92A0.38 0.38 0 0 1 32.33 27.92L34.58 31.77A3 3 0 1 1 29.42 31.77Z"/><path style="--a: 290deg; --far: 44px" d="M31.51 25.89A0.57 0.57 0 0 1 32.49 25.89L35.88 31.66A4.5 4.5 0 1 1 28.12 31.66Z"/><path style="--a: 336deg; --far: 39px" d="M31.67 27.92A0.38 0.38 0 0 1 32.33 27.92L34.58 31.77A3 3 0 1 1 29.42 31.77Z"/></g>
 <mask id="sockets" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><path fill="#fff" d="M0 0H64V64H0Z"/><g class="eyes"><g class="lid"><path d="M18.97 16.08A1.21 1.21 0 0 1 21.03 16.08L28.18 28.27A9.5 9.5 0 1 1 11.82 28.27Z"/><circle class="pupil" fill="#fff" cx="20" cy="33" r="3.9"/></g><g class="lid"><path d="M42.97 16.08A1.21 1.21 0 0 1 45.03 16.08L52.18 28.27A9.5 9.5 0 1 1 35.82 28.27Z"/><circle class="pupil" fill="#fff" cx="44" cy="33" r="3.9"/></g></g></mask>
 <g class="lean"><g class="skull"><path mask="url(#sockets)" d="M32 2C14 2 4 13 4 28C4 38 8.5 44.5 16 48V50.5H48V48C55.5 44.5 60 38 60 28C60 13 50 2 32 2Z"/><path d="M16 46V56Q16 62 22 62H23.5V53.5H27.5V62H36.5V53.5H40.5V62H42Q48 62 48 56V46Z"/></g></g>
 </svg></a>
-<nav class="switch" aria-label="Site"><a href="../">Icons</a><a href="../docs/" aria-current="page">Docs</a><a href="../about/">About</a></nav>
+<nav class="switch" aria-label="Site"><a href="../docs/" aria-current="page">Docs</a><a href="../about/">About</a></nav>
 <a class="tag" href="https://github.com/huh-dev/bloodicons.com" target="_blank" rel="noopener" aria-label="Star bloodicons on GitHub, 0 stars so far"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.6l-5.9 3.2 1.2-6.6L2.5 9.6l6.6-.9Z"/></svg><span>0</span></a>
 </header>
 <!-- The icons on the line that are not in the set. They are the ones of bloodtrail.dev. -->
@@ -214,7 +227,7 @@ element.innerHTML = icon<mark data-is="pascal">Arena</mark>;</code></pre></figur
 <div data-for="svg">
 <p>The files have one colour, because an image cannot see the CSS of your page. Use one of the other formats to colour the blood.</p>
 </div>
-<p>Some icons have no blood of their own. <a href="../">The gallery</a> can put other blood on every icon, such as drips or a puddle. Copy those as SVG, since the packages only have the icons as they were drawn.</p>
+<p>Some icons have no blood of their own. <a href="../">The gallery</a> can put other blood on every icon, such as drips or a puddle. Copy those as SVG, since the packages only have the icons as they were drawn. An icon you open there can also drip: that is one SVG with its own CSS. Paste it into the page, so that it stands still for people who ask for less motion. As an image it may keep moving.</p>
 <h3 id="sizes">Size</h3>
 <div data-for="blood">
 <figure class="block"><figcaption>Blood</figcaption><pre tabindex="0"><code>let html = bloodicons.Icon.<span data-is="pascal">Arena</span>.sized(<mark data-is="size">48</mark>)</code></pre></figure>
@@ -303,8 +316,8 @@ element.innerHTML = icon<mark data-is="pascal">Arena</mark>;</code></pre></figur
 <ul>
 <li><a href="../docs/">Docs</a></li>
 <li><a href="../about/">About</a></li>
+<li><a href="../llms.txt">For AI agents</a></li>
 <li><a href="https://github.com/huh-dev/bloodicons.com" target="_blank" rel="noopener">GitHub</a></li>
-<li><a href="https://github.com/huh-dev/bloodicons.com#add-an-icon" target="_blank" rel="noopener">Add an icon</a></li>
 <li><a href="https://github.com/huh-dev/bloodicons.com/issues/new" target="_blank" rel="noopener">Request an icon</a></li>
 </ul>
 </nav>

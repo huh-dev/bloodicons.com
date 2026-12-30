@@ -1,0 +1,589 @@
+# bloodicons
+
+> 505 solid SVG icons that bleed: each is a filled shape with blood running down from it. 24 by 24 grid, MIT licensed, no dependencies.
+
+Every icon is listed at the end of this file with its search words, so this one request is enough to find an icon.
+
+## Find and get an icon
+
+1. Search the list below for what the icon shows or means. Each line is `name: search words`. Only the names in this list exist, so do not guess one.
+2. Get the drawing from `https://bloodicons.com/svg/NAME.svg`, for example https://bloodicons.com/svg/arena.svg
+3. Paste the SVG into the page, or save it as a file.
+
+The same list as data is at https://bloodicons.com/icons.json: `name`, `group`, `tags`, `svg` (the address of the file), `js` and `blood` (what it is called in the packages). It has one icon on each line.
+
+## Use an icon
+
+A pasted SVG takes the text colour. Its blood does too, until you set `--drop`:
+
+```css
+.icon { color: #fff; --drop: #f23652; }
+```
+
+In an `<img>` an icon is black, because an image cannot see the CSS of the page.
+
+Hide an icon that stands beside a word with `aria-hidden="true"`. When a button has only an icon, give the button an `aria-label`.
+
+There are also packages, with other spellings of the name. For `drop-off`:
+
+- JavaScript: `npm install bloodicons`, then `import { iconDropOff } from "bloodicons"`. It is a string of SVG.
+- Blood: `blood pkg add github:huh-dev/bloodicons.com@v0.1.0 --name bloodicons --path lib`, then `bloodicons.Icon.DropOff.svg()`.
+
+If a package cannot be installed, it is not released yet. The SVG files always work.
+
+## More
+
+- [Docs](https://bloodicons.com/docs/): every format, colours, sizes and functions
+- [Gallery](https://bloodicons.com/): to look at the icons and change their blood
+- [Source](https://github.com/huh-dev/bloodicons.com)
+
+The icons in the group Brands are logos that belong to their owners. The MIT license does not cover them.
+
+## Icons
+
+### App
+
+- start: terminal install begin
+- recorder: record camera capture
+- player: play video replay
+- server: host storage rack
+- privacy: lock secure mask
+- overview: chart bars dashboard
+- settings: gear options
+- person: user visitor account
+- folder: directory files
+- page: file document text
+- database: postgres storage sql
+- bucket: storage s3 files
+- window: browser app site
+- report: message comment feedback
+- keys: keyboard shortcuts
+- drop: blood logo
+- check: done yes ok
+- find: search look
+- hidden: eye masked private
+- bin: delete trash remove
+- moment: flag mark
+- error: broke crash bug
+- click: pointer cursor mouse
+- send: upload up arrow
+- close: x cancel dismiss exit
+- plus: add new create box
+- minus: remove collapse box
+- cross: close cancel no box
+- add: plus new create
+- less: minus remove subtract
+- tick: check done yes ok
+- menu: hamburger navigation bars
+- more: dots ellipsis options
+- more-vertical: dots ellipsis options kebab
+- drag: grip handle reorder dots
+- grid: gallery tiles view squares
+- list: rows items view
+- columns: layout split view
+- rows: layout split view
+- dashboard: layout widgets home admin
+- panel: sidebar layout drawer
+- table: spreadsheet cells data
+- sliders: filters adjust settings controls
+- filter: funnel narrow refine
+- toggle: switch on off setting
+- fill: input form field password type
+- home: house start front
+- link: url chain connect
+- unlink: broken chain disconnect
+- external: open new tab leave
+- share: send nodes social
+- copy: duplicate clone
+- edit: pencil write change
+- compose: new write pencil post
+- download: save get arrow
+- upload: send put arrow
+- bell: notification alert remind
+- bell-off: notification mute silent
+- bookmark: save read later
+- star: favorite rate best
+- pin: push stick keep
+- tag: label price category
+- lock: secure password private closed
+- unlock: open password public
+- key: password access secret
+- login: sign in enter door
+- logout: sign out leave door
+- power: off on shut down
+- info: about details note
+- help: question support faq
+- warning: alert danger caution attention
+- ban: block forbidden stop not allowed
+- loading: spinner wait busy
+- clock: time hour watch
+- history: past recent undo time
+- calendar: date day month schedule
+- zoom-in: bigger magnify plus
+- zoom-out: smaller magnify minus
+- crop: cut trim resize
+- scan: capture frame read
+- qr: code scan square
+- target: aim goal crosshair focus
+- contrast: theme dark light
+- palette: colour theme paint art
+- brush: paint draw art
+- language: translate letter text font
+- text: type font title letter
+- mail: email letter message inbox
+- inbox: tray mail receive
+- chat: message comment talk bubble
+- chats: conversation messages talk forum
+- phone: call telephone contact
+- at: email address mention
+- hash: number channel topic tag
+- megaphone: announce news marketing loud
+- rss: feed blog subscribe
+- thumbs-up: like yes good approve
+- thumbs-down: dislike no bad reject
+- smile: happy face emoji good
+- frown: sad face emoji bad
+- nobody: person anonymous visitor hidden
+- people: users team group accounts
+- person-add: user invite new account
+- id: badge card identity profile
+- access: accessibility person a11y
+- rage: click angry frustrated pointer
+- support: lifebuoy help ring rescue
+- cookie: consent biscuit privacy
+- trend-up: growth increase chart analytics
+- trend-down: decline decrease chart analytics
+- pie: chart share analytics statistics
+- chart: line graph analytics statistics
+- bars: chart graph analytics statistics
+- slabs: server storage rack host
+- mail-open: email read letter message
+- hang-up: phone call end decline
+- board: kanban tasks columns project
+- point: finger hand tap cursor press
+
+### Horror
+
+- drops: blood rain bleed many
+- drop-off: none disabled dry bloodless
+- heart: love like favorite health
+- pulse: heartbeat activity monitor ecg
+- bag: transfusion donate donor iv
+- test: tube vial sample lab check
+- fangs: vampire teeth bite dracula
+- knife: blade cut stab weapon
+- eye: view watch visible look
+- candle: flame light ritual fire
+- coffin: dead death grave vampire delete
+- moon: dark night mode sleep
+- skull: dead death danger bone
+- ghost: spooky halloween boo spirit
+- ghost-scared: spooky halloween boo scream
+- bat: vampire halloween night fly
+- spider: insect halloween creepy web
+- web: spider cobweb halloween network
+- grave: tombstone dead death rip cemetery
+- pumpkin: halloween jack lantern autumn
+- bone: dog skeleton dead
+- axe: weapon chop cut tool
+- scythe: death reaper weapon
+- dagger: knife weapon stab blade
+- cleaver: knife butcher weapon chop
+- saw: cut tool weapon blade
+- chainsaw: weapon tool cut horror
+- guillotine: execute kill blade death
+- eyeball: eye look creepy organ nerve
+- witch: hat halloween magic
+- cauldron: witch potion brew halloween magic
+- potion: magic bottle poison flask drink
+- snake: reptile python poison animal
+- claw: scratch monster wound attack werewolf
+- mask: hockey slasher killer friday
+- scream: mask ghost face killer horror
+- devil: demon evil hell satan
+- trident: devil weapon hell fork poseidon
+- pentagram: ritual satan magic star occult
+- splatter: blood splash stain murder
+- brain: mind think smart organ zombie
+- tooth: dentist teeth health
+- hook: meat butcher hang fishing
+- chain: link iron prison bound
+- cage: prison jail trap bars
+- lantern: light lamp dark night
+- rat: mouse animal plague rodent
+- crow: raven bird omen black
+- wolf: werewolf animal howl dog
+- monster: frankenstein halloween creature
+- mummy: halloween egypt dead wrapped
+- vampire: dracula halloween fangs face
+- zombie: hand undead dead rise grave
+- reaper: death grim hood scythe
+- haunted: house mansion halloween ghost
+- castle: fortress tower dracula crypt
+- trap: bear teeth danger jaws
+- grimoire: spell book magic dark ritual
+- planchette: ouija spirit board ghost
+- ankh: egypt life cross vampire
+- crucifix: cross church holy religion jesus
+- stake: wood vampire kill weapon
+- garlic: vampire food repel
+- stitches: wound sew scar heal
+- virus: germ bacteria disease corona
+- biohazard: danger toxic warning science
+- radioactive: nuclear danger toxic radiation
+- poison: bottle toxic danger skull
+- heartbreak: broken heart love sad split
+- cell: blood red biology organ
+- tape: tape crime scene murder warning
+- outline: chalk crime scene body murder
+
+### Code
+
+- arena: memory region allocate container
+- borrow: reference return loan refresh loop
+- move: ownership transfer arrow send
+- shield: safe memory-safe verify protect
+- gauge: fast speed benchmark performance
+- package: box dependency module library
+- terminal: console shell cli prompt command
+- file: document source code page
+- branch: git fork vein merge version
+- search: find magnifier look inspect
+- code: brackets source html developer
+- braces: json object curly brackets
+- bug: insect error issue debug beetle
+- commit: git node version change
+- merge: git join branch combine
+- pull: git request review change
+- cloud: weather storage hosting sky
+- cloud-up: upload deploy storage hosting
+- cloud-down: download storage hosting
+- container: docker boxes ship image
+- layers: stack levels group
+- cube: box 3d block object
+- puzzle: plugin extension piece addon
+- spark: ai magic new sparkles generate
+- wand: magic ai generate auto
+- workflow: flow steps pipeline automation
+- tree-view: hierarchy sitemap structure nodes
+- network: nodes graph mesh connected
+- log: output lines history text
+- queue: jobs waiting tasks worker
+- infinity: loop forever endless
+- variable: x value name
+- null: empty none nothing zero
+- leak: pipe drip memory plumbing
+- panic: siren alarm crash emergency
+- macro: repeat command clover key
+
+### Arrows
+
+- right: chevron next forward
+- left: chevron previous back
+- up: chevron collapse less
+- down: chevron expand open dropdown
+- first: chevrons start skip double
+- last: chevrons end skip double
+- arrow-up: direction north top
+- arrow-right: direction east next
+- arrow-down: direction south bottom
+- arrow-left: direction west back
+- arrow-out: up right diagonal external
+- swap: exchange switch transfer left right
+- sort: order up down arrows
+- enter: return key submit newline
+- undo: back revert arrow
+- redo: forward repeat arrow
+- refresh: reload again rotate
+- sync: reload update loop
+- expand: fullscreen maximize bigger
+- shrink: minimize smaller exit fullscreen
+- split: fork divide diverge
+
+### Media
+
+- play: start video resume
+- pause: hold break wait
+- stop: end halt square
+- record: start capture live rec
+- forth: next skip track
+- back: previous skip track
+- fast: forward speed skip
+- rewind: backward speed skip
+- eject: remove disc open
+- repeat: loop again cycle
+- shuffle: random mix order
+- volume: sound audio loud speaker
+- mute: silent sound off quiet
+- mic: microphone voice record audio
+- mic-off: microphone mute silent
+- headphones: music listen audio
+- music: note song audio
+- camera: photo picture lens
+- video: camera film record movie
+- video-off: camera disabled hidden
+- image: picture photo gallery
+- images: pictures photos gallery album
+- film: movie strip cinema video
+- clapper: movie scene film action
+- tv: television screen watch
+- speaker: audio sound loudspeaker music
+- radio: fm music broadcast
+- disc: cd vinyl record album
+- playlist: queue songs list music
+- captions: subtitles cc closed
+- cast: stream screen airplay chromecast
+- broadcast: live podcast antenna stream
+
+### Devices
+
+- mobile: phone smartphone cell
+- tablet: ipad screen
+- laptop: computer notebook macbook
+- monitor: screen desktop display computer
+- mouse: pointer click scroll
+- print: printer paper
+- watch: smartwatch time wrist
+- gamepad: controller game play console
+- battery: power charge full energy
+- battery-low: power empty charge
+- charging: battery power bolt
+- plug: power electric connect
+- wifi: wireless internet network
+- wifi-off: offline no internet network
+- signal: bars reception network mobile
+- bluetooth: wireless connect pair
+- chip: cpu processor hardware ai
+- memory: ram module hardware
+- disk: drive storage hard ssd
+- usb: stick flash drive
+- calculator: math count sum
+- robot: bot ai assistant automation
+- sim: card mobile phone
+
+### Text
+
+- align-left: paragraph lines format
+- align-center: paragraph lines format
+- align-right: paragraph lines format
+- justify: paragraph lines format align
+- bold: strong format letter weight
+- italic: slant emphasis format letter
+- underline: format letter line
+- strike: strikethrough format delete letter
+- quote: citation blockquote testimonial text
+- numbered: ordered list steps count
+- indent: tab nesting format
+- eraser: rubber delete clear remove
+- marker: highlight pen text colour
+
+### Files
+
+- files: documents copies pages
+- file-add: new document create page
+- file-check: done document approved page
+- file-code: source script document page
+- file-lock: private secure document page
+- folder-open: directory files browse
+- folder-add: new directory create
+- clipboard: paste copy tasks notes
+- archive: box store old files
+- attach: paperclip file attachment
+- save: floppy disk store
+- book: read library docs manual
+- book-open: read library docs learn
+- note: sticky memo post
+- news: newspaper article press blog
+- scroll: parchment ancient document contract
+- signature: sign contract agreement write
+
+### Shop
+
+- cart: shopping buy checkout trolley
+- basket: shopping buy checkout
+- shopping: bag buy purchase order store
+- card: credit payment bank visa
+- wallet: money payment cash
+- dollar: money price coin currency pay
+- euro: money price coin currency pay
+- coins: money change savings stack
+- cash: money bill note payment
+- bank: finance building money institution
+- receipt: invoice bill order payment
+- percent: discount sale rate
+- sale: discount offer badge percent
+- gift: present box birthday
+- truck: delivery shipping transport order
+- store: shop market front business
+- barcode: scan product price
+- scales: balance justice law weigh
+- ticket: event pass admission coupon
+- trophy: cup win prize award
+- medal: award prize winner badge
+- crown: king queen premium royal
+- gem: diamond jewel premium ruby
+- safe: vault bank secure money
+- briefcase: work job business bag
+- handbag: purse fashion bag
+- hanger: clothes wardrobe fashion
+- pound: money price coin currency pay
+
+### Places
+
+- place: location pin map marker address
+- map: location route travel fold
+- compass: direction navigate explore safari
+- navigate: direction arrow location gps
+- route: path directions travel way
+- signpost: direction way sign choice
+- car: drive vehicle auto taxi
+- bus: transport vehicle public coach
+- train: transport metro rail subway
+- plane: flight airplane travel airport
+- boat: ship sail sea water
+- bike: bicycle cycle ride
+- rocket: launch deploy ship startup space
+- anchor: ship sea port harbour
+- fuel: gas petrol station pump
+- traffic: light signal stop road
+- parking: car sign place
+- luggage: suitcase travel baggage trip
+- bed: sleep hotel room night
+- building: office city company apartment
+- factory: industry plant manufacturing
+- hospital: medical health clinic doctor
+- church: religion chapel wedding cross
+- tent: camping outdoors camp night
+- door: exit enter room open
+- toilet: wc bathroom restroom
+- stairs: steps climb level floor
+- cone: traffic road work warning
+
+### Nature
+
+- sun: light day weather bright theme
+- rain: weather cloud wet
+- snow: weather cloud winter cold
+- storm: weather lightning thunder cloud
+- bolt: lightning fast power energy flash
+- wind: weather air breeze blow
+- fog: weather mist cloud haze
+- snowflake: cold winter freeze ice
+- thermometer: temperature fever heat weather
+- umbrella: rain weather protect insurance
+- rainbow: weather colour pride
+- sunrise: morning dawn day
+- fire: flame hot burn trending
+- waves: water sea ocean swim
+- mountain: landscape peak hike outdoors
+- leaf: plant nature eco green
+- tree: plant nature forest oak
+- pine: tree forest christmas nature
+- flower: plant nature bloom garden
+- rose: flower love valentine romance
+- seedling: sprout grow plant eco
+- mushroom: fungi nature toadstool
+- paw: animal pet dog cat
+- cat: animal pet kitten
+- dog: animal pet puppy
+- rabbit: animal pet bunny easter
+- fish: animal sea food swim
+- bird: animal fly tweet
+- butterfly: insect animal nature fly
+- feather: write quill light bird
+- planet: space saturn orbit world
+- globe: world web internet earth language
+
+### Things
+
+- bulb: light idea lamp tip
+- lamp: light desk interior
+- flashlight: torch light dark
+- chair: seat furniture interior
+- sofa: couch furniture interior lounge
+- hammer: tool build fix
+- wrench: tool fix repair spanner settings
+- screwdriver: tool fix repair
+- nut: bolt tool hardware hexagon
+- ruler: measure size length design
+- scissors: cut trim snip
+- magnet: attract pull physics
+- bomb: explode danger blast crash
+- dice: game random chance luck
+- spade: card game poker casino
+- club: card game poker casino
+- chess: knight game strategy horse
+- balloon: party birthday celebrate
+- glasses: read view specs
+- shirt: clothes fashion wear tshirt
+- hat: magic top clothes gentleman
+- ring: jewel wedding engagement
+- hourglass: time wait lifetime timer
+- alarm: clock wake time morning
+- stopwatch: timer time sport fast
+- broom: clean sweep witch tidy
+- ball: football soccer sport game
+- basketball: sport ball game
+- dumbbell: gym fitness sport weight
+- guitar: music instrument rock song
+- paint: roller colour wall decorate
+- pill: medicine drug health capsule
+- bandage: plaster heal health patch wound
+- syringe: needle vaccine inject medical
+- stethoscope: doctor medical health
+- dna: gene science biology helix
+- atom: science physics react nuclear
+- flask: chemistry lab science experiment
+- microscope: science lab research biology
+- telescope: space look stars astronomy scope
+- bath: tub wash bathroom clean
+- hand: stop palm wave five high
+- fist: punch power protest fight
+- foot: step walk footprint
+- ear: listen hear sound audio
+- lips: mouth kiss speak talk
+- school: education graduation cap learn study
+- sword: weapon fight knight game blade
+- swords: fight battle versus game weapon
+
+### Food
+
+- coffee: cup tea mug drink break hot
+- beer: drink pub glass alcohol
+- wine: drink glass alcohol bar
+- cocktail: drink martini bar alcohol
+- bottle: wine drink alcohol
+- pizza: food slice italian
+- burger: food fast hamburger
+- cutlery: food restaurant eat fork knife
+- cake: birthday party dessert celebrate
+- ice-cream: dessert cone summer sweet
+- apple: fruit food health
+- cherry: fruit food berry
+- carrot: vegetable food health
+- egg: food breakfast easter
+- candy: sweet treat halloween sugar
+- meat: steak food butcher beef
+- bread: food bakery toast loaf
+- pot: cook kitchen soup food
+- chef: cook kitchen food restaurant
+
+### Brands
+
+- bloodtrail: session replay logo
+- nextjs: react framework vercel logo
+- express: node server framework logo
+- hono: server framework edge logo
+- svelte: framework kit logo
+- astro: framework site logo
+- javascript: js language logo
+- html5: web markup language logo
+- react: framework library logo
+- github: git code repository logo
+- npm: package node registry logo
+- typescript: ts language logo
+- vue: framework logo
+- docker: container logo
+- discord: chat community logo
+- youtube: video play logo
+- x: twitter social logo
