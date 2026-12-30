@@ -1,0 +1,229 @@
+<!doctype html>
+<!-- note -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bloodicons: icons for Blood projects</title>
+<meta name="description" content="Icons for Blood projects, with blood you can change. For Blood, JavaScript and plain SVG.">
+<meta name="theme-color" content="#0a0a0a">
+<!-- Here and not in site.css: the browser wants to know before it draws the page. -->
+<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+<link rel="icon" href="favicon.svg">
+<link rel="preload" href="fonts/openmono-cond-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/openmono-kinky-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<noscript><style>.tabs, .pick, .command i, .side { display: none; } .grid .name { display: block; }</style></noscript>
+<script src="common.js" defer></script>
+<script src="site.js" defer></script>
+<script src="more.js" defer></script>
+<script src="blood.js" defer></script>
+<script src="jelly.js" defer></script>
+<script src="icon.js" defer></script>
+<script src="search.js" defer></script>
+<script src="bleed.js" defer></script>
+<script src="skull.js" defer></script>
+</head>
+<body id="top">
+<!-- Worn edges: plate for the logo and the tag, ink for stamps and lines. And the skull when it is still. -->
+<svg class="defs" width="0" height="0" aria-hidden="true">
+<filter id="plate" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="ink" x="-12%" y="-25%" width="124%" height="150%"><feTurbulence type="fractalNoise" baseFrequency=".06 .09" numOctaves="2" seed="12" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.6" xChannelSelector="R" yChannelSelector="G"/></filter>
+<path id="logo" fill-rule="evenodd" d="M32 2C14 2 4 13 4 28C4 38 8.5 44.5 16 48V56Q16 62 22 62H23.5V53.5H27.5V62H36.5V53.5H40.5V62H42Q48 62 48 56V48C55.5 44.5 60 38 60 28C60 13 50 2 32 2ZM18.97 16.08A1.21 1.21 0 0 1 21.03 16.08L28.18 28.27A9.5 9.5 0 1 1 11.82 28.27ZM42.97 16.08A1.21 1.21 0 0 1 45.03 16.08L52.18 28.27A9.5 9.5 0 1 1 35.82 28.27ZM16.1 33A3.9 3.9 0 1 0 23.9 33A3.9 3.9 0 1 0 16.1 33ZM40.1 33A3.9 3.9 0 1 0 47.9 33A3.9 3.9 0 1 0 40.1 33Z"/>
+</svg>
+<a class="skip" href="#icons">Skip to the icons</a>
+<header>
+<a class="mark" id="mark" href="#top" aria-label="Bloodicons, back to top"><svg viewBox="0 0 64 64" aria-hidden="true">
+<g class="spray"><path style="--a: 20deg; --far: 43px" d="M31.57 26.57A0.51 0.51 0 0 1 32.43 26.57L35.45 31.7A4 4 0 1 1 28.55 31.7Z"/><path style="--a: 68deg; --far: 40px" d="M31.67 27.92A0.38 0.38 0 0 1 32.33 27.92L34.58 31.77A3 3 0 1 1 29.42 31.77Z"/><path style="--a: 112deg; --far: 44px" d="M31.51 25.89A0.57 0.57 0 0 1 32.49 25.89L35.88 31.66A4.5 4.5 0 1 1 28.12 31.66Z"/><path style="--a: 155deg; --far: 40px" d="M31.67 27.92A0.38 0.38 0 0 1 32.33 27.92L34.58 31.77A3 3 0 1 1 29.42 31.77Z"/><path style="--a: 200deg; --far: 43px" d="M31.57 26.57A0.51 0.51 0 0 1 32.43 26.57L35.45 31.7A4 4 0 1 1 28.55 31.7Z"/><path style="--a: 245deg; --far: 41px" d="M31.67 27.92A0.38 0.38 0 0 1 32.33 27.92L34.58 31.77A3 3 0 1 1 29.42 31.77Z"/><path style="--a: 290deg; --far: 44px" d="M31.51 25.89A0.57 0.57 0 0 1 32.49 25.89L35.88 31.66A4.5 4.5 0 1 1 28.12 31.66Z"/><path style="--a: 336deg; --far: 39px" d="M31.67 27.92A0.38 0.38 0 0 1 32.33 27.92L34.58 31.77A3 3 0 1 1 29.42 31.77Z"/></g>
+<mask id="sockets" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><path fill="#fff" d="M0 0H64V64H0Z"/><g class="eyes"><g class="lid"><path d="M18.97 16.08A1.21 1.21 0 0 1 21.03 16.08L28.18 28.27A9.5 9.5 0 1 1 11.82 28.27Z"/><circle class="pupil" fill="#fff" cx="20" cy="33" r="3.9"/></g><g class="lid"><path d="M42.97 16.08A1.21 1.21 0 0 1 45.03 16.08L52.18 28.27A9.5 9.5 0 1 1 35.82 28.27Z"/><circle class="pupil" fill="#fff" cx="44" cy="33" r="3.9"/></g></g></mask>
+<g class="lean"><g class="skull"><path mask="url(#sockets)" d="M32 2C14 2 4 13 4 28C4 38 8.5 44.5 16 48V50.5H48V48C55.5 44.5 60 38 60 28C60 13 50 2 32 2Z"/><path d="M16 46V56Q16 62 22 62H23.5V53.5H27.5V62H36.5V53.5H40.5V62H42Q48 62 48 56V46Z"/></g></g>
+</svg></a>
+<!-- site nav -->
+<a class="tag" href="https://github.com/huh-dev/bloodicons.com" target="_blank" rel="noopener" aria-label="Star bloodicons on GitHub, 0 stars so far"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.6l-5.9 3.2 1.2-6.6L2.5 9.6l6.6-.9Z"/></svg><span>0</span></a>
+</header>
+<main>
+<h1><span class="lead">Icons that</span> <span class="bleed" id="bleed"><span>bleed</span></span></h1>
+<div class="install">
+<div class="pick" style="--wide: 5ch">
+<button type="button" class="picked" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="managers" aria-label="Package manager"><span>npm</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9 12 16 19 9"/></svg></button>
+<div class="list" id="managers" role="listbox" aria-label="Package manager">
+<button type="button" role="option" tabindex="-1" aria-selected="true" data-command="npm install bloodicons">npm</button>
+<button type="button" role="option" tabindex="-1" aria-selected="false" data-command="pnpm add bloodicons">pnpm</button>
+<button type="button" role="option" tabindex="-1" aria-selected="false" data-command="yarn add bloodicons">yarn</button>
+<button type="button" role="option" tabindex="-1" aria-selected="false" data-command="bun add bloodicons">bun</button>
+<button type="button" role="option" tabindex="-1" aria-selected="false" data-command="blood pkg add github:huh-dev/bloodicons.com@v0.1.0 --name bloodicons --path lib">blood</button>
+</div>
+</div>
+<button type="button" class="command" id="install"><code>npm install bloodicons</code><i>copy</i></button>
+</div>
+<div class="shelf">
+<section class="side" id="side" aria-label="All the icons">
+<button type="button" class="find" id="search-open" aria-haspopup="dialog" aria-keyshortcuts="/ Control+K Meta+K"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M8.5 1.8a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM8.5 4.6a3.7 3.7 0 1 1 0 7.4 3.7 3.7 0 0 1 0-7.4z"/><path d="M13.2 13.2 16.7 16.7" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg><span>search</span><kbd aria-hidden="true">/</kbd></button>
+<div class="pick">
+<button type="button" class="picked" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="groups" aria-label="Show"><span>All icons</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9 12 16 19 9"/></svg></button>
+<div class="list" id="groups" role="listbox" aria-label="Show">
+<button type="button" role="option" tabindex="-1" aria-selected="true" data-group="">All icons</button>
+<!-- groups -->
+</div>
+</div>
+<div class="field" role="group" aria-labelledby="side-kind">
+<div class="label"><span id="side-kind">blood</span></div>
+<div class="kinds">
+<button type="button" aria-pressed="true" data-kind="original"><i aria-hidden="true"></i>original</button>
+<button type="button" aria-pressed="false" data-kind="none"><i aria-hidden="true"></i>none</button>
+<button type="button" aria-pressed="false" data-kind="drips"><i aria-hidden="true"></i>drips</button>
+<button type="button" aria-pressed="false" data-kind="thick"><i aria-hidden="true"></i>thick</button>
+<button type="button" aria-pressed="false" data-kind="fine"><i aria-hidden="true"></i>fine</button>
+<button type="button" aria-pressed="false" data-kind="dipped"><i aria-hidden="true"></i>dipped</button>
+<button type="button" aria-pressed="false" data-kind="puddle"><i aria-hidden="true"></i>puddle</button>
+<button type="button" aria-pressed="false" data-kind="slab"><i aria-hidden="true"></i>slab</button>
+</div>
+</div>
+<div class="field">
+<div class="label"><label for="much">how much</label><output id="much-now" for="much"></output></div>
+<input type="range" id="much" min="0" max="100" value="100" autocomplete="off">
+</div>
+<div class="field" role="group" aria-labelledby="side-colour">
+<div class="label"><span id="side-colour">colour</span><output id="colour-now"></output></div>
+<div class="swatches">
+<button type="button" class="swatch auto" data-colour="currentColor" aria-label="text colour" title="text colour"></button>
+<button type="button" class="swatch" data-colour="#f23652" style="--c: #f23652" aria-label="blood red" title="blood red"></button>
+<button type="button" class="swatch" data-colour="#8f1226" style="--c: #8f1226" aria-label="dark red" title="dark red"></button>
+<button type="button" class="swatch" data-colour="#f2b01e" style="--c: #f2b01e" aria-label="yellow" title="yellow"></button>
+<button type="button" class="swatch" data-colour="#35c26b" style="--c: #35c26b" aria-label="green" title="green"></button>
+<button type="button" class="swatch" data-colour="#3d9bff" style="--c: #3d9bff" aria-label="blue" title="blue"></button>
+<label class="swatch" title="your own colour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V19M5 12H19"/></svg><input type="color" id="own-blood" value="#e06a2c" autocomplete="off" aria-label="your own blood colour"></label>
+</div>
+</div>
+<div class="field">
+<button type="button" id="copy-all">copy all <!-- count --></button>
+<div class="again"><button type="button" id="shuffle" hidden>shuffle</button><button type="button" id="start-over" hidden>start over</button></div>
+<p class="why" id="only-svg" hidden>icons with your own blood are copied as SVG.</p>
+</div>
+</section>
+<div>
+<h2 class="said">The icons</h2>
+<ul class="grid" id="icons" tabindex="-1">
+<!-- icons -->
+</ul>
+<b class="stamped called" id="called" aria-hidden="true"></b>
+<div class="more" id="more" hidden></div>
+</div>
+</div>
+</main>
+<footer>
+<div class="about">
+<a class="lockup" href="#top" aria-label="Bloodicons, back to top"><svg viewBox="4 2 56 60" aria-hidden="true"><use href="#logo"/></svg><span>Bloodicons</span></a>
+<p>the icons are built with <a href="https://blood-lang.org" target="_blank" rel="noopener">Blood</a>.</p>
+<p>from the makers of <a href="https://github.com/huh-dev/bloodtrail.dev" target="_blank" rel="noopener">bloodtrail</a>.</p>
+<p class="maker">built by <a href="https://x.com/huh__dev" target="_blank" rel="noopener"><img src="huh.jpg" alt="" width="24" height="24" loading="lazy"><span>@huh__dev</span></a></p>
+</div>
+<nav aria-labelledby="links-icons">
+<h2 id="links-icons">Icons</h2>
+<ul id="group-links">
+<!-- group links -->
+</ul>
+</nav>
+<nav aria-labelledby="links-files">
+<h2 id="links-files">Files</h2>
+<ul>
+<li><a href="https://github.com/huh-dev/bloodicons.com/tree/main/dist/svg" target="_blank" rel="noopener">SVG files</a></li>
+<li><a href="https://github.com/huh-dev/bloodicons.com/blob/main/dist/sprite.svg" target="_blank" rel="noopener">Sprite</a></li>
+<li><a href="https://github.com/huh-dev/bloodicons.com/tree/main/lib" target="_blank" rel="noopener">Blood package</a></li>
+</ul>
+</nav>
+<nav aria-labelledby="links-project">
+<h2 id="links-project">Project</h2>
+<ul>
+<li><a href="docs/">Docs</a></li>
+<li><a href="about/">About</a></li>
+<li><a href="https://github.com/huh-dev/bloodicons.com" target="_blank" rel="noopener">GitHub</a></li>
+<li><a href="https://github.com/huh-dev/bloodicons.com#add-an-icon" target="_blank" rel="noopener">Add an icon</a></li>
+<li><a href="https://github.com/huh-dev/bloodicons.com/issues/new" target="_blank" rel="noopener">Request an icon</a></li>
+</ul>
+</nav>
+</footer>
+<dialog class="search" id="search" aria-label="Search the icons">
+<div class="ask">
+<svg viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M8.5 1.8a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM8.5 4.6a3.7 3.7 0 1 1 0 7.4 3.7 3.7 0 0 1 0-7.4z"/><path d="M13.2 13.2 16.7 16.7" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>
+<input type="text" id="find" aria-label="Search the icons" aria-controls="hits" placeholder="search <!-- count --> icons" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
+<button type="button" id="search-shut">close</button>
+</div>
+<ul class="hits" id="hits" aria-label="Found"></ul>
+<div class="missed" id="missed" hidden><p id="missed-what"></p><button type="button" id="missed-meant"></button><button type="button" id="missed-clear">show all icons</button></div>
+<p class="trouble" id="search-trouble" role="alert"></p>
+<p class="said" id="search-said" role="status"></p>
+</dialog>
+<dialog class="icon" id="icon" aria-labelledby="icon-name">
+<div class="inside">
+<div class="stage" id="stage">
+<div class="big" id="big"></div>
+<div class="on" role="group" aria-label="show on">
+<button type="button" class="swatch" data-put="on" value="#0a0a0a" style="--c: #0a0a0a" aria-label="black" title="black"></button>
+<button type="button" class="swatch" data-put="on" value="#ffffff" style="--c: #ffffff" aria-label="white" title="white"></button>
+<button type="button" class="swatch" data-put="on" value="#dc1f3a" style="--c: #dc1f3a" aria-label="red" title="red"></button>
+</div>
+</div>
+<div class="head">
+<h2 id="icon-name" tabindex="-1" autofocus></h2>
+<button type="button" class="reset" id="reset">reset</button>
+<button type="button" class="step" data-go="-1" aria-label="previous icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5 7 12 14 19"/></svg></button>
+<button type="button" class="step" data-go="1" aria-label="next icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5 17 12 10 19"/></svg></button>
+<button type="button" class="step" id="shut" aria-label="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19"/></svg></button>
+</div>
+<div class="fields">
+<div class="field" data-field="size">
+<div class="label"><label for="set-size">size</label><output for="set-size"></output></div>
+<input type="range" id="set-size" data-set="size" min="16" max="96" step="4">
+<p class="why"></p>
+</div>
+<div class="field" data-field="line" role="group" aria-labelledby="set-line">
+<div class="label"><span id="set-line">icon</span><output></output></div>
+<div class="swatches">
+<button type="button" class="swatch auto" data-put="line" value="currentColor" aria-label="text colour" title="text colour"></button>
+<button type="button" class="swatch" data-put="line" value="#ffffff" style="--c: #ffffff" aria-label="white" title="white"></button>
+<button type="button" class="swatch" data-put="line" value="#0a0a0a" style="--c: #0a0a0a" aria-label="black" title="black"></button>
+<button type="button" class="swatch" data-put="line" value="#efe9dd" style="--c: #efe9dd" aria-label="bone" title="bone"></button>
+<button type="button" class="swatch" data-put="line" value="#dc1f3a" style="--c: #dc1f3a" aria-label="red" title="red"></button>
+<label class="swatch" title="your own colour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V19M5 12H19"/></svg><input type="color" data-set="line" aria-label="your own icon colour"></label>
+</div>
+<p class="why"></p>
+</div>
+<div class="field" data-field="drop" role="group" aria-labelledby="set-drop">
+<div class="label"><span id="set-drop">blood</span><output></output></div>
+<div class="swatches">
+<button type="button" class="swatch auto" data-put="drop" value="currentColor" aria-label="text colour" title="text colour"></button>
+<button type="button" class="swatch" data-put="drop" value="#f23652" style="--c: #f23652" aria-label="blood red" title="blood red"></button>
+<button type="button" class="swatch" data-put="drop" value="#8f1226" style="--c: #8f1226" aria-label="dark red" title="dark red"></button>
+<button type="button" class="swatch" data-put="drop" value="#f2b01e" style="--c: #f2b01e" aria-label="yellow" title="yellow"></button>
+<button type="button" class="swatch" data-put="drop" value="#35c26b" style="--c: #35c26b" aria-label="green" title="green"></button>
+<button type="button" class="swatch" data-put="drop" value="#3d9bff" style="--c: #3d9bff" aria-label="blue" title="blue"></button>
+<label class="swatch" title="your own colour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V19M5 12H19"/></svg><input type="color" data-set="drop" aria-label="your own blood colour"></label>
+</div>
+<p class="why"></p>
+</div>
+</div>
+<div class="foot">
+<div class="either" id="formats" role="group" aria-label="Copy as">
+<button type="button" aria-pressed="true" data-format="svg">SVG</button>
+<button type="button" aria-pressed="false" data-format="blood">Blood</button>
+<button type="button" aria-pressed="false" data-format="js">JavaScript</button>
+<button type="button" aria-pressed="false" data-format="sprite">Sprite</button>
+</div>
+<p class="why" id="with-blood" hidden>with your own blood it is copied as SVG.</p>
+<p class="why" id="with-css" hidden>comes with CSS. put class="icon" on the element around it.</p>
+<div class="take">
+<button type="button" class="copy" id="copy"></button>
+<button type="button" class="file" data-save="svg" aria-label="download .svg">.svg</button>
+<button type="button" class="file" data-save="png" aria-label="download .png">.png</button>
+</div>
+<p class="trouble" id="trouble" role="status"></p>
+</div>
+</div>
+<p class="said" id="said-name" role="status"></p>
+</dialog>
+<p class="said" id="found" role="status"></p>
+<div class="toast" id="toast" role="status"></div>
+</body>
+</html>
