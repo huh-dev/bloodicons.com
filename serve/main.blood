@@ -45,8 +45,9 @@ fn content_type(name: str) -> Option<str> {
     .None
 }
 
-/// Counts who asks for a page, if that is an agent. A person is counted by the script on the page. The page is sent also when the total cannot be written.
+/// Counts who reads a page, if that is an agent. A person is counted by the script on the page. The page is sent also when the total cannot be written.
 fn note_agent(req: http.Request) needs { Visits } {
+    if req.head.method != .Get { return }
     let name = req.header("User-Agent") ?? ""
     if visitor(name) == .Agent { Visits.agent("${req.header("X-Real-IP") ?? ""} $name") ?? () }
 }
@@ -98,11 +99,12 @@ pub fn main() -> u8 {
             let files = find_files("site")?
             let visits = std.sys.Env.var("VISITS") ?? DEFAULT_VISITS
             let total = load_total(visits)?
+            let salt = std.sys.Random.bytes(16)?
             let listener = http.listen_on(http.LOOPBACK, port)?
             defer { std.sys.Net.close(move listener) ?? () }
             let signals = std.sys.Signals.open([.Int, .Term])?
             defer signals.close() ?? ()
-            provide { Visits.File(visits, total), App.Gallery("site", files) } {
+            provide { Visits.File(visits, total, salt), App.Gallery("site", files) } {
                 std.sys.Stdio.eprintln("bloodicons  http://localhost:$port   (Ctrl+C stops it)")
                 http.serve_on_signals(listener, signals, http.ServeOptions {}, { _ => .Continue })?
             }
@@ -114,6 +116,10 @@ pub fn main() -> u8 {
             }
             std.Malformed { .. } | std.Overflow { .. } => {
                 std.sys.Stdio.eprintln("PORT must be 1 to 65535, and the file with the visits must hold one number")
+                1
+            }
+            std.os.Errno { .. } => {
+                std.sys.Stdio.eprintln("could not start: the system gave no random bytes")
                 1
             }
             _clash => {

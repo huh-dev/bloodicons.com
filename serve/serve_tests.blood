@@ -20,7 +20,7 @@ test "a browser, an assistant and a crawler are told apart" {
 }
 
 test "a person counts once for each word from the page" {
-    provide { std.sys.MemFs, std.sys.Clock.Test } { site()?; provide { Visits.File("visits.txt", 41), App.Gallery("site", [PAGE, "a.js"]) } {
+    provide { std.sys.MemFs, std.sys.Clock.Test } { site()?; provide { Visits.File("visits.txt", 41, [1]), App.Gallery("site", [PAGE, "a.js"]) } {
         assert http.call(.Get, "/about/", PERSON).status == 200
         assert Visits.total() == 41
         assert http.call(.Post, "/api/visits", PERSON).body.as_bytes() == b"{\"total\":42}"
@@ -30,7 +30,7 @@ test "a person counts once for each word from the page" {
 }
 
 test "other sites and crawlers cannot add a visit" {
-    provide { std.sys.MemFs, std.sys.Clock.Test } { site()?; provide { Visits.File("visits.txt", 0), App.Gallery("site", [PAGE]) } {
+    provide { std.sys.MemFs, std.sys.Clock.Test } { site()?; provide { Visits.File("visits.txt", 0, [1]), App.Gallery("site", [PAGE]) } {
         assert http.call(.Post, "/api/visits", "").status == 403
         assert http.call(.Post, "/api/visits", "Sec-Fetch-Site: cross-site\r\n").status == 403
         assert http.call(.Post, "/api/visits", "User-Agent: Googlebot\r\nSec-Fetch-Site: same-origin\r\n").status == 200
@@ -40,7 +40,7 @@ test "other sites and crawlers cannot add a visit" {
 }
 
 test "an agent counts once in half an hour, and only for pages" {
-    provide { std.sys.MemFs, std.sys.Clock.Test } { site()?; provide { Visits.File("visits.txt", 0), App.Gallery("site", [PAGE, "a.js"]) } {
+    provide { std.sys.MemFs, std.sys.Clock.Test } { site()?; provide { Visits.File("visits.txt", 0, [1]), App.Gallery("site", [PAGE, "a.js"]) } {
         assert http.call(.Get, "/a.js", CLAUDE).status == 200
         assert Visits.total() == 0
         for _ in 0..3 { assert http.call(.Get, "/about/", CLAUDE).status == 200 }
@@ -50,12 +50,22 @@ test "an agent counts once in half an hour, and only for pages" {
     } }
 }
 
-test "the next visit of an agent begins half an hour later" {
+test "asking for the head of a page is no visit" {
+    provide { std.sys.MemFs, std.sys.Clock.Test } { site()?; provide { Visits.File("visits.txt", 0, [1]), App.Gallery("site", [PAGE]) } {
+        assert http.call(.Head, "/about/", CLAUDE).status == 200
+        assert Visits.total() == 0
+    } }
+}
+
+test "a visit of an agent ends half an hour after its last request" {
     let seen: Map<str, u64> = Map.new()
     let t = Tally { total: 0, seen: move seen }
-    assert begins(mut t, "a", 5)
-    assert !begins(mut t, "a", 4 + SAME_VISIT_MS)
-    assert begins(mut t, "a", 5 + SAME_VISIT_MS)
+    assert begins(mut t, "a", 0)
+    assert !begins(mut t, "a", VISIT_ENDS_AFTER_MS)
+    assert !begins(mut t, "a", 2 * VISIT_ENDS_AFTER_MS)
+    assert begins(mut t, "b", 3 * VISIT_ENDS_AFTER_MS + 1)
+    assert t.seen.len() == 1
+    assert begins(mut t, "a", 3 * VISIT_ENDS_AFTER_MS + 1)
 }
 
 test "a broken total stops the server instead of starting over" {

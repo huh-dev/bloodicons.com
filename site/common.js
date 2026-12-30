@@ -168,6 +168,6 @@ const visit = (async () => {
   const [{ type } = {}] = performance.getEntriesByType("navigation");
   if (type !== "navigate" || document.referrer.startsWith(`${location.origin}/`)) return;
   if (document.hidden) await new Promise((seen) => document.addEventListener("visibilitychange", seen, { once: true }));
-  return fetch("/api/visits", { method: "POST" });
+  return fetch("/api/visits", { method: "POST", keepalive: true });
 })();
 visit.catch(() => {});
