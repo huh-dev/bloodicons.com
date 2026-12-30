@@ -313,5 +313,22 @@
   { "name": "numbered", "group": "Text", "tags": "ordered list steps count", "hang": [10.7, 18, 13.7, 14.6] },
   { "name": "indent", "group": "Text", "tags": "tab nesting format", "hang": [5.1, 18.9, 14.1, 15] },
   { "name": "eraser", "group": "Text", "tags": "rubber delete clear remove", "hang": [10.8, 17.3, 14.1, 15] },
-  { "name": "marker", "group": "Text", "tags": "highlight pen text colour", "hang": [5, 17.6, 14.1, 15] }
+  { "name": "marker", "group": "Text", "tags": "highlight pen text colour", "hang": [5, 17.6, 14.1, 15] },
+  { "name": "files", "group": "Files", "tags": "documents copies pages", "hang": [10.6, 18, 14.1, 15] },
+  { "name": "file-add", "group": "Files", "tags": "new document create page", "hang": [7, 17, 14, 14.9] },
+  { "name": "file-check", "group": "Files", "tags": "done document approved page", "hang": [7, 17, 14, 14.9] },
+  { "name": "file-code", "group": "Files", "tags": "source script document page", "hang": [7, 17, 14, 14.9] },
+  { "name": "file-lock", "group": "Files", "tags": "private secure document page", "hang": [7, 17, 14, 14.9] },
+  { "name": "folder-open", "group": "Files", "tags": "directory files browse", "hang": [4.6, 18.1, 14.1, 15] },
+  { "name": "folder-add", "group": "Files", "tags": "new directory create", "hang": [4.3, 19.7, 14.1, 15] },
+  { "name": "clipboard", "group": "Files", "tags": "paste copy tasks notes", "hang": [6.9, 17.1, 14.1, 15] },
+  { "name": "archive", "group": "Files", "tags": "box store old files", "hang": [5.8, 18.2, 14, 14.9] },
+  { "name": "attach", "group": "Files", "tags": "paperclip file attachment", "hang": [7.1, 12.7, 13.2, 14.7] },
+  { "name": "save", "group": "Files", "tags": "floppy disk store", "hang": [5.7, 18.3, 14.1, 15] },
+  { "name": "book", "group": "Files", "tags": "read library docs manual", "hang": [7.6, 17.3, 14.1, 15] },
+  { "name": "book-open", "group": "Files", "tags": "read library docs learn", "hang": [13, 19.6, 12.9, 13.8] },
+  { "name": "note", "group": "Files", "tags": "sticky memo post", "hang": [5.5, 13.6, 13.8, 14.8] },
+  { "name": "news", "group": "Files", "tags": "newspaper article press blog", "hang": [3.9, 16.8, 13.9, 14.8] },
+  { "name": "scroll", "group": "Files", "tags": "parchment ancient document contract", "hang": [6.4, 15, 13.6, 14.8] },
+  { "name": "signature", "group": "Files", "tags": "sign contract agreement write", "hang": [5.8, 18.2, 14.1, 15] }
 ]
