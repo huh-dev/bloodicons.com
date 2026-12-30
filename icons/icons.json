@@ -486,5 +486,22 @@
   { "name": "meat", "group": "Food", "tags": "steak food butcher beef", "hang": [4.3, 17.7, 10, 14.8] },
   { "name": "bread", "group": "Food", "tags": "food bakery toast loaf", "hang": [6.5, 17.5, 14.1, 15] },
   { "name": "pot", "group": "Food", "tags": "cook kitchen soup food", "hang": [7.1, 16.9, 13.9, 14.8] },
-  { "name": "chef", "group": "Food", "tags": "cook kitchen food restaurant", "hang": [7.7, 16.3, 14.1, 15] }
+  { "name": "chef", "group": "Food", "tags": "cook kitchen food restaurant", "hang": [7.7, 16.3, 14.1, 15] },
+  { "name": "bloodtrail", "group": "Brands", "tags": "session replay logo", "hang": [7.5, 16.5, 13.4, 15.9] },
+  { "name": "nextjs", "group": "Brands", "tags": "react framework vercel logo", "hang": [8.5, 15.3, 13.4, 14.7] },
+  { "name": "express", "group": "Brands", "tags": "node server framework logo", "hang": [5.1, 8.8, 13.2, 14.1] },
+  { "name": "hono", "group": "Brands", "tags": "server framework edge logo", "hang": [8.2, 16, 12.6, 14.6] },
+  { "name": "svelte", "group": "Brands", "tags": "framework kit logo", "hang": [7.8, 13.3, 13.3, 14.7] },
+  { "name": "astro", "group": "Brands", "tags": "framework site logo", "hang": [9.8, 14.1, 11.7, 13.4] },
+  { "name": "javascript", "group": "Brands", "tags": "js language logo", "hang": [5.5, 18.5, 14.1, 15] },
+  { "name": "html5", "group": "Brands", "tags": "web markup language logo", "hang": [7.4, 16.6, 13.1, 14.3] },
+  { "name": "react", "group": "Brands", "tags": "framework library logo", "hang": [7.8, 16.2, 11.5, 12.4] },
+  { "name": "github", "group": "Brands", "tags": "git code repository logo", "hang": [14, 16.6, 12.8, 14.5] },
+  { "name": "npm", "group": "Brands", "tags": "package node registry logo", "hang": [5.6, 18.4, 14, 14.9] },
+  { "name": "typescript", "group": "Brands", "tags": "ts language logo", "hang": [5.5, 18.5, 14.1, 15] },
+  { "name": "vue", "group": "Brands", "tags": "framework logo", "hang": [10.6, 13.4, 11.7, 13.9] },
+  { "name": "docker", "group": "Brands", "tags": "container logo", "hang": [3.1, 16.7, 12.7, 14] },
+  { "name": "discord", "group": "Brands", "tags": "chat community logo", "hang": [3.5, 20.5, 12.3, 13.2] },
+  { "name": "youtube", "group": "Brands", "tags": "video play logo", "hang": [4.8, 19.2, 14.1, 15] },
+  { "name": "x", "group": "Brands", "tags": "twitter social logo", "hang": [14.7, 17.9, 14.1, 15] }
 ]
