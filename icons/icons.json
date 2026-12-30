@@ -438,5 +438,16 @@
   { "name": "chess", "group": "Things", "tags": "knight game strategy horse", "hang": [7.8, 17.2, 14.1, 15] },
   { "name": "balloon", "group": "Things", "tags": "party birthday celebrate", "hang": [7.8, 16.2, 10, 12.9] },
   { "name": "glasses", "group": "Things", "tags": "read view specs", "hang": [14.4, 20.9, 12.7, 14.6] },
-  { "name": "shirt", "group": "Things", "tags": "clothes fashion wear tshirt", "hang": [8, 16, 14.1, 15] }
+  { "name": "shirt", "group": "Things", "tags": "clothes fashion wear tshirt", "hang": [8, 16, 14.1, 15] },
+  { "name": "hat", "group": "Things", "tags": "magic top clothes gentleman", "hang": [4.6, 19.4, 14.1, 15] },
+  { "name": "ring", "group": "Things", "tags": "jewel wedding engagement", "hang": [8.8, 15.2, 13, 14.6] },
+  { "name": "hourglass", "group": "Things", "tags": "time wait lifetime timer", "hang": [7.2, 16.8, 14.1, 15] },
+  { "name": "alarm", "group": "Things", "tags": "clock wake time morning", "hang": [7.6, 16.4, 12.6, 13.5] },
+  { "name": "stopwatch", "group": "Things", "tags": "timer time sport fast", "hang": [7.4, 16.2, 12.2, 14.8] },
+  { "name": "broom", "group": "Things", "tags": "clean sweep witch tidy", "hang": [10, 12, 18, 19.8] },
+  { "name": "ball", "group": "Things", "tags": "football soccer sport game", "hang": [6.3, 17.7, 11.8, 12.8] },
+  { "name": "basketball", "group": "Things", "tags": "sport ball game", "hang": [12.9, 15.8, 13.2, 14.6] },
+  { "name": "dumbbell", "group": "Things", "tags": "gym fitness sport weight", "hang": [16.2, 19, 13.7, 14.6] },
+  { "name": "guitar", "group": "Things", "tags": "music instrument rock song", "hang": [6, 10.6, 13.1, 14.6] },
+  { "name": "paint", "group": "Things", "tags": "roller colour wall decorate", "hang": [9.9, 12.5, 19.1, 20] }
 ]
