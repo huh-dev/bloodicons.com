@@ -1,0 +1,46 @@
+/// The docs and the about page. They have their text in `build/docs.html` and `build/about.html`, and take the header and
+/// the footer from `build/page.html`, so those are written once.
+namespace build
+
+/// The pages in the header, by their folder in `site/`.
+priv const PAGES: [(str, str); 3] = [("", "Icons"), ("docs", "Docs"), ("about", "About")]
+
+/// The group to pick from in the docs. All icons are in the gallery, and the whole set here would only make the page heavy.
+priv const PICKS: str = "Code"
+
+/// The links in the header, with `here` marked. `up` leads to the front page.
+fn site_nav(here: str, up: str) -> str {
+    let links = ["<a href=\"$up${if p.0.is_empty() { "" } else { "${p.0}/" }}\"${if p.0 == here { " aria-current=\"page\"" } else { "" }}>${p.1}</a>" for p in PAGES]
+    "<nav class=\"switch\" aria-label=\"Site\">${std.text.join(links, "")}</nav>"
+}
+
+/// What is between two pieces of `page`.
+priv fn between(page: str, from: str, to: str) -> str fails { Bad } {
+    let parts = page.split(from)
+    if parts.len() < 2 || !parts[1].contains(to) { fail Bad { name: "page.html", why: "the docs need the part from $from to $to" } }
+    parts[1].split(to)[0].trim()
+}
+
+/// Replaces something that must be there, so a change to the header cannot leave the other pages behind.
+priv fn swap(text: str, from: str, to: str) -> str fails { Bad } {
+    if !text.contains(from) { fail Bad { name: "page.html", why: "the docs change this in the header, and it is gone: $from" } }
+    text.replace(from, to)
+}
+
+/// Fills in the page of one folder. `front` is the template of the front page.
+fn inner(icons: [Icon], front: str, page: str, here: str) -> str fails { Bad } {
+    let links = [line.replace("href=\"", "href=\"../") for line in between(front, "<head>", "</head>")?.lines() if line.starts_with("<link") || line.starts_with("<style>") || line.starts_with("<meta name=\"theme-color\"")]
+    let head = "${std.text.join(links, "\n")}\n<link rel=\"stylesheet\" href=\"../pages.css\">\n<script src=\"../common.js\" defer></script>\n<script src=\"../inner.js\" defer></script>\n<script src=\"../skull.js\" defer></script>"
+    let top = between(front, "<body id=\"top\">", "<main>")?
+    top = swap(top, "<a class=\"skip\" href=\"#icons\">Skip to the icons</a>", "<a class=\"skip\" href=\"#main\">Skip to the text</a>")?
+    top = swap(top, "href=\"#top\" aria-label=\"Bloodicons, back to top\"", "href=\"../\" aria-label=\"Bloodicons, the icons\"")?
+    top = swap(top, "<!-- site nav -->", site_nav(here, "../"))?
+    let foot = between(front, "</main>", "</footer>")?.replace("<a href=\"#", "<a href=\"../#").replace("src=\"", "src=\"../").replace("href=\"#top\" aria-label=\"Bloodicons, back to top\"", "href=\"../\" aria-label=\"Bloodicons, the icons\"").replace("href=\"docs/", "href=\"../docs/").replace("href=\"about/", "href=\"../about/")
+    let picks = std.text.join(["<button type=\"button\" value=\"${i.name}\" aria-pressed=\"${i.name == "arena"}\" aria-label=\"${i.name}\" title=\"${i.name}\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\">${i.themed()}</svg></button>" for i in icons if i.group == PICKS], "\n")
+    let out = page.replace("<!-- head -->", head).replace("<!-- header -->", top).replace("<!-- footer -->", "$foot\n</footer>").replace("<!-- picks -->", picks)
+    for i in icons {
+        if !out.contains(" ${i.name} -->") { continue }
+        out = out.replace("<!-- icon ${i.name} -->", i.themed()).replace("<!-- dry ${i.name} -->", i.dry()).replace("<!-- frame ${i.name} -->", i.frame())
+    }
+    common(icons, out, "$here.html", "../")
+}
