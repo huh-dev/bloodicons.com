@@ -1,0 +1,315 @@
+<!doctype html>
+<!-- Made by `blood run build.main` from icons/. Do not edit. The page itself is in build/docs.html. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs, bloodicons</title>
+<meta name="description" content="How to install bloodicons, put an icon on a page, colour its blood and size it. For Blood, JavaScript, a sprite and SVG files.">
+<meta name="theme-color" content="#0a0a0a">
+<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+<link rel="icon" href="../favicon.svg">
+<link rel="preload" href="../fonts/openmono-cond-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/openmono-kinky-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../pages.css">
+<script src="../common.js" defer></script>
+<script src="../inner.js" defer></script>
+<script src="../skull.js" defer></script>
+<script src="../docs.js" defer></script>
+</head>
+<body id="top">
+<!-- Worn edges: plate for the logo and the tag, ink for stamps and lines. And the skull when it is still. -->
+<svg class="defs" width="0" height="0" aria-hidden="true">
+<filter id="plate" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="ink" x="-12%" y="-25%" width="124%" height="150%"><feTurbulence type="fractalNoise" baseFrequency=".06 .09" numOctaves="2" seed="12" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.6" xChannelSelector="R" yChannelSelector="G"/></filter>
+<path id="logo" fill-rule="evenodd" d="M32 2C14 2 4 13 4 28C4 38 8.5 44.5 16 48V56Q16 62 22 62H23.5V53.5H27.5V62H36.5V53.5H40.5V62H42Q48 62 48 56V48C55.5 44.5 60 38 60 28C60 13 50 2 32 2ZM18.97 16.08A1.21 1.21 0 0 1 21.03 16.08L28.18 28.27A9.5 9.5 0 1 1 11.82 28.27ZM42.97 16.08A1.21 1.21 0 0 1 45.03 16.08L52.18 28.27A9.5 9.5 0 1 1 35.82 28.27ZM16.1 33A3.9 3.9 0 1 0 23.9 33A3.9 3.9 0 1 0 16.1 33ZM40.1 33A3.9 3.9 0 1 0 47.9 33A3.9 3.9 0 1 0 40.1 33Z"/>
+</svg>
+<a class="skip" href="#main">Skip to the text</a>
+<header>
+<a class="mark" id="mark" href="../" aria-label="Bloodicons, the icons"><svg viewBox="0 0 64 64" aria-hidden="true">
+<g class="spray"><path style="--a: 20deg; --far: 43px" d="M31.57 26.57A0.51 0.51 0 0 1 32.43 26.57L35.45 31.7A4 4 0 1 1 28.55 31.7Z"/><path style="--a: 68deg; --far: 40px" d="M31.67 27.92A0.38 0.38 0 0 1 32.33 27.92L34.58 31.77A3 3 0 1 1 29.42 31.77Z"/><path style="--a: 112deg; --far: 44px" d="M31.51 25.89A0.57 0.57 0 0 1 32.49 25.89L35.88 31.66A4.5 4.5 0 1 1 28.12 31.66Z"/><path style="--a: 155deg; --far: 40px" d="M31.67 27.92A0.38 0.38 0 0 1 32.33 27.92L34.58 31.77A3 3 0 1 1 29.42 31.77Z"/><path style="--a: 200deg; --far: 43px" d="M31.57 26.57A0.51 0.51 0 0 1 32.43 26.57L35.45 31.7A4 4 0 1 1 28.55 31.7Z"/><path style="--a: 245deg; --far: 41px" d="M31.67 27.92A0.38 0.38 0 0 1 32.33 27.92L34.58 31.77A3 3 0 1 1 29.42 31.77Z"/><path style="--a: 290deg; --far: 44px" d="M31.51 25.89A0.57 0.57 0 0 1 32.49 25.89L35.88 31.66A4.5 4.5 0 1 1 28.12 31.66Z"/><path style="--a: 336deg; --far: 39px" d="M31.67 27.92A0.38 0.38 0 0 1 32.33 27.92L34.58 31.77A3 3 0 1 1 29.42 31.77Z"/></g>
+<mask id="sockets" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><path fill="#fff" d="M0 0H64V64H0Z"/><g class="eyes"><g class="lid"><path d="M18.97 16.08A1.21 1.21 0 0 1 21.03 16.08L28.18 28.27A9.5 9.5 0 1 1 11.82 28.27Z"/><circle class="pupil" fill="#fff" cx="20" cy="33" r="3.9"/></g><g class="lid"><path d="M42.97 16.08A1.21 1.21 0 0 1 45.03 16.08L52.18 28.27A9.5 9.5 0 1 1 35.82 28.27Z"/><circle class="pupil" fill="#fff" cx="44" cy="33" r="3.9"/></g></g></mask>
+<g class="lean"><g class="skull"><path mask="url(#sockets)" d="M32 2C14 2 4 13 4 28C4 38 8.5 44.5 16 48V50.5H48V48C55.5 44.5 60 38 60 28C60 13 50 2 32 2Z"/><path d="M16 46V56Q16 62 22 62H23.5V53.5H27.5V62H36.5V53.5H40.5V62H42Q48 62 48 56V46Z"/></g></g>
+</svg></a>
+<nav class="switch" aria-label="Site"><a href="../">Icons</a><a href="../docs/" aria-current="page">Docs</a><a href="../about/">About</a></nav>
+<a class="tag" href="https://github.com/huh-dev/bloodicons.com" target="_blank" rel="noopener" aria-label="Star bloodicons on GitHub, 0 stars so far"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.6l-5.9 3.2 1.2-6.6L2.5 9.6l6.6-.9Z"/></svg><span>0</span></a>
+</header>
+<!-- The icons on the line that are not in the set. They are the ones of bloodtrail.dev. -->
+<svg class="defs" width="0" height="0" aria-hidden="true">
+<symbol id="i-find" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8.5 1.8a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM8.5 4.6a3.7 3.7 0 1 1 0 7.4 3.7 3.7 0 0 1 0-7.4z"/><path d="M13.2 13.2 16.7 16.7" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></symbol>
+<symbol id="i-code" viewBox="0 0 20 20"><path d="M6.8 5 2.3 10l4.5 5M13.2 5l4.5 5-4.5 5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-list" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M2 3h3.2v3H2zM7.2 3H18v3H7.2zM2 8.5h3.2v3H2zM7.2 8.5H18v3H7.2zM2 14h3.2v3H2zM7.2 14H18v3H7.2z"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 20 20"><path d="M2.5 6h15M2.5 14h15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="13" cy="6" r="3"/><circle cx="7" cy="14" r="3"/></symbol>
+<symbol id="i-right" viewBox="0 0 20 20"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<div class="docs">
+<nav class="line" aria-label="Docs">
+<a class="seek" href="../#search" aria-keyshortcuts="/ Control+K Meta+K"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-find"/></svg>Search the icons<kbd aria-hidden="true">/</kbd></a>
+<ul>
+<li class="reading"><a class="past" href="#get-started"><i><svg class="ic drips" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill="var(--drop,currentColor)" d="M6.35 13.62v3.91a1.3 1.3 0 0 0 2.61 0V16.31a.78.78 0 0 1 1.56 0v4.7a1.48 1.48 0 0 0 2.96 0v-4.7a.78.78 0 0 1 1.57 0v2.53a1.3 1.3 0 0 0 2.6 0V13.62Z"/><path fill-rule="evenodd" d="M5.04 2.74H18.96A1.74 1.74 0 0 1 20.7 4.48v7.83a1.74 1.74 0 0 1-1.74 1.74H5.04A1.74 1.74 0 0 1 3.3 12.31V4.48A1.74 1.74 0 0 1 5.04 2.74ZM6.43 5.96L9.39 8.39 6.43 10.83l1.22 1.48 4.7-3.92-4.7-3.91Zm6.27 4.35v1.83h4.69V10.31Z"/></svg></i><span><span class="long">Get started</span><span class="short">Start</span></span></a>
+<ul>
+<li><a href="#install"><i><svg class="ic" viewBox="1.6875 -2.3125 20.625 20.625" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4.8 1.2H9.7l2 2.2h7.5a1 1 0 0 1 1 1v9.4a1 1 0 0 1-1 1H4.8a1 1 0 0 1-1-1V2.2a1 1 0 0 1 1-1ZM6 5.6V7.3H18V5.6Z"/></svg></i>Install</a></li>
+<li><a href="#use"><i><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-code"/></svg></i>Use an icon</a></li>
+<li><a href="#screen-readers"><i><svg class="ic" viewBox="3.40625 -0.59375 17.1875 17.1875" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 1.2a3.32 3.32 0 1 0 0 6.63A3.32 3.32 0 0 0 12 1.2ZM6.03 14.8c0-3.32 2.49-5.64 5.97-5.64s5.97 2.32 5.97 5.64Z"/></svg></i>Screen readers</a></li>
+</ul>
+</li>
+<li><a href="#style"><i><svg class="ic drips" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill="var(--drop,currentColor)" d="M8.09 13.62v5.22a1.3 1.3 0 0 0 2.61 0V17.36a.78.78 0 0 1 1.56 0v3.48a1.48 1.48 0 0 0 2.96 0V13.62Z"/><path fill-rule="evenodd" d="M10.44 3.64l.24-2.09h2.64l.24 2.09 1.31.55 1.65-1.32 1.87 1.87-1.32 1.65.55 1.32 2.1.23v2.65l-2.1.23-.55 1.32 1.32 1.65-1.87 1.87-1.65-1.32-1.31.55-.24 2.09H10.68l-.24-2.09-1.31-.55-1.65 1.32-1.87-1.87 1.32-1.65-.55-1.32-2.1-.23V7.94l2.1-.23.55-1.32L5.61 4.74 7.48 2.87 9.13 4.19ZM12 6.83a2.44 2.44 0 1 0 0 4.87 2.44 2.44 0 0 0 0-4.87Z"/></svg></i><span><span class="long">Colour and size</span><span class="short">Style</span></span></a>
+<ul>
+<li><a href="#colour"><i><svg class="ic" viewBox="3.484375 -0.453125 17.03125 17.03125" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 1.2S7.05 6.78 7.05 9.85a4.95 4.95 0 0 0 9.9 0C16.95 6.78 12 1.2 12 1.2ZM9.09 9.85h1.49A1.49 1.49 0 0 0 12 11.34v1.5A2.99 2.99 0 0 1 9.09 9.85Z"/></svg></i>Colour</a></li>
+<li><a href="#sizes"><i><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-sliders"/></svg></i>Size</a></li>
+</ul>
+</li>
+<li><a href="#reference"><i><svg class="ic drips" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill="var(--drop,currentColor)" d="M5.5 14v4.7a1.5 1.5 0 0 0 3 0V16.2a.9.9 0 0 1 1.8 0V21a1.7 1.7 0 0 0 3.4 0V16.2a.9.9 0 0 1 1.8 0v.3a1.5 1.5 0 0 0 3 0V14Z"/><path fill-rule="evenodd" d="M5.4 1.2h8.4L19.6 7v7.6H4.4V2.2a1 1 0 0 1 1-1ZM7.2 6.4V8.1H12V6.4Zm0 3.6v1.7h9.6V10Z"/></svg></i><span>Reference</span></a>
+<ul>
+<li><a href="#names"><i><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-list"/></svg></i>Names</a></li>
+<li><a href="#functions"><i><svg class="ic" viewBox="-0.03125 -4.03125 24.0625 24.0625" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3.6 1.28H20.4A1.12 1.12 0 0 1 21.52 2.4V13.6a1.12 1.12 0 0 1-1.12 1.12H3.6A1.12 1.12 0 0 1 2.48 13.6V2.4A1.12 1.12 0 0 1 3.6 1.28ZM5.5 4.3V6.43H7.63V4.3Zm5.38 0V6.43h2.13V4.3Zm5.49 0V6.43H18.5V4.3ZM7.3 9.46v2.12h9.4V9.46Z"/></svg></i>Blood functions</a></li>
+</ul>
+</li>
+</ul>
+</nav>
+<main class="text" id="main" tabindex="-1">
+<h1>Docs</h1>
+<section aria-labelledby="get-started">
+<h2 id="get-started">Get started</h2>
+<p class="intro">Add the icons to your project and put one on a page.<span class="live"> Pick a format and an icon, and the code on this page follows.</span></p>
+<!-- The format picked here decides which data-for below is shown. The rules are in pages.css. -->
+<div class="asks">
+<span id="your-format">Your format</span>
+<div class="tabs" id="ways" role="radiogroup" aria-labelledby="your-format"><label><input type="radio" name="format" value="blood" autocomplete="off" checked>Blood</label><label><input type="radio" name="format" value="js" autocomplete="off">JavaScript</label><label><input type="radio" name="format" value="sprite" autocomplete="off">Sprite</label><label><input type="radio" name="format" value="svg" autocomplete="off">SVG file</label></div>
+<span class="live" id="your-icon">Your icon</span>
+<div class="picks live" id="picks" role="group" aria-labelledby="your-icon">
+<button type="button" value="arena" aria-pressed="true" aria-label="arena" title="arena"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill="var(--drop,currentColor)" d="M5.5 14v3.1a1.5 1.5 0 0 0 3 0v-.9a.9.9 0 0 1 1.8 0V21a1.7 1.7 0 0 0 3.4 0V16.2a.9.9 0 0 1 1.8 0v2.5a1.5 1.5 0 0 0 3 0V14Z"/><path fill-rule="evenodd" d="M3 1.4H5.4V10H18.6V1.4H21a1 1 0 0 1 1 1V13.1a1.5 1.5 0 0 1-1.5 1.5H3.5A1.5 1.5 0 0 1 2 13.1V2.4a1 1 0 0 1 1-1Zm4.3 1h3.5a.5.5 0 0 1 .5.5V8.1a.5.5 0 0 1-.5.5H7.3a.5.5 0 0 1-.5-.5V2.9a.5.5 0 0 1 .5-.5Zm5.9 2.8h3.5a.5.5 0 0 1 .5.5V8.1a.5.5 0 0 1-.5.5H13.2a.5.5 0 0 1-.5-.5V5.7a.5.5 0 0 1 .5-.5Z"/></svg></button>
+<button type="button" value="borrow" aria-pressed="false" aria-label="borrow" title="borrow"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill="var(--drop,currentColor)" d="M7 12.6v5.6a1.2 1.2 0 0 0 2.4 0V15.4a.4.4 0 0 1 .8 0v5.9a1.4 1.4 0 0 0 2.8 0V12.6Z"/><path fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="M17.2 10a5.9 5.9 0 1 1-1.8-5.7"/><path fill-rule="evenodd" d="M20.4 1.3v6a.9.9 0 0 1-.9.9H13.6q-1.2-.1-.4-1.1l5.7-5.9q1.4-.3 1.5.1Z"/></svg></button>
+<button type="button" value="move" aria-pressed="false" aria-label="move" title="move"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill="var(--drop,currentColor)" d="M3.8 10.8v4.9a1.3 1.3 0 0 0 2.6 0V13a.9.9 0 0 1 1.8 0v8.2a1.5 1.5 0 0 0 3 0V10.8Z"/><path fill-rule="evenodd" d="M3 4.6h9.4V2.4q0-1.35 1.2-.6l8 5.4q1 .8 0 1.6l-8 5.4q-1.2.9-1.2-.6V11.4H3a1 1 0 0 1-1-1V5.6a1 1 0 0 1 1-1Z"/></svg></button>
+<button type="button" value="shield" aria-pressed="false" aria-label="shield" title="shield"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill="var(--drop,currentColor)" d="M6.9 14v3.2a1.2 1.2 0 0 0 2.4 0V15.6a.6.6 0 0 1 1.2 0v5.6a1.5 1.5 0 0 0 3 0V15.7a.7.7 0 0 1 1.4 0v3.1a1.2 1.2 0 0 0 2.4 0V14Z"/><path fill-rule="evenodd" d="M12 1.2l8.6 2.4V8.5c0 4.2-3.4 7.3-8.6 9.1-5.2-1.8-8.6-4.9-8.6-9.1V3.6Zm-4.85 8l3.88 3.63 6.05-6.05-1.56-1.56-4.55 4.55L8.65 7.6Z"/></svg></button>
+<button type="button" value="gauge" aria-pressed="false" aria-label="gauge" title="gauge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill="var(--drop,currentColor)" d="M5.5 14v4.5a1.5 1.5 0 0 0 3 0V16.2a.9.9 0 0 1 1.8 0V21a1.7 1.7 0 0 0 3.4 0V16.2a.9.9 0 0 1 1.8 0v.3a1.5 1.5 0 0 0 3 0V14Z"/><path fill-rule="evenodd" d="M1.8 11.5a10.2 10.2 0 0 1 20.4 0v1.7a1.4 1.4 0 0 1-1.4 1.4H3.2a1.4 1.4 0 0 1-1.4-1.4Zm8.6-1.6l7-5-4 7.5a1.95 1.95 0 1 1-3-2.5ZM4 9.6H6.1v1.7H4ZM6.2 5.2H8.1V7H6.2Zm4.7-1.9h1.9V5.2H10.9Z"/></svg></button>
+<button type="button" value="package" aria-pressed="false" aria-label="package" title="package"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill="var(--drop,currentColor)" d="M5.5 14v2.5a1.5 1.5 0 0 0 3 0v-.3a.9.9 0 0 1 1.8 0V21a1.7 1.7 0 0 0 3.4 0V16.2a.9.9 0 0 1 1.8 0v2.5a1.5 1.5 0 0 0 3 0V14Z"/><path fill-rule="evenodd" d="M2.8 1.2H21.2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H2.8a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1Z"/><path fill-rule="evenodd" d="M3 6.5H21v6.9a1.2 1.2 0 0 1-1.2 1.2H4.2A1.2 1.2 0 0 1 3 13.4ZM8.8 8.6v1.9h6.4V8.6Z"/></svg></button>
+<button type="button" value="terminal" aria-pressed="false" aria-label="terminal" title="terminal"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill="var(--drop,currentColor)" d="M5.5 14v3.1a1.5 1.5 0 0 0 3 0v-.9a.9.9 0 0 1 1.8 0V21a1.7 1.7 0 0 0 3.4 0V16.2a.9.9 0 0 1 1.8 0v2.5a1.5 1.5 0 0 0 3 0V14Z"/><path fill-rule="evenodd" d="M4 1.2H20a2 2 0 0 1 2 2v9.4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V3.2a2 2 0 0 1 2-2Zm.91 3.99L8.01 7.9l-3.1 2.71 1.38 1.58 4.9-4.29-4.9-4.29ZM12.2 9.6H18v2H12.2Z"/></svg></button>
+<button type="button" value="file" aria-pressed="false" aria-label="file" title="file"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill="var(--drop,currentColor)" d="M5.5 14v4.7a1.5 1.5 0 0 0 3 0V16.2a.9.9 0 0 1 1.8 0V21a1.7 1.7 0 0 0 3.4 0V16.2a.9.9 0 0 1 1.8 0v.3a1.5 1.5 0 0 0 3 0V14Z"/><path fill-rule="evenodd" d="M5.4 1.2h8.4L19.6 7v7.6H4.4V2.2a1 1 0 0 1 1-1ZM7.2 6.4V8.1H12V6.4Zm0 3.6v1.7h9.6V10Z"/></svg></button>
+<button type="button" value="branch" aria-pressed="false" aria-label="branch" title="branch"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill="var(--drop,currentColor)" d="M4.5 12v9.2a1.5 1.5 0 0 0 3 0V12Zm6.1 0v5.5a1.3 1.3 0 0 0 2.6 0V12Z"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M6 8v5.4"/><path fill-rule="evenodd" d="M2.4 4.8a3.6 3.6 0 1 1 7.2 0 3.6 3.6 0 1 1-7.2 0Zm2.3 0a1.3 1.3 0 1 1 2.6 0 1.3 1.3 0 1 1-2.6 0Z"/><path fill-rule="evenodd" d="M14.2 4.8a3.6 3.6 0 1 1 7.2 0 3.6 3.6 0 1 1-7.2 0Zm2.3 0a1.3 1.3 0 1 1 2.6 0 1.3 1.3 0 1 1-2.6 0Z"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M17.8 9v.4q0 4-4 4H6"/></svg></button>
+<button type="button" value="search" aria-pressed="false" aria-label="search" title="search"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill="var(--drop,currentColor)" d="M5.6 12.6v4.6a1.2 1.2 0 0 0 2.4 0V15.25a.45.45 0 0 1 .9 0v6a1.45 1.45 0 0 0 2.9 0V12.6Z"/><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M15.5 8.4a5.6 5.6 0 1 1-11.2 0 5.6 5.6 0 1 1 11.2 0ZM14.8 13L20 18"/></svg></button>
+<button type="button" value="code" aria-pressed="false" aria-label="code" title="code"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill="var(--drop,currentColor)" d="M6.05 12.35v3.04a.45.45 0 0 0 .9 0V12.35Zm2.25 1.9v6.07a.6.6 0 0 0 1.2 0V14.25Zm6.3 0v3.93a.6.6 0 0 0 1.2 0V14.25Zm2.45-1.6V15.2a.45.45 0 0 0 .9 0V12.65Z"/><path fill="none" stroke="currentColor" stroke-width="2.97" stroke-linecap="round" stroke-linejoin="round" d="M8.6 2.69L3.82 8 8.6 13.31M15.4 2.69L20.18 8 15.4 13.31"/></svg></button>
+<button type="button" value="braces" aria-pressed="false" aria-label="braces" title="braces"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill="var(--drop,currentColor)" d="M8.6 14.35v7.01a.8.8 0 0 0 1.6 0V14.35Zm5.3 0v4.43a.8.8 0 0 0 1.6 0V14.35Zm2.85-1.9v2.98a.45.45 0 0 0 .9 0V12.45Z"/><path fill="none" stroke="currentColor" stroke-width="2.13" stroke-linecap="round" stroke-linejoin="round" d="M9.95 2.31H9.31A1.74 1.74 0 0 0 7.57 4.05V6.1A1.9 1.9 0 0 1 5.99 8 1.9 1.9 0 0 1 7.57 9.9v2.05a1.74 1.74 0 0 0 1.74 1.74h.64M14.06 2.31h.63a1.74 1.74 0 0 1 1.74 1.74V6.1A1.9 1.9 0 0 0 18.01 8a1.9 1.9 0 0 0-1.58 1.9v2.05a1.74 1.74 0 0 1-1.74 1.74h-.63"/></svg></button>
+<button type="button" value="bug" aria-pressed="false" aria-label="bug" title="bug"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill="var(--drop,currentColor)" d="M6.5 12.4v4.63a1.27 1.27 0 0 0 2.54 0V14.66a.76.76 0 0 1 1.52 0v6.6a1.44 1.44 0 0 0 2.88 0v-6.6a.76.76 0 0 1 1.52 0v.61a1.27 1.27 0 0 0 2.54 0V12.4Z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9.21 3.74L7.74 2.1m7.05 1.64L16.26 2.1M7.9 8.49H5.12m10.98 0h2.78M8.4 11.77L5.94 13.9m9.67-2.13l2.45 2.13"/><path fill-rule="evenodd" d="M8.89 5.54a3.11 3.11 0 0 1 6.22 0ZM7.58 7.18c0-.27.22-.49.49-.49h7.86c.27 0 .49.22.49.49V9.76c.01 1.08-.4 2.12-1.13 2.91l-1.12 1.2c-.56.6-1.35.94-2.17.94-.82 0-1.61-.34-2.17-.94l-1.12-1.2c-.73-.79-1.14-1.83-1.13-2.91Zm5.16 1.15H11.26v4.1h1.48Z"/></svg></button>
+<button type="button" value="commit" aria-pressed="false" aria-label="commit" title="commit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill="var(--drop,currentColor)" d="M7.9 10.3v4.31a.95.95 0 0 0 1.89 0V13.37a.57.57 0 0 1 1.14 0v7.56a1.07 1.07 0 0 0 2.14 0V13.37a.57.57 0 0 1 1.14 0v4.92a.95.95 0 0 0 1.89 0V10.3Z"/><path fill="none" stroke="currentColor" stroke-width="3.09" stroke-linecap="round" stroke-linejoin="round" d="M3.35 8H7.88m8.24 0h4.53"/><path fill-rule="evenodd" d="M6.95 8a5.05 5.05 0 1 1 10.1 0A5.05 5.05 0 1 1 6.95 8ZM9.84 8a2.16 2.16 0 1 1 4.32 0A2.16 2.16 0 1 1 9.84 8Z"/></svg></button>
+<button type="button" value="merge" aria-pressed="false" aria-label="merge" title="merge"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill="var(--drop,currentColor)" d="M10 12.55V16.2a.5.5 0 0 0 1 0V12.55Zm1.55.4v.45q.5 0 .5.9v6.05a.75.75 0 0 0 1.5 0V14.3q0-.9.5-.9v-.45Zm5.4 1.3v2.7a.75.75 0 0 0 1.5 0v-2.7Z"/><path fill-rule="evenodd" d="M4.38 6.08a2.88 2.88 0 1 1 5.76 0 2.88 2.88 0 1 1-5.76 0Zm1.86 0a1.02 1.02 0 1 1 2.03 0 1.02 1.02 0 1 1-2.03 0ZM4.38 16.92a2.88 2.88 0 1 1 5.76 0 2.88 2.88 0 1 1-5.76 0Zm1.86 0a1.02 1.02 0 1 1 2.03 0 1.02 1.02 0 1 1-2.03 0Zm7.62-4.74a2.88 2.88 0 1 1 5.76 0 2.88 2.88 0 1 1-5.76 0Zm1.87 0a1.02 1.02 0 1 1 2.03 0 1.02 1.02 0 1 1-2.03 0Z"/><path fill="none" stroke="currentColor" stroke-width="2.37" stroke-linecap="round" stroke-linejoin="round" d="M7.26 9.47v4.06M7.77 9.3c.5 1.86 2.54 2.88 5.59 2.88"/></svg></button>
+<button type="button" value="pull" aria-pressed="false" aria-label="pull" title="pull"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill="var(--drop,currentColor)" d="M8.85 6.65v3.83a.45.45 0 0 0 .9 0V6.65Zm3.3 1.2v8.3a.75.75 0 0 0 1.5 0V7.85Z"/><path fill-rule="evenodd" d="M4.04 6.08a2.88 2.88 0 1 1 5.76 0 2.88 2.88 0 1 1-5.76 0Zm1.86 0a1.02 1.02 0 1 1 2.03 0 1.02 1.02 0 1 1-2.03 0ZM4.04 16.92a2.88 2.88 0 1 1 5.76 0 2.88 2.88 0 1 1-5.76 0Zm1.86 0a1.02 1.02 0 1 1 2.03 0 1.02 1.02 0 1 1-2.03 0Zm8.3 0a2.88 2.88 0 1 1 5.76 0 2.88 2.88 0 1 1-5.76 0Zm1.87 0a1.02 1.02 0 1 1 2.03 0 1.02 1.02 0 1 1-2.03 0Z"/><path fill="none" stroke="currentColor" stroke-width="2.37" stroke-linecap="round" stroke-linejoin="round" d="M6.92 9.47v4.06m10.16 0V9.13a2.54 2.54 0 0 0-2.54-2.54h-.51"/><path d="M10.64 6.85a.34.34 0 0 1 0-.52l3.52-2.85a.34.34 0 0 1 .55.26V9.43a.34.34 0 0 1-.55.27Z"/></svg></button>
+<button type="button" value="cloud" aria-pressed="false" aria-label="cloud" title="cloud"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill="var(--drop,currentColor)" d="M5.5 14.1v2.1a1.5 1.5 0 0 0 3 0v-.3a.9.9 0 0 1 1.8 0v2.02a1.7 1.7 0 0 0 3.4 0V15.9a.9.9 0 0 1 1.8 0v5.3a1.5 1.5 0 0 0 3 0V14.1Z"/><path d="M6.44 14.76A4.53 4.53 0 0 1 5.72 5.8a6.59 6.59 0 0 1 12.46-.21 4.63 4.63 0 0 1-.41 9.17Z"/></svg></button>
+<button type="button" value="cloud-up" aria-pressed="false" aria-label="cloud-up" title="cloud-up"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill="var(--drop,currentColor)" d="M4.1 13.75V18.8a1.1 1.1 0 0 0 2.2 0V13.75Zm3.2.7v.35q.5 0 .5.9v.76a1.1 1.1 0 0 0 2.2 0V15.7q0-.9.5-.9v-.35Zm5.9 0v.35q.5 0 .5.9v5.9a1.1 1.1 0 0 0 2.2 0V15.7q0-.9.5-.9v-.35Zm4.05-.4V17.4a.95.95 0 0 0 1.9 0V14.05Z"/><path fill-rule="evenodd" d="M6.39 14.76c-2.27-.11-4.12-1.89-4.3-4.16-.18-2.28 1.35-4.33 3.58-4.8.87-2.67 3.35-4.5 6.16-4.55 2.81-.04 5.34 1.7 6.3 4.34 2.26.43 3.87 2.46 3.77 4.76-.11 2.31-1.89 4.18-4.18 4.41Zm9.25-4.62L11.95 6.25 8.26 10.14h2.53v4.47h2.33V10.14Z"/></svg></button>
+<button type="button" value="cloud-down" aria-pressed="false" aria-label="cloud-down" title="cloud-down"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill="var(--drop,currentColor)" d="M5.45 14.1v1.71a1.5 1.5 0 0 0 3 0 .9.81 0 0 1 1.8 0V21a1.7 1.7 0 0 0 3.4 0V15.9a.9.9 0 0 1 1.8 0v2.99a1.5 1.5 0 0 0 3 0V14.1Z"/><path fill-rule="evenodd" d="M6.39 14.76c-2.27-.11-4.12-1.89-4.3-4.16-.18-2.28 1.35-4.33 3.58-4.8.87-2.67 3.35-4.5 6.16-4.55 2.81-.04 5.34 1.7 6.3 4.34 2.26.43 3.87 2.46 3.77 4.76-.11 2.31-1.89 4.18-4.18 4.41Zm5.56-.74l3.69-3.88H13.12V5.67H10.79v4.47H8.26Z"/></svg></button>
+<button type="button" value="container" aria-pressed="false" aria-label="container" title="container"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill="var(--drop,currentColor)" d="M5.5 14.1v7.1a1.5 1.5 0 0 0 3 0V15.9a.9.9 0 0 1 1.8 0V16a1.7 1.7 0 0 0 3.4 0v-.1a.9.9 0 0 1 1.8 0v2.6a1.5 1.5 0 0 0 3 0V14.1Z"/><path fill-rule="evenodd" d="M4.17 6.79H19.82a.93.93 0 0 1 .94.93v6.15a.93.93 0 0 1-.94.93H4.17a.93.93 0 0 1-.93-.93V7.72a.93.93 0 0 1 .93-.93ZM5.48 8.84H7.16v3.91H5.48Zm3.17 0h1.67v3.91H8.65Zm3.16 0h1.68v3.91H11.81Zm3.17 0h1.68v3.91H14.98Zm2.61 0h1.12v3.91H17.59ZM7.53 1.2h8.94a.74.74 0 0 1 .75.75V4.74a.74.74 0 0 1-.75.75H7.53a.74.74 0 0 1-.75-.75V1.95a.74.74 0 0 1 .75-.75Zm1.3 1.58h1.49V4H8.83Zm2.8 0h1.49V4H11.63Zm2.42 0h1.3V4h-1.3Z"/></svg></button>
+<button type="button" value="layers" aria-pressed="false" aria-label="layers" title="layers"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill="var(--drop,currentColor)" d="M8.7 12.75V15.7a.7.7 0 0 0 1.4 0V12.75Zm2.8 1.4v6.07a.6.6 0 0 0 1.2 0V14.15Zm2.47-1.2v3.9a.53.53 0 0 0 1.05 0v-3.9Z"/><path fill-rule="evenodd" d="M11.83 1.29a.37.37 0 0 1 .34 0L18.4 4.61a.37.37 0 0 1 0 .65L12.17 8.58a.37.37 0 0 1-.34 0L5.6 5.26a.37.37 0 0 1 0-.65ZM5.63 8.34a.3.3 0 0 1 .01-.53L7.07 7.1 12 9.72 16.93 7.1l1.43.71a.3.3 0 0 1 .01.53l-6.19 3.3a.37.37 0 0 1-.36 0Zm0 3.07a.3.3 0 0 1 .01-.53l1.43-.71L12 12.78l4.93-2.61 1.43.71a.3.3 0 0 1 .01.53L12.18 14.7a.37.37 0 0 1-.36 0Z"/></svg></button>
+<button type="button" value="cube" aria-pressed="false" aria-label="cube" title="cube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill="var(--drop,currentColor)" d="M9 13.25V16.2a.7.7 0 0 0 1.4 0V13.25Zm3.65.8v5.49a.45.45 0 0 0 .9 0V14.05Zm2.32-1.3v3.9a.53.53 0 0 0 1.05 0v-3.9Z"/><path fill-rule="evenodd" d="M11.79 1.31a.44.44 0 0 1 .42 0L17.77 4.3 12 7.41 6.23 4.3ZM5.64 5.49l5.69 3.1V14.8L5.87 11.82a.44.44 0 0 1-.23-.39Zm12.72 0l-5.7 3.1V14.8l5.47-2.98a.44.44 0 0 0 .23-.39Z"/></svg></button>
+<button type="button" value="puzzle" aria-pressed="false" aria-label="puzzle" title="puzzle"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill="var(--drop,currentColor)" d="M5.5 12.1v7.47a1.15 1.15 0 0 0 2.31 0V15.49a.69.69 0 0 1 1.38 0v1.16a1.31 1.31 0 0 0 2.62 0V15.49a.69.69 0 0 1 1.38 0v6.06a1.15 1.15 0 0 0 2.31 0V12.1Z"/><path d="M5.99 4.21H8.55c-.12-.27-.19-.56-.19-.88 0-1.17.96-2.13 2.14-2.13 1.18 0 2.13.96 2.13 2.13 0 .32-.06.61-.18.88H15c.44 0 .79.35.79.79V7.55c.27-.12.57-.18.87-.18 1.18 0 2.14.95 2.14 2.13 0 1.18-.96 2.14-2.14 2.14-.3 0-.6-.07-.87-.19v2.56c0 .44-.35.79-.79.79H12.2c.08-.2.12-.41.12-.63 0-1.01-.82-1.82-1.82-1.82-1.01 0-1.82.81-1.82 1.82 0 .22.04.43.11.63H5.99c-.44 0-.79-.35-.79-.79v-2.8c.2.07.41.11.63.11 1.01 0 1.82-.81 1.82-1.82 0-1-.81-1.82-1.82-1.82-.22 0-.43.04-.63.12V5c0-.44.35-.79.79-.79Z"/></svg></button>
+<button type="button" value="spark" aria-pressed="false" aria-label="spark" title="spark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill="var(--drop,currentColor)" d="M9.25 11.85v6.39a.45.45 0 0 0 .9 0V11.85Zm2.2-.6v3.39a.45.45 0 0 0 .9 0V11.25Z"/><path fill-rule="evenodd" d="M10.46 4.22c.58 3.7 2 5.13 5.71 5.7-3.71.57-5.13 2-5.71 5.7-.57-3.7-1.99-5.13-5.7-5.7 3.71-.57 5.13-2 5.7-5.7Zm6-2.34c.28 1.8.97 2.5 2.78 2.78-1.81.27-2.5.97-2.78 2.77-.28-1.8-.97-2.5-2.78-2.77 1.81-.28 2.5-.98 2.78-2.78Z"/></svg></button>
+<button type="button" value="wand" aria-pressed="false" aria-label="wand" title="wand"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill="var(--drop,currentColor)" d="M5.5 14.15v6.17a.6.6 0 0 0 1.2 0V14.15Zm2.55-1.6v3.19a.45.45 0 0 0 .9 0V12.55Zm8.3-.2V15.2a.45.45 0 0 0 .9 0V12.35Z"/><path fill="none" stroke="currentColor" stroke-width="2.38" stroke-linecap="round" stroke-linejoin="round" d="M6.39 13.61l6.09-6.09"/><path fill-rule="evenodd" d="M15.01 1.13c.39 2.51 1.35 3.47 3.86 3.86-2.51.39-3.47 1.35-3.86 3.87-.39-2.52-1.35-3.48-3.87-3.87 2.52-.39 3.48-1.35 3.87-3.86ZM8.32 2.17C8.52 3.42 9 3.9 10.25 4.1 9 4.29 8.52 4.78 8.32 6.03 8.13 4.78 7.64 4.29 6.39 4.1c1.25-.2 1.74-.68 1.93-1.93Zm8.18 7.87c.19 1.26.67 1.74 1.93 1.94-1.26.19-1.74.67-1.93 1.93-.2-1.26-.68-1.74-1.94-1.93 1.26-.2 1.74-.68 1.94-1.94Z"/></svg></button>
+<button type="button" value="workflow" aria-pressed="false" aria-label="workflow" title="workflow"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill="var(--drop,currentColor)" d="M7.9 11.7v9.74a1.26 1.26 0 0 0 2.52 0V15.55a.75.75 0 0 1 1.5 0v.59a1.43 1.43 0 0 0 2.86 0v-.59a.75.75 0 0 1 1.5 0v3.13a1.26 1.26 0 0 0 2.52 0V11.7Z"/><path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="M7.95 6.54v3.57a1.62 1.62 0 0 0 1.62 1.61h3.24"/><path fill-rule="evenodd" d="M5.69 1.2h4.85a.81.81 0 0 1 .81.81V6.38a.81.81 0 0 1-.81.81H5.69a.81.81 0 0 1-.81-.81V2.01a.81.81 0 0 1 .81-.81Zm7.77 7.61h4.86a.81.81 0 0 1 .8.81v4.37a.81.81 0 0 1-.8.81H13.46a.81.81 0 0 1-.81-.81V9.62a.81.81 0 0 1 .81-.81Z"/></svg></button>
+<button type="button" value="tree-view" aria-pressed="false" aria-label="tree-view" title="tree-view"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill="var(--drop,currentColor)" d="M5.6 14.45v.35q.5 0 .5.9v1.16a1.1 1.1 0 0 0 2.2 0V15.7q0-.9.5-.9v-.35Zm4.8 0v.35q.5 0 .5.9v3.13a1.1 1.1 0 0 0 2.2 0V15.7q0-.9.5-.9v-.35Zm4.8 0v.35q.5 0 .5.9v5.9a1.1 1.1 0 0 0 2.2 0V15.7q0-.9.5-.9v-.35Z"/><path fill="none" stroke="currentColor" stroke-width="1.81" stroke-linecap="round" stroke-linejoin="round" d="M12 5.43v5.44m-4.68-.45V9.21A1.06 1.06 0 0 1 8.37 8.15h7.26a1.06 1.06 0 0 1 1.05 1.06v1.21"/><path fill-rule="evenodd" d="M10.19 1.2h3.62a.76.76 0 0 1 .76.76V5.28a.76.76 0 0 1-.76.76H10.19a.76.76 0 0 1-.76-.76V1.96a.76.76 0 0 1 .76-.76ZM5.65 10.27H8.68a.76.76 0 0 1 .75.75v3.02a.76.76 0 0 1-.75.76H5.65a.76.76 0 0 1-.75-.76V11.02a.76.76 0 0 1 .75-.75Zm4.84 0h3.02a.76.76 0 0 1 .76.75v3.02a.76.76 0 0 1-.76.76H10.49a.76.76 0 0 1-.76-.76V11.02a.76.76 0 0 1 .76-.75Zm4.83 0h3.03a.76.76 0 0 1 .75.75v3.02a.76.76 0 0 1-.75.76H15.32a.76.76 0 0 1-.75-.76V11.02a.76.76 0 0 1 .75-.75Z"/></svg></button>
+<button type="button" value="network" aria-pressed="false" aria-label="network" title="network"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill="var(--drop,currentColor)" d="M6.9 14.35v4.13a.7.7 0 0 0 1.4 0V14.35Zm4.8-4.3v3.28a1.1 1.1 0 0 0 2.2 0V10.05Zm4 4.3v6.49a.7.7 0 0 0 1.4 0V14.35Z"/><path fill="none" stroke="currentColor" stroke-width="1.53" stroke-linecap="round" stroke-linejoin="round" d="M11.92 7.85L7.03 3.26m4.89 4.59l5.2-3.52m-5.2 3.52L7.64 12.74m4.28-4.89l4.13 4.89"/><path fill-rule="evenodd" d="M9.17 7.85a2.75 2.75 0 1 1 5.5 0 2.75 2.75 0 1 1-5.5 0ZM4.97 3.11a1.91 1.91 0 1 1 3.82 0 1.91 1.91 0 1 1-3.82 0ZM15.21 4.18a1.91 1.91 0 1 1 3.82 0 1.91 1.91 0 1 1-3.82 0ZM5.58 12.89a1.91 1.91 0 1 1 3.82 0 1.91 1.91 0 1 1-3.82 0Zm8.71 0a1.91 1.91 0 1 1 3.82 0 1.91 1.91 0 1 1-3.82 0Z"/></svg></button>
+<button type="button" value="log" aria-pressed="false" aria-label="log" title="log"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill="var(--drop,currentColor)" d="M5.5 14.1v1.71a1.5 1.5 0 0 0 3 0 .9.81 0 0 1 1.8 0V21a1.7 1.7 0 0 0 3.4 0V15.9a.9.9 0 0 1 1.8 0v2.99a1.5 1.5 0 0 0 3 0V14.1Z"/><path fill-rule="evenodd" d="M5.85 1.2h12.3a.97.97 0 0 1 .97.97V13.83a.97.97 0 0 1-.97.97H5.85a.97.97 0 0 1-.97-.97V2.17a.97.97 0 0 1 .97-.97ZM6.98 3.95H8.44V5.41H6.98Zm2.59 0H16.7V5.41H9.57ZM6.98 7.27H8.44V8.73H6.98Zm2.59 0h4.54V8.73H9.57ZM6.98 10.59H8.44v1.46H6.98Zm2.59 0h5.99v1.46H9.57Z"/></svg></button>
+<button type="button" value="queue" aria-pressed="false" aria-label="queue" title="queue"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill="var(--drop,currentColor)" d="M2.4 8.7v5.27a1.33 1.33 0 0 0 2.65 0V11.5a.8.8 0 0 1 1.6 0v6.9a1.5 1.5 0 0 0 3 0V11.5a.8.8 0 0 1 1.6 0v.63a1.33 1.33 0 0 0 2.65 0V8.7Z"/><path fill-rule="evenodd" d="M2.93 4H6.29a.9.9 0 0 1 .89.9V9.82a.9.9 0 0 1-.89.9H2.93a.9.9 0 0 1-.9-.9V4.9a.9.9 0 0 1 .9-.9ZM9.87 4h3.36a.9.9 0 0 1 .9.9V9.82a.9.9 0 0 1-.9.9H9.87a.9.9 0 0 1-.89-.9V4.9A.9.9 0 0 1 9.87 4Zm6.05.56A.56.56 0 0 1 16.48 4h2.35L21.8 6.97a.56.56 0 0 1 0 .78l-2.97 2.97H16.48a.56.56 0 0 1-.56-.56Z"/></svg></button>
+<button type="button" value="infinity" aria-pressed="false" aria-label="infinity" title="infinity"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill="var(--drop,currentColor)" d="M12.7 10.7V21.34a.96.96 0 0 0 1.92 0V13.67a.57.57 0 0 1 1.14 0v1.56a1.09 1.09 0 0 0 2.18 0V13.67a.57.57 0 0 1 1.14 0v4.45a.96.96 0 0 0 1.92 0V10.7Z"/><path fill="none" stroke="currentColor" stroke-width="2.76" stroke-linecap="round" stroke-linejoin="round" d="M12 8C10.09 5.14 8.95 4 7.23 4a4 4 0 0 0 0 8c1.72 0 2.86-1.14 4.77-4 1.91-2.86 3.05-4 4.77-4a4 4 0 0 1 0 8c-1.72 0-2.86-1.14-4.77-4Z"/></svg></button>
+<button type="button" value="variable" aria-pressed="false" aria-label="variable" title="variable"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill="var(--drop,currentColor)" d="M6.4 14.35v2.59a.8.8 0 0 0 1.6 0V14.35Zm3.27-3.6v3.6a.53.53 0 0 0 1.05 0v-3.6ZM16 14.45v6.91a.8.8 0 0 0 1.6 0V14.45Z"/><path fill="none" stroke="currentColor" stroke-width="2.13" stroke-linecap="round" stroke-linejoin="round" d="M7.9 2.27H7.08A1.31 1.31 0 0 0 5.77 3.58v8.84a1.31 1.31 0 0 0 1.31 1.31H7.9M16.1 2.27h.82a1.31 1.31 0 0 1 1.31 1.31v8.84a1.31 1.31 0 0 1-1.31 1.31H16.1M10.03 5.87l3.94 4.26m0-4.26l-3.94 4.26"/></svg></button>
+<button type="button" value="null" aria-pressed="false" aria-label="null" title="null"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill="var(--drop,currentColor)" d="M5.8 12.8v6.68a1.07 1.07 0 0 0 2.15 0V14.74a.64.64 0 0 1 1.28 0v1.58a1.22 1.22 0 0 0 2.44 0V14.74a.64.64 0 0 1 1.28 0v6.89a1.07 1.07 0 0 0 2.15 0V12.8Z"/><path fill="none" stroke="currentColor" stroke-width="2.43" stroke-linecap="round" stroke-linejoin="round" d="M12 3.13a4.87 4.87 0 1 1 0 9.74 4.87 4.87 0 1 1 0-9.74ZM6.46 13.54L17.54 2.46"/></svg></button>
+<button type="button" value="leak" aria-pressed="false" aria-label="leak" title="leak"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill="var(--drop,currentColor)" d="M13 13.6v3.6a1.2 1.2 0 0 0 2.4 0V15.8a.6.6 0 0 1 1.2 0v5.5a1.4 1.4 0 0 0 2.8 0V13.6Z"/><path fill-rule="evenodd" d="M1.6 2a.8.8 0 0 1 .8-.8H5V3h8.6 3.16A3.04 3.04 0 0 1 19.8 6.04V10.8H12.6V10H5v1.8H2.4a.8.8 0 0 1-.8-.8ZM12 12h8.4a.8.8 0 0 1 .8.8V14a.8.8 0 0 1-.8.8H12a.8.8 0 0 1-.8-.8V12.8A.8.8 0 0 1 12 12Z"/></svg></button>
+<button type="button" value="panic" aria-pressed="false" aria-label="panic" title="panic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill="var(--drop,currentColor)" d="M6.3 14v5.43a1.32 1.32 0 0 0 2.63 0V15.69a.79.79 0 0 1 1.58 0v.84a1.49 1.49 0 0 0 2.98 0v-.84a.79.79 0 0 1 1.58 0v5.69a1.32 1.32 0 0 0 2.63 0V14Z"/><path fill-rule="evenodd" d="M8.07 10.87V9.42a3.35 3.35 0 0 1 .98-2.36l1.02-1.02a2.72 2.72 0 0 1 3.86 0l1.02 1.02a3.35 3.35 0 0 1 .98 2.36v1.45Zm-1.42 1.1H17.34a.63.63 0 0 1 .63.63v1.57a.63.63 0 0 1-.63.63H6.65a.63.63 0 0 1-.62-.63V12.6a.63.63 0 0 1 .62-.63Z"/><path fill="none" stroke="currentColor" stroke-width="1.73" stroke-linecap="round" stroke-linejoin="round" d="M12 2.06v.63M6.18 4.58l.47.47m11.17-.47l-.48.47"/></svg></button>
+<button type="button" value="macro" aria-pressed="false" aria-label="macro" title="macro"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill="var(--drop,currentColor)" d="M7.4 14.35v5.97a.6.6 0 0 0 1.2 0V14.35Zm8.2.1v2.81a.6.6 0 0 0 1.2 0V14.45Z"/><path fill="none" stroke="currentColor" stroke-width="1.81" stroke-linecap="round" stroke-linejoin="round" d="M9.73 5.73V3.92A1.81 1.81 0 1 0 7.92 5.73h8.16a1.81 1.81 0 1 0-1.81-1.81v8.16a1.81 1.81 0 1 0 1.81-1.81H7.92a1.81 1.81 0 1 0 1.81 1.81Z"/></svg></button>
+</div>
+</div>
+<h3 id="install">1. Install</h3>
+<div data-for="blood">
+<p>This adds the package to your project.</p>
+<figure class="block shell"><figcaption>Terminal</figcaption><pre tabindex="0"><code>blood pkg add github:huh-dev/bloodicons.com@v0.1.0 <span class="flag">--name bloodicons</span> <span class="flag">--path lib</span></code></pre></figure>
+</div>
+<div data-for="js">
+<p>Icons you do not import are left out of your bundle.</p>
+<div class="tabs with live" role="group" aria-label="Package manager"><button type="button" data-with="npm" aria-pressed="true">npm</button><button type="button" data-with="pnpm" aria-pressed="false">pnpm</button><button type="button" data-with="yarn" aria-pressed="false">yarn</button><button type="button" data-with="bun" aria-pressed="false">bun</button></div>
+<figure class="block shell"><figcaption>Terminal</figcaption><pre tabindex="0"><code><span data-install="bloodicons">npm install bloodicons</span></code></pre></figure>
+</div>
+<div data-for="sprite">
+<p>One file with every icon in it. Copy it to the folder your site serves files from.</p>
+<div class="tabs with live" role="group" aria-label="Package manager"><button type="button" data-with="npm" aria-pressed="true">npm</button><button type="button" data-with="pnpm" aria-pressed="false">pnpm</button><button type="button" data-with="yarn" aria-pressed="false">yarn</button><button type="button" data-with="bun" aria-pressed="false">bun</button></div>
+<figure class="block shell"><figcaption>Terminal</figcaption><pre tabindex="0"><code><span data-install="bloodicons">npm install bloodicons</span>
+cp node_modules/bloodicons/dist/sprite.svg public/</code></pre></figure>
+</div>
+<div data-for="svg">
+<p>One file for each icon. You can also download a single one when you open it in <a href="../">the gallery</a>.</p>
+<div class="tabs with live" role="group" aria-label="Package manager"><button type="button" data-with="npm" aria-pressed="true">npm</button><button type="button" data-with="pnpm" aria-pressed="false">pnpm</button><button type="button" data-with="yarn" aria-pressed="false">yarn</button><button type="button" data-with="bun" aria-pressed="false">bun</button></div>
+<figure class="block shell"><figcaption>Terminal</figcaption><pre tabindex="0"><code><span data-install="bloodicons">npm install bloodicons</span>
+cp node_modules/bloodicons/dist/svg/<mark data-is="name">arena</mark>.svg public/</code></pre></figure>
+</div>
+<h3 id="use">2. Use an icon</h3>
+<div data-for="blood">
+<p>Every icon is a value of <code>Icon</code>. Call <code>svg()</code> to get it as text.</p>
+<figure class="block"><figcaption>Blood</figcaption><pre tabindex="0"><code>let html = bloodicons.Icon.<mark data-is="pascal">Arena</mark>.svg()</code></pre></figure>
+</div>
+<div data-for="js">
+<p>Every icon is a string of SVG, so it works in any framework.</p>
+<figure class="block"><figcaption>JavaScript</figcaption><pre tabindex="0"><code>import { icon<mark data-is="pascal">Arena</mark> } from "bloodicons";
+
+element.innerHTML = icon<mark data-is="pascal">Arena</mark>;</code></pre></figure>
+</div>
+<div data-for="sprite">
+<p>Point at the icon by its name, after the <code>#</code>.</p>
+<figure class="block"><figcaption>HTML</figcaption><pre tabindex="0"><code>&lt;svg class="icon" width="24" height="24"&gt;
+  &lt;use href=<span class="s">"/sprite.svg#<mark data-is="name">arena</mark>"</span>/&gt;
+&lt;/svg&gt;</code></pre></figure>
+</div>
+<div data-for="svg">
+<p>Use it like any other image.</p>
+<figure class="block"><figcaption>HTML</figcaption><pre tabindex="0"><code>&lt;img src=<span class="s">"/<mark data-is="name">arena</mark>.svg"</span> width="24" height="24" alt=""&gt;</code></pre></figure>
+</div>
+<h3 id="screen-readers">Screen readers</h3>
+<div data-for="blood js sprite">
+<p>Hide an icon that stands beside a word. When a button has only an icon, name the button.</p>
+<figure class="block"><figcaption>HTML</figcaption><pre tabindex="0"><code><i>&lt;!-- beside a word --&gt;</i>
+&lt;span class="icon" aria-hidden="true"&gt;…&lt;/span&gt; Search
+
+<i>&lt;!-- alone in a button --&gt;</i>
+&lt;button aria-label="Search"&gt;
+  &lt;span class="icon" aria-hidden="true"&gt;…&lt;/span&gt;
+&lt;/button&gt;</code></pre></figure>
+</div>
+<div data-for="svg">
+<p>Leave <code>alt</code> empty for an icon that stands beside a word. When a button has only an icon, say in <code>alt</code> what the button does.</p>
+<figure class="block"><figcaption>HTML</figcaption><pre tabindex="0"><code><i>&lt;!-- beside a word --&gt;</i>
+&lt;img src="/search.svg" alt=""&gt; Search
+
+<i>&lt;!-- alone in a button --&gt;</i>
+&lt;button&gt;&lt;img src="/search.svg" alt="Search"&gt;&lt;/button&gt;</code></pre></figure>
+</div>
+</section>
+<section aria-labelledby="style">
+<h2 id="style">Colour and size</h2>
+<p class="intro">Icons take the colour of your text, and are 24 by 24 until you say otherwise.</p>
+<div class="bench live" role="group" aria-label="Try a colour and a size">
+<div class="show"><svg id="shown" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill="var(--drop,currentColor)" d="M5.5 14v3.1a1.5 1.5 0 0 0 3 0v-.9a.9.9 0 0 1 1.8 0V21a1.7 1.7 0 0 0 3.4 0V16.2a.9.9 0 0 1 1.8 0v2.5a1.5 1.5 0 0 0 3 0V14Z"/><path fill-rule="evenodd" d="M3 1.4H5.4V10H18.6V1.4H21a1 1 0 0 1 1 1V13.1a1.5 1.5 0 0 1-1.5 1.5H3.5A1.5 1.5 0 0 1 2 13.1V2.4a1 1 0 0 1 1-1Zm4.3 1h3.5a.5.5 0 0 1 .5.5V8.1a.5.5 0 0 1-.5.5H7.3a.5.5 0 0 1-.5-.5V2.9a.5.5 0 0 1 .5-.5Zm5.9 2.8h3.5a.5.5 0 0 1 .5.5V8.1a.5.5 0 0 1-.5.5H13.2a.5.5 0 0 1-.5-.5V5.7a.5.5 0 0 1 .5-.5Z"/></svg></div>
+<div class="set">
+<div class="field">
+<div class="label"><label for="size">size</label><output id="size-now" for="size">48px</output></div>
+<input type="range" id="size" min="16" max="96" step="4" value="48" autocomplete="off">
+</div>
+<div class="field" role="group" aria-labelledby="blood-label">
+<div class="label"><span id="blood-label">blood</span></div>
+<div class="swatches" id="colours">
+<button type="button" class="swatch" aria-pressed="true" value="#f23652" style="--c: #f23652" aria-label="blood red" title="blood red"></button>
+<button type="button" class="swatch" aria-pressed="false" value="#f2b01e" style="--c: #f2b01e" aria-label="yellow" title="yellow"></button>
+<button type="button" class="swatch" aria-pressed="false" value="#35c26b" style="--c: #35c26b" aria-label="green" title="green"></button>
+<button type="button" class="swatch" aria-pressed="false" value="#3d9bff" style="--c: #3d9bff" aria-label="blue" title="blue"></button>
+</div>
+<p class="why" id="dry" role="status"></p>
+</div>
+</div>
+</div>
+<h3 id="colour">Colour</h3>
+<div data-for="blood js sprite">
+<p>An icon takes the text colour. So does its blood, until you set <code class="flag">--drop</code>.<span data-for="blood js"> Put both on the element around the icon.</span></p>
+<figure class="block"><figcaption>CSS</figcaption><pre tabindex="0"><code>.icon {
+  color: #ffffff;
+  --drop: <span class="s"><mark data-is="colour">#f23652</mark></span>;
+}</code></pre></figure>
+</div>
+<div data-for="svg">
+<p>The files have one colour, because an image cannot see the CSS of your page. Use one of the other formats to colour the blood.</p>
+</div>
+<p>Some icons have no blood of their own. <a href="../">The gallery</a> can put other blood on every icon, such as drips or a puddle. Copy those as SVG, since the packages only have the icons as they were drawn.</p>
+<h3 id="sizes">Size</h3>
+<div data-for="blood">
+<figure class="block"><figcaption>Blood</figcaption><pre tabindex="0"><code>let html = bloodicons.Icon.<span data-is="pascal">Arena</span>.sized(<mark data-is="size">48</mark>)</code></pre></figure>
+</div>
+<div data-for="js">
+<figure class="block"><figcaption>CSS</figcaption><pre tabindex="0"><code>.icon svg {
+  width: <mark data-is="size">48</mark>px;
+  height: <mark data-is="size">48</mark>px;
+}</code></pre></figure>
+</div>
+<div data-for="sprite">
+<figure class="block"><figcaption>HTML</figcaption><pre tabindex="0"><code>&lt;svg class="icon" width=<span class="s">"<mark data-is="size">48</mark>"</span> height=<span class="s">"<mark data-is="size">48</mark>"</span>&gt;
+  &lt;use href=<span class="s">"/sprite.svg#<span data-is="name">arena</span>"</span>/&gt;
+&lt;/svg&gt;</code></pre></figure>
+</div>
+<div data-for="svg">
+<figure class="block"><figcaption>HTML</figcaption><pre tabindex="0"><code>&lt;img src=<span class="s">"/<span data-is="name">arena</span>.svg"</span> width=<span class="s">"<mark data-is="size">48</mark>"</span> height=<span class="s">"<mark data-is="size">48</mark>"</span> alt=""&gt;</code></pre></figure>
+</div>
+</section>
+<section aria-labelledby="reference">
+<h2 id="reference">Reference</h2>
+<p class="intro">What an icon is called in each format, and everything the Blood package can do.</p>
+<h3 id="names">Names</h3>
+<p>One name, spelled the way each format needs it.</p>
+<table>
+<thead><tr><th scope="col">Where</th><th scope="col">What you write</th></tr></thead>
+<tbody>
+<tr><th scope="row">Gallery</th><td><code data-is="name">arena</code></td></tr>
+<tr><th scope="row">Blood</th><td><code>Icon.<span data-is="pascal">Arena</span></code></td></tr>
+<tr><th scope="row">JavaScript</th><td><code>icon<span data-is="pascal">Arena</span></code></td></tr>
+<tr><th scope="row">Sprite</th><td><code>sprite.svg#<span data-is="name">arena</span></code></td></tr>
+<tr><th scope="row">SVG file</th><td><code><span data-is="name">arena</span>.svg</code></td></tr>
+</tbody>
+</table>
+<h3 id="functions">Blood functions</h3>
+<table class="functions">
+<thead><tr><th scope="col">Function</th><th scope="col">What you get</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>icon.svg()</code></th><td>The whole icon, 24 by 24.</td></tr>
+<tr><th scope="row"><code>icon.sized(48)</code></th><td>The whole icon, in the size you give.</td></tr>
+<tr><th scope="row"><code>icon.body()</code></th><td>Only the shapes, to put in an <code>&lt;svg&gt;</code> of your own.</td></tr>
+<tr><th scope="row"><code>icon.name()</code></th><td>The name used in the gallery, such as <code>drop-off</code>.</td></tr>
+<tr><th scope="row"><code>Icon.by_name("arena")</code></th><td>The icon with that name, if there is one.</td></tr>
+<tr><th scope="row"><code>Icon.names()</code></th><td>Every name, in the order of the gallery.</td></tr>
+</tbody>
+</table>
+</section>
+</main>
+</div>
+<footer>
+<div class="about">
+<a class="lockup" href="../" aria-label="Bloodicons, the icons"><svg viewBox="4 2 56 60" aria-hidden="true"><use href="#logo"/></svg><span>Bloodicons</span></a>
+<p>the icons are built with <a href="https://blood-lang.org" target="_blank" rel="noopener">Blood</a>.</p>
+<p>from the makers of <a href="https://github.com/huh-dev/bloodtrail.dev" target="_blank" rel="noopener">bloodtrail</a>.</p>
+<p class="maker">built by <a href="https://x.com/huh__dev" target="_blank" rel="noopener"><img src="../huh.jpg" alt="" width="24" height="24" loading="lazy"><span>@huh__dev</span></a></p>
+</div>
+<nav aria-labelledby="links-icons">
+<h2 id="links-icons">Icons</h2>
+<ul id="group-links">
+<li><a href="../#icons" data-group="App">App <span>118</span></a></li>
+<li><a href="../#icons" data-group="Horror">Horror <span>72</span></a></li>
+<li><a href="../#icons" data-group="Code">Code <span>36</span></a></li>
+<li><a href="../#icons" data-group="Arrows">Arrows <span>21</span></a></li>
+<li><a href="../#icons" data-group="Media">Media <span>32</span></a></li>
+<li><a href="../#icons" data-group="Devices">Devices <span>23</span></a></li>
+<li><a href="../#icons" data-group="Text">Text <span>13</span></a></li>
+<li><a href="../#icons" data-group="Files">Files <span>17</span></a></li>
+<li><a href="../#icons" data-group="Shop">Shop <span>28</span></a></li>
+<li><a href="../#icons" data-group="Places">Places <span>28</span></a></li>
+<li><a href="../#icons" data-group="Nature">Nature <span>32</span></a></li>
+<li><a href="../#icons" data-group="Things">Things <span>49</span></a></li>
+<li><a href="../#icons" data-group="Food">Food <span>19</span></a></li>
+<li><a href="../#icons" data-group="Brands">Brands <span>17</span></a></li>
+</ul>
+</nav>
+<nav aria-labelledby="links-files">
+<h2 id="links-files">Files</h2>
+<ul>
+<li><a href="https://github.com/huh-dev/bloodicons.com/tree/main/dist/svg" target="_blank" rel="noopener">SVG files</a></li>
+<li><a href="https://github.com/huh-dev/bloodicons.com/blob/main/dist/sprite.svg" target="_blank" rel="noopener">Sprite</a></li>
+<li><a href="https://github.com/huh-dev/bloodicons.com/tree/main/lib" target="_blank" rel="noopener">Blood package</a></li>
+</ul>
+</nav>
+<nav aria-labelledby="links-project">
+<h2 id="links-project">Project</h2>
+<ul>
+<li><a href="../docs/">Docs</a></li>
+<li><a href="../about/">About</a></li>
+<li><a href="https://github.com/huh-dev/bloodicons.com" target="_blank" rel="noopener">GitHub</a></li>
+<li><a href="https://github.com/huh-dev/bloodicons.com#add-an-icon" target="_blank" rel="noopener">Add an icon</a></li>
+<li><a href="https://github.com/huh-dev/bloodicons.com/issues/new" target="_blank" rel="noopener">Request an icon</a></li>
+</ul>
+</nav>
+</footer>
+<p class="said" id="said" role="status"></p>
+<div class="toast" id="toast" role="status"></div>
+</body>
+</html>
