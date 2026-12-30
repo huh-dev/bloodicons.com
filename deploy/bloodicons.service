@@ -1,0 +1,31 @@
+# Runs the site on the server. Installed as /etc/systemd/system/bloodicons.service. After changing it here, copy it there.
+[Unit]
+Description=bloodicons.com
+After=network.target
+# A version that keeps crashing must not stop the deploy from starting the previous one.
+StartLimitIntervalSec=0
+
+[Service]
+User=bloodicons
+Group=bloodicons
+WorkingDirectory=/home/bloodicons/app/live
+ExecStart=/home/bloodicons/app/live/bloodicons
+Environment=PORT=4321
+# Outside the folder that every deploy replaces.
+Environment=VISITS=/home/bloodicons/visits/visits.txt
+Restart=always
+RestartSec=2
+
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ReadWritePaths=/home/bloodicons/visits
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+MemoryMax=512M
+
+[Install]
+WantedBy=multi-user.target

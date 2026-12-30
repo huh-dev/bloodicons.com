@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# Puts a build from GitHub Actions live. Installed on the server as /home/bloodicons/bin/bloodicons-deploy, and the
+# only thing the Actions deploy key may run (forced command in ~/.ssh/authorized_keys). After changing it here, copy it there.
+# Usage: ssh bloodicons@server <commit sha> < build.tgz    (build.tgz holds site/ and the server for Linux, `bloodicons`)
+set -euo pipefail
+
+say() { echo "[deploy] $*"; }
+
+healthy() {
+  for page in / /docs/ /llms.txt /api/visits; do
+    curl -fsS -m 10 --retry 10 --retry-delay 1 --retry-all-errors -o /dev/null "http://127.0.0.1:4321$page" || return 1
+  done
+}
+
+# The one thing this user may do as root, see /etc/sudoers.d/bloodicons.
+restart() { sudo -n /usr/bin/systemctl restart bloodicons.service; }
+
+main() {
+  local sha=${SSH_ORIGINAL_COMMAND:-${1:-}}
+  [[ $sha =~ ^[0-9a-f]{40}$ ]] || { say "expected a full commit sha"; exit 2; }
+
+  exec 9>"$HOME/.bloodicons-deploy.lock"
+  flock -w 300 9 || { say "another deploy is still running"; exit 1; }
+
+  # Not in htdocs, where nginx would hand out the server itself as a download.
+  cd "$HOME/app"
+  local live=live
+
+  say "receiving $sha"
+  rm -rf incoming
+  mkdir incoming
+  tar -xzf - -C incoming --no-same-permissions
+  [[ -s incoming/site/index.html && -s incoming/site/docs/index.html && -s incoming/bloodicons ]] || { say "the build is incomplete"; exit 1; }
+  chmod -R u=rwX,g=rwX,o= incoming
+  chmod 770 incoming/bloodicons
+
+  say "going live"
+  rm -rf previous
+  mv "$live" previous
+  mv incoming "$live"
+  if restart && healthy; then
+    say "live: $sha"
+    return
+  fi
+
+  say "the new version does not answer, going back"
+  rm -rf failed
+  mv "$live" failed
+  mv previous "$live"
+  restart && healthy && say "the previous version is back" || say "THE SITE IS DOWN: the previous version does not answer either"
+  exit 1
+}
+
+main "$@"

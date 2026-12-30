@@ -1,0 +1,66 @@
+# Every push to main that changes the site or its server is put live. The server side is deploy/bloodicons-deploy.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', 'serve/**', 'workspace.blood', 'package.lock', '.github/workflows/deploy.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deploy at a time; a running one is never cut off halfway.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    # The same Ubuntu as the server, because the server program uses its C library.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      # The same as `toolchain` in workspace.blood. The sum is in SHA256SUMS.txt of the release.
+      BLOOD_VERSION: 0.0.26
+      BLOOD_SHA256: 48d8559540831112ae35d5699db990eec5176566eee8e3ac29505fd34e62c1e6
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Blood
+        run: |
+          file="blood-$BLOOD_VERSION-linux-x86_64.tar.gz"
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/$file" "https://github.com/anomalyco/blood/releases/download/v$BLOOD_VERSION/$file"
+          echo "$BLOOD_SHA256  $RUNNER_TEMP/$file" | sha256sum -c
+          dir="$HOME/.blood/toolchains/v$BLOOD_VERSION"
+          mkdir -p "$dir"
+          tar -xzf "$RUNNER_TEMP/$file" -C "$dir"
+          echo "$dir" >> "$GITHUB_PATH"
+
+      - run: blood check
+      - run: blood test
+
+      - name: Pack the site and its server
+        run: |
+          mkdir "$RUNNER_TEMP/build"
+          # The target is named so that it is built for any such computer, not for the one it is built on.
+          blood build serve.main --release --target x86_64-unknown-linux-gnu -o "$RUNNER_TEMP/build/bloodicons"
+          cp -R site "$RUNNER_TEMP/build/site"
+          tar -czf "$RUNNER_TEMP/build.tgz" -C "$RUNNER_TEMP/build" site bloodicons
+
+      - name: Put it live
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          umask 077
+          printf '%s\n' "$DEPLOY_SSH_KEY" > "$RUNNER_TEMP/key"
+          echo '109.230.219.158 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIG/bu9OtK4egozg5xqDnsB7P/Pk6TurT3FZyaJSsyPYL' > "$RUNNER_TEMP/known_hosts"
+          ssh -i "$RUNNER_TEMP/key" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$RUNNER_TEMP/known_hosts" -o ServerAliveInterval=30 \
+            bloodicons@109.230.219.158 "$GITHUB_SHA" < "$RUNNER_TEMP/build.tgz"
+
+      - name: Check the public site
+        run: curl -fsS --retry 5 --retry-delay 3 --retry-all-errors -o /dev/null https://bloodicons.com/
