@@ -153,7 +153,7 @@ test "the docs have the header and footer of the front page, one folder down" {
     let page = inner(icons, FRONT, "<!-- head -->|<!-- header -->|<!-- icon one -->|<!-- footer -->", "docs")?
     let parts = page.split("|")
     assert parts[0].contains("href=\"../site.css\"")
-    assert parts[1].contains("<a href=\"../\">Icons</a><a href=\"../docs/\" aria-current=\"page\">Docs</a><a href=\"../about/\">About</a>")
+    assert parts[1].contains("<nav class=\"switch\" aria-label=\"Site\"><a href=\"../docs/\" aria-current=\"page\">Docs</a><a href=\"../about/\">About</a>")
     assert !parts[1].contains("<button")
     assert parts[2] == "<path d=\"M8 8h8v8H8Z\"/>"
     assert parts[3].contains("href=\"../#icons\"")
@@ -161,7 +161,7 @@ test "the docs have the header and footer of the front page, one folder down" {
     assert parts[3].contains("href=\"../docs/#use\"")
     assert parts[3].contains("src=\"../huh.jpg\"")
     assert parts[3].contains("href=\"../#icons\" data-group=\"Tools\"")
-    assert gallery(icons, FRONT).contains("<a href=\"./\" aria-current=\"page\">Icons</a><a href=\"./docs/\">Docs</a>")
+    assert gallery(icons, FRONT).contains("<nav class=\"switch\" aria-label=\"Site\"><a href=\"./docs/\">Docs</a><a href=\"./about/\">About</a></nav>")
 }
 
 test "a header the docs cannot use is refused" {

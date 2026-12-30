@@ -2,15 +2,15 @@
 /// the footer from `build/page.html`, so those are written once.
 namespace build
 
-/// The pages in the header, by their folder in `site/`.
-priv const PAGES: [(str, str); 3] = [("", "Icons"), ("docs", "Docs"), ("about", "About")]
+/// The pages in the header, by their folder in `site/`. The skull leads to the front page.
+priv const PAGES: [(str, str); 2] = [("docs", "Docs"), ("about", "About")]
 
 /// The group to pick from in the docs. All icons are in the gallery, and the whole set here would only make the page heavy.
 priv const PICKS: str = "Code"
 
 /// The links in the header, with `here` marked. `up` leads to the front page.
 fn site_nav(here: str, up: str) -> str {
-    let links = ["<a href=\"$up${if p.0.is_empty() { "" } else { "${p.0}/" }}\"${if p.0 == here { " aria-current=\"page\"" } else { "" }}>${p.1}</a>" for p in PAGES]
+    let links = ["<a href=\"$up${p.0}/\"${if p.0 == here { " aria-current=\"page\"" } else { "" }}>${p.1}</a>" for p in PAGES]
     "<nav class=\"switch\" aria-label=\"Site\">${std.text.join(links, "")}</nav>"
 }
 
