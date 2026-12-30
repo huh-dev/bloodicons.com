@@ -380,6 +380,9 @@ html:has(dialog[open]) { overflow: hidden; }
 .either button { flex: 1 1 auto; min-height: 44px; padding: 0 10px; color: var(--ink-2); white-space: nowrap; transition: color .15s; }
 .either button:enabled:hover { color: var(--ink); }
 .either [aria-pressed="true"] { background: var(--line); color: var(--ink); }
+.moves { grid-template-columns: 1fr auto; align-items: center; }
+.moves .why { grid-column: 1 / -1; }
+.moves .either button { padding: 0 10px; }
 .foot { position: sticky; bottom: 0; grid-area: foot; display: grid; gap: 14px; padding: 16px 28px 28px; background: var(--box); }
 .take { display: flex; gap: 8px; }
 .copy { position: relative; isolation: isolate; flex: 1; min-height: 52px; padding: 0 12px; color: var(--ground); font-weight: 700; white-space: nowrap; }
@@ -390,6 +393,9 @@ html:has(dialog[open]) { overflow: hidden; }
 .file { min-height: 52px; padding: 0 18px; background: var(--lift); color: var(--ink-1); transition: background-color .15s, color .15s; }
 .file:hover { background: var(--line); color: var(--ink); }
 .file:active { background: var(--line-lit); }
+.pngs { align-items: center; margin-top: -6px; }
+.pngs span { margin-right: 6px; color: var(--ink-2); }
+.pngs .file { flex: 1; min-height: 44px; padding: 0; }
 
 footer { display: grid; grid-template-columns: 3fr 4fr 2fr 2fr; gap: 32px; margin-top: 96px; color: var(--ink-2); }
 footer a { color: var(--ink-1); text-decoration-color: var(--line-lit); text-underline-offset: .28em; }

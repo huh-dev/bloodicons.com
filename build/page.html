@@ -30,6 +30,7 @@
 <script src="more.js" defer></script>
 <script src="blood.js" defer></script>
 <script src="jelly.js" defer></script>
+<script src="drip.js" defer></script>
 <script src="kept.js" defer></script>
 <script src="icon.js" defer></script>
 <script src="search.js" defer></script>
@@ -213,6 +214,14 @@
 </div>
 <p class="why"></p>
 </div>
+<div class="field moves" data-field="drips" role="group" aria-labelledby="set-drips">
+<div class="label"><span id="set-drips">motion</span></div>
+<div class="either">
+<button type="button" data-put="drips" value="">still</button>
+<button type="button" data-put="drips" value="yes">dripping</button>
+</div>
+<p class="why" id="stands-still" hidden>your device asks for less motion, so it stands still here. the copy drips for everyone else.</p>
+</div>
 </div>
 <div class="foot">
 <div class="either" id="formats" role="group" aria-label="Copy as">
@@ -222,11 +231,18 @@
 <button type="button" aria-pressed="false" data-format="sprite">Sprite</button>
 </div>
 <p class="why" id="with-blood" hidden>with your own blood it is copied as SVG.</p>
+<p class="why" id="with-drips" hidden>a dripping icon is copied as SVG. a .png stands still.</p>
 <p class="why" id="with-css" hidden>comes with CSS. put class="icon" on the element around it.</p>
 <div class="take">
 <button type="button" class="copy" id="copy"></button>
 <button type="button" class="file" data-save="svg" aria-label="download .svg">.svg</button>
-<button type="button" class="file" data-save="png" aria-label="download .png">.png</button>
+</div>
+<div class="take pngs" role="group" aria-label="download .png">
+<span aria-hidden="true">.png</span>
+<button type="button" class="file" data-save="png" id="png-now"></button>
+<button type="button" class="file" data-save="png" data-px="256" aria-label="256 pixels">256</button>
+<button type="button" class="file" data-save="png" data-px="512" aria-label="512 pixels">512</button>
+<button type="button" class="file" data-save="png" data-px="1024" aria-label="1024 pixels">1024</button>
 </div>
 <p class="trouble" id="trouble" role="status"></p>
 </div>
