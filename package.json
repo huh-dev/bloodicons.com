@@ -2,6 +2,7 @@
   "name": "bloodicons",
   "version": "0.1.0",
   "description": "Icons for Blood projects.",
+  "license": "MIT",
   "type": "module",
   "sideEffects": false,
   "repository": "github:huh-dev/bloodicons.com",
