@@ -1,0 +1,14 @@
+{
+  "name": "bloodicons",
+  "version": "0.1.0",
+  "description": "Icons for Blood projects.",
+  "type": "module",
+  "sideEffects": false,
+  "repository": "github:huh-dev/bloodicons.com",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./sprite.svg": "./dist/sprite.svg",
+    "./svg/*.svg": "./dist/svg/*.svg"
+  },
+  "files": ["dist"]
+}
