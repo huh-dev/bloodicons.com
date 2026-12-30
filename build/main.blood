@@ -1,0 +1,74 @@
+/// Builds everything from the drawings in `icons/`. Run it from the root of the repository.
+///
+/// `--check` writes nothing, and fails if a generated file is out of date.
+namespace build
+
+/// Reads every icon in the order of `icons.json`, and refuses drawings and entries without each other.
+fn read_icons() -> Vec<Icon> needs { std.sys.Fs } fails { Bad, std.sys.IoError, std.Malformed, std.json.Bad } {
+    let entries = std.json.decode<Vec<Entry>>(std.sys.Fs.read_text("icons/icons.json")?)?
+    let seen: Set<str> = Set.new()
+    let icons: Vec<Icon> = []
+    for entry in entries {
+        if !seen.insert(entry.name.clone()) { fail Bad { name: entry.name.clone(), why: "it is in icons.json twice" } }
+        let path = "icons/${entry.name}.svg"
+        if !std.sys.Fs.exists(path)? { fail Bad { name: entry.name.clone(), why: "there is no $path" } }
+        icons.push(read_icon(entry, std.sys.Fs.read_text(path)?)?)
+    }
+    for file in std.sys.Fs.list("icons")? {
+        if !file.name.ends_with(".svg") { continue }
+        let name = file.name.replace(".svg", "")
+        if !seen.contains(name) { fail Bad { name, why: "it is not in icons.json" } }
+    }
+    icons
+}
+
+/// Paths of generated files that are missing or differ, and of icons no longer in the set.
+fn stale(files: [File]) -> Vec<str> needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed } {
+    let out: Vec<str> = []
+    for f in files {
+        if !std.sys.Fs.exists(f.path)? || std.sys.Fs.read_text(f.path)? != f.text { out.push(f.path.clone()) }
+    }
+    if !std.sys.Fs.exists("dist/svg")? { return out }
+    for old in std.sys.Fs.list("dist/svg")? {
+        let path = "dist/svg/${old.name}"
+        if !files.any({ f => f.path == path }) { out.push(path) }
+    }
+    out
+}
+
+fn run(check: bool) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { Bad, std.sys.IoError, std.Malformed, std.json.Bad } {
+    let icons = read_icons()?
+    let files = outputs(icons, std.sys.Fs.read_text("build/page.html")?, std.sys.Fs.read_text("build/docs.html")?, std.sys.Fs.read_text("build/about.html")?)?
+    if check {
+        let old = stale(files)?
+        for path in old { std.sys.Stdio.eprintln("out of date: $path") }
+        return if old.is_empty() { 0 } else { 1 }
+    }
+    for dir in ["dist/svg", "site/docs", "site/about"] { std.sys.Fs.make_dir_all(dir)? }
+    for path in stale(files)? {
+        if !files.any({ f => f.path == path }) { std.sys.Fs.remove(path)? }
+    }
+    for f in files { std.sys.write_text(f.path, f.text)? }
+    std.sys.Stdio.write_out("${icons.len()} icons, ${files.len()} files\n")?
+    0
+}
+
+pub fn main() -> u8 {
+    provide { std.sys.Host } {
+        let args = std.os.args()
+        if args.len() > 1 || (args.len() == 1 && args[0] != "--check") {
+            std.sys.Stdio.eprintln("usage: blood run build.main [-- --check]")
+            return 2
+        }
+        try { run(args.len() == 1)? } catch {
+            Bad { name, why } => {
+                std.sys.Stdio.eprintln("$name: $why")
+                1
+            },
+            e => {
+                std.sys.Stdio.eprintln("could not read or write a file. Run this from the root of the repository.")
+                1
+            },
+        }
+    }
+}
