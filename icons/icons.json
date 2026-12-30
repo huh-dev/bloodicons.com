@@ -245,5 +245,22 @@
   { "name": "sync", "group": "Arrows", "tags": "reload update loop", "hang": [5.7, 16.2, 12.8, 14.7] },
   { "name": "expand", "group": "Arrows", "tags": "fullscreen maximize bigger", "hang": [5.5, 10.3, 14.1, 15] },
   { "name": "shrink", "group": "Arrows", "tags": "minimize smaller exit fullscreen", "hang": [6.2, 10.9, 12.4, 14] },
-  { "name": "split", "group": "Arrows", "tags": "fork divide diverge", "hang": [10.8, 13.2, 18, 19.7] }
+  { "name": "split", "group": "Arrows", "tags": "fork divide diverge", "hang": [10.8, 13.2, 18, 19.7] },
+  { "name": "play", "group": "Media", "tags": "start video resume", "hang": [6.5, 14.9, 9.9, 13.7] },
+  { "name": "pause", "group": "Media", "tags": "hold break wait", "hang": [13.7, 16.6, 13.5, 14.7] },
+  { "name": "stop", "group": "Media", "tags": "end halt square", "hang": [5.7, 18.3, 13.8, 14.8] },
+  { "name": "record", "group": "Media", "tags": "start capture live rec", "hang": [7.4, 16.6, 12.5, 14.5] },
+  { "name": "forth", "group": "Media", "tags": "next skip track", "hang": [5.8, 11.1, 10.2, 13.1] },
+  { "name": "back", "group": "Media", "tags": "previous skip track", "hang": [12.9, 18.2, 10.2, 13.2] },
+  { "name": "fast", "group": "Media", "tags": "forward speed skip", "hang": [12.9, 20.2, 9.3, 13.3] },
+  { "name": "rewind", "group": "Media", "tags": "backward speed skip", "hang": [3.8, 11.1, 9.3, 13.3] },
+  { "name": "eject", "group": "Media", "tags": "remove disc open", "hang": [5.2, 18.8, 14.1, 15] },
+  { "name": "repeat", "group": "Media", "tags": "loop again cycle", "hang": [6.2, 17.3, 11.7, 14.7] },
+  { "name": "shuffle", "group": "Media", "tags": "random mix order", "hang": [12.8, 20.2, 16.3, 18.5] },
+  { "name": "volume", "group": "Media", "tags": "sound audio loud speaker", "hang": [4.3, 12, 10.7, 13.4] },
+  { "name": "mute", "group": "Media", "tags": "silent sound off quiet", "hang": [4.3, 11.8, 10.8, 13.4] },
+  { "name": "mic", "group": "Media", "tags": "microphone voice record audio", "hang": [9.4, 14.6, 14.1, 15] },
+  { "name": "mic-off", "group": "Media", "tags": "microphone mute silent", "hang": [9.4, 14.6, 14.1, 15] },
+  { "name": "headphones", "group": "Media", "tags": "music listen audio", "hang": [15.2, 18.4, 14.1, 15] },
+  { "name": "music", "group": "Media", "tags": "note song audio", "hang": [6.3, 10, 13.4, 14.7] }
 ]
