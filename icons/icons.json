@@ -358,5 +358,22 @@
   { "name": "briefcase", "group": "Shop", "tags": "work job business bag", "hang": [4.9, 19.1, 14.1, 15] },
   { "name": "handbag", "group": "Shop", "tags": "purse fashion bag", "hang": [5.9, 18.1, 14.1, 15] },
   { "name": "hanger", "group": "Shop", "tags": "clothes wardrobe fashion", "hang": [5.1, 18.9, 14.1, 15] },
-  { "name": "pound", "group": "Shop", "tags": "money price coin currency pay", "hang": [7, 17, 12, 14.5] }
+  { "name": "pound", "group": "Shop", "tags": "money price coin currency pay", "hang": [7, 17, 12, 14.5] },
+  { "name": "place", "group": "Places", "tags": "location pin map marker address", "hang": [7.9, 16.1, 14.8, 18.3] },
+  { "name": "map", "group": "Places", "tags": "location route travel fold", "hang": [10.3, 13.7, 12.8, 14.2] },
+  { "name": "compass", "group": "Places", "tags": "direction navigate explore safari", "hang": [6.8, 17.2, 11.8, 14.5] },
+  { "name": "navigate", "group": "Places", "tags": "direction arrow location gps", "hang": [12.2, 14.9, 16.7, 19.7] },
+  { "name": "route", "group": "Places", "tags": "path directions travel way", "hang": [8.3, 15.9, 12.9, 13.8] },
+  { "name": "signpost", "group": "Places", "tags": "direction way sign choice", "hang": [7.7, 17, 11.2, 12.3] },
+  { "name": "car", "group": "Places", "tags": "drive vehicle auto taxi", "hang": [5.3, 18.7, 12.1, 13] },
+  { "name": "bus", "group": "Places", "tags": "transport vehicle public coach", "hang": [6.9, 17.1, 12.3, 13.2] },
+  { "name": "train", "group": "Places", "tags": "transport metro rail subway", "hang": [7.5, 16.5, 11.4, 12.8] },
+  { "name": "plane", "group": "Places", "tags": "flight airplane travel airport", "hang": [8.6, 15.4, 18.6, 19.5] },
+  { "name": "boat", "group": "Places", "tags": "ship sail sea water", "hang": [6.7, 17.3, 13.6, 14.8] },
+  { "name": "bike", "group": "Places", "tags": "bicycle cycle ride", "hang": [14.3, 19.6, 13.2, 14.6] },
+  { "name": "rocket", "group": "Places", "tags": "launch deploy ship startup space", "hang": [13.5, 17, 17.6, 19.2] },
+  { "name": "anchor", "group": "Places", "tags": "ship sea port harbour", "hang": [6.1, 17.9, 17.2, 19.6] },
+  { "name": "fuel", "group": "Places", "tags": "gas petrol station pump", "hang": [5.6, 12.8, 14.1, 15] },
+  { "name": "traffic", "group": "Places", "tags": "light signal stop road", "hang": [9, 15, 13.8, 14.8] },
+  { "name": "parking", "group": "Places", "tags": "car sign place", "hang": [5.7, 18.3, 14.1, 15] }
 ]
