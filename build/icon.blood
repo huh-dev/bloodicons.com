@@ -1,0 +1,135 @@
+/// One icon: read from its drawing, checked, and written in each format.
+namespace build
+
+/// The first line of every drawing. Keeping it fixed keeps the set consistent.
+const ROOT: str = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"currentColor\">"
+/// How a drawing marks its blood.
+priv const DROP_SOURCE: str = "class=\"drop\" fill=\"currentColor\""
+/// Icons are checked at this many pixels per grid unit.
+priv const SCALE: u64 = 8
+priv const GRID: u64 = 24
+
+/// An entry in `icons/icons.json`.
+@derive(std.Json)
+pub struct Entry {
+    pub name: str,
+    pub group: str,
+    pub tags: str,
+    /// Where the site hangs other blood: the left and right end, how far up it goes behind the icon, and the edge it leaves.
+    pub hang: Vec<f64>,
+}
+
+pub struct Icon {
+    pub name: str,
+    pub group: str,
+    pub tags: str,
+    pub hang: Vec<f64>,
+    /// The left, top, right and bottom of the icon without its blood.
+    pub box: Vec<f64>,
+    /// The shapes inside `<svg>`, on one line, in as few letters as they can be drawn with.
+    pub body: str,
+}
+
+/// A drawing that breaks a rule, in words the person drawing can act on.
+@derive(Eq)
+pub struct Bad {
+    pub name: str,
+    pub why: str,
+}
+
+/// Whether `name` works as a file name, an id and the start of an identifier.
+fn is_name(name: str) -> bool {
+    if name.is_empty() || name.starts_with("-") || name.ends_with("-") || name.contains("--") { return false }
+    let first = name.byte(0)
+    if first < 97 || first > 122 { return false }
+    for i in 0..name.len() {
+        let c = name.byte(i)
+        if !((c >= 97 && c <= 122) || (c >= 48 && c <= 57) || c == 45) { return false }
+    }
+    true
+}
+
+/// `drop-off` to `DropOff`.
+fn pascal(name: str) -> str {
+    let out = std.bytes.Bytes.new()
+    let up = true
+    for i in 0..name.len() {
+        let c = name.byte(i)
+        if c == 45 {
+            up = true
+            continue
+        }
+        out.push_byte(if up && c >= 97 { c - 32 } else { c })
+        up = false
+    }
+    out.to_str() ?? ""
+}
+
+/// Reads and checks one drawing.
+fn read_icon(entry: Entry, source: str) -> Icon fails { Bad } {
+    let name = entry.name
+    if !is_name(name) { fail Bad { name: name.clone(), why: "names use a-z, 0-9 and single dashes, and start with a letter" } }
+    let lines = [line.trim() for line in source.lines() if !line.trim().is_empty()]
+    if lines.len() < 3 || lines[0] != ROOT { fail Bad { name: name.clone(), why: "the first line must be the same <svg> line as every other icon" } }
+    if lines[lines.len() - 1] != "</svg>" { fail Bad { name: name.clone(), why: "the last line must be </svg>" } }
+    let body = std.text.join(lines.slice(1, lines.len() - 1), "")
+    if body.contains("#") || body.contains("rgb") || body.contains("style=") || body.contains("<script") || body.contains(" id=") {
+        fail Bad { name: name.clone(), why: "only currentColor: no other colours, ids, styles or scripts" }
+    }
+    let hang = entry.hang.clone()
+    if hang.len() != 4 || hang[0] >= hang[1] || hang[2] >= hang[3] {
+        fail Bad { name: name.clone(), why: "\"hang\" in icons.json must be [left, right, top, edge]" }
+    }
+    let small = tighten(body) catch { _e => fail Bad { name: name.clone(), why: "it has a path that cannot be read" } }
+    let icon = Icon { name: name.clone(), group: entry.group.clone(), tags: entry.tags.clone(), hang, box: [], body: small }
+    let _ = ink(name, icon.plain())?
+    let dry = std.text.join([line.clone() for line in lines if !line.contains(DROP_SOURCE)], "")
+    Icon { box: ink(name, dry)?, ..icon }
+}
+
+/// Draws an icon, checks that it shows something and leaves one unit free on every side, and gives its left, top, right and bottom.
+fn ink(name: str, source: str) -> Vec<f64> fails { Bad } {
+    let side = GRID * SCALE
+    let drawn = svg.render(source, side, side) catch {
+        _e => fail Bad { name: name.clone(), why: "it cannot be drawn" }
+    }
+    let left = side
+    let top = side
+    let right: u64 = 0
+    let bottom: u64 = 0
+    for y in 0..side {
+        for x in 0..side {
+            if drawn.pixels[(y * side + x) * 4 + 3] < 32 { continue }
+            if x < SCALE || y < SCALE || x >= side - SCALE || y >= side - SCALE {
+                fail Bad { name: name.clone(), why: "it reaches into the outer unit of the grid at ${x / SCALE},${y / SCALE}" }
+            }
+            if x < left { left = x }
+            if y < top { top = y }
+            if x >= right { right = x + 1 }
+            if y >= bottom { bottom = y + 1 }
+        }
+    }
+    if right == 0 { fail Bad { name: name.clone(), why: "it is empty" } }
+    [edge.to_f64() / SCALE.to_f64() for edge in [left, top, right, bottom]]
+}
+
+/// The icon as a file of its own, in one colour.
+pub fn Icon.plain(i: Icon) -> str { "$ROOT${i.body.replace("$DROP_SOURCE ", "")}</svg>" }
+
+/// The shapes for use inside a page, where `--drop` can colour the blood.
+pub fn Icon.themed(i: Icon) -> str { i.body.replace(DROP_SOURCE, "fill=\"var(--drop,currentColor)\"") }
+
+/// The shapes without the blood, which is always the first of them.
+fn Icon.dry(i: Icon) -> str {
+    if !i.body.contains(DROP_SOURCE) { return i.body.clone() }
+    let shapes = i.body.split("/>")
+    std.text.join(shapes.slice(1, shapes.len()), "/>")
+}
+
+/// A `viewBox` with the icon in the middle, for where it is shown without its blood.
+fn Icon.frame(i: Icon) -> str {
+    let wide = i.box[2] - i.box[0]
+    let tall = i.box[3] - i.box[1]
+    let side = (if wide > tall { wide } else { tall }) * 1.25
+    "${(i.box[0] + i.box[2] - side) / 2.0} ${(i.box[1] + i.box[3] - side) / 2.0} $side $side"
+}
