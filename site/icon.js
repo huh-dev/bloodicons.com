@@ -95,7 +95,6 @@ function show() {
     input.setAttribute("aria-valuetext", input.dataset.set === "size" ? `${value} pixels` : value);
   }
   for (const button of within("[data-put]")) button.setAttribute("aria-pressed", seen[button.dataset.put] === button.value);
-  for (const button of $("formats").children) button.disabled = reshaped() && button.dataset.format !== "svg";
   $("reset").disabled = blood.colour === AS_DRAWN.colour && Object.keys(FIRST).every((key) => now[key] === FIRST[key]);
   $("png-now").textContent = now.size;
   $("png-now").setAttribute("aria-label", `${now.size} pixels`);

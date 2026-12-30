@@ -40,10 +40,9 @@ function pick(id, then) {
     button.setAttribute("aria-expanded", open);
     point(open ? options.indexOf(chosen(id)) : -1);
   }
-  /** The next one that can be chosen, or where it was. */
+  /** The next one, or where it was. */
   function step(from, by) {
-    let to = from + by;
-    while (options[to]?.disabled) to += by;
+    const to = from + by;
     return options[to] ? to : at;
   }
 
@@ -51,7 +50,7 @@ function pick(id, then) {
   list.addEventListener("mousedown", (event) => event.preventDefault());
   list.addEventListener("pointermove", (event) => {
     const to = options.indexOf(event.target.closest("button"));
-    if (to >= 0 && to !== at && !options[to].disabled) point(to);
+    if (to >= 0 && to !== at) point(to);
   });
   list.addEventListener("click", (event) => {
     const option = event.target.closest("button");
@@ -90,7 +89,7 @@ function pick(id, then) {
       clearTimeout(typing);
       typing = setTimeout(() => { typed = ""; }, 500);
       typed += key.toLowerCase();
-      const to = options.findIndex((option) => !option.disabled && option.textContent.toLowerCase().startsWith(typed));
+      const to = options.findIndex((option) => option.textContent.toLowerCase().startsWith(typed));
       if (to >= 0) point(to);
     } else return;
     event.preventDefault();

@@ -2,7 +2,6 @@
 // four seconds, and again when clicked. Taken from bleed.js of bloodtrail.dev. Without it the word stands there in type.
 (() => {
   const holder = document.getElementById("bleed");
-  const still = matchMedia("(prefers-reduced-motion: reduce)");
   const { min, max, abs, sin, exp, sqrt, round, floor, PI } = Math;
   const clamp = (v) => min(1, max(0, v));
   // The same number for the same n, so the word bleeds the same way every time.

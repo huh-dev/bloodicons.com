@@ -1,7 +1,6 @@
 // The skull in the header. Its eyes follow the pointer, and a click splashes, also when it leads to another page. How far things move is in site.css.
 (() => {
   const link = document.getElementById("mark"), skull = link.firstElementChild;
-  const still = matchMedia("(prefers-reduced-motion: reduce)");
   // Where the pointer is, and where the skull looks: from -1 to 1 each way.
   let pointer = null, x = 0, y = 0, frame = 0;
 
