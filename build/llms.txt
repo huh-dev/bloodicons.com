@@ -1,0 +1,44 @@
+# bloodicons
+
+> <!-- count --> solid SVG icons that bleed: each is a filled shape with blood running down from it. 24 by 24 grid, MIT licensed, no dependencies.
+
+Every icon is listed at the end of this file with its search words, so this one request is enough to find an icon.
+
+## Find and get an icon
+
+1. Search the list below for what the icon shows or means. Each line is `name: search words`. Only the names in this list exist, so do not guess one.
+2. Get the drawing from `https://bloodicons.com/svg/NAME.svg`, for example https://bloodicons.com/svg/arena.svg
+3. Paste the SVG into the page, or save it as a file.
+
+The same list as data is at https://bloodicons.com/icons.json: `name`, `group`, `tags`, `svg` (the address of the file), `js` and `blood` (what it is called in the packages). It has one icon on each line.
+
+## Use an icon
+
+A pasted SVG takes the text colour. Its blood does too, until you set `--drop`:
+
+```css
+.icon { color: #fff; --drop: #f23652; }
+```
+
+In an `<img>` an icon is black, because an image cannot see the CSS of the page.
+
+Hide an icon that stands beside a word with `aria-hidden="true"`. When a button has only an icon, give the button an `aria-label`.
+
+There are also packages, with other spellings of the name. For `drop-off`:
+
+- JavaScript: `npm install bloodicons`, then `import { iconDropOff } from "bloodicons"`. It is a string of SVG.
+- Blood: `blood pkg add github:huh-dev/bloodicons.com@v0.1.0 --name bloodicons --path lib`, then `bloodicons.Icon.DropOff.svg()`.
+
+If a package cannot be installed, it is not released yet. The SVG files always work.
+
+## More
+
+- [Docs](https://bloodicons.com/docs/): every format, colours, sizes and functions
+- [Gallery](https://bloodicons.com/): to look at the icons and change their blood
+- [Source](https://github.com/huh-dev/bloodicons.com)
+
+The icons in the group Brands are logos that belong to their owners. The MIT license does not cover them.
+
+## Icons
+
+<!-- icons -->

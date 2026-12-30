@@ -39,6 +39,10 @@ let html = bloodicons.Icon.Arena.svg()
 
 Find the icons and their names in [the gallery](https://bloodicons.com).
 
+## AI agents
+
+Point your agent at [bloodicons.com/llms.txt](https://bloodicons.com/llms.txt). It has every icon with its search words, and how to use one. The same list as data is [icons.json](https://bloodicons.com/icons.json), and each drawing is at `https://bloodicons.com/svg/arena.svg`.
+
 ## Other formats
 
 | | | Blood in its own colour |

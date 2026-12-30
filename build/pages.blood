@@ -35,7 +35,8 @@ fn inner(icons: [Icon], front: str, page: str, here: str) -> str fails { Bad } {
     top = swap(top, "<a class=\"skip\" href=\"#icons\">Skip to the icons</a>", "<a class=\"skip\" href=\"#main\">Skip to the text</a>")?
     top = swap(top, "href=\"#top\" aria-label=\"Bloodicons, back to top\"", "href=\"../\" aria-label=\"Bloodicons, the icons\"")?
     top = swap(top, "<!-- site nav -->", site_nav(here, "../"))?
-    let foot = between(front, "</main>", "</footer>")?.replace("<a href=\"#", "<a href=\"../#").replace("src=\"", "src=\"../").replace("href=\"#top\" aria-label=\"Bloodicons, back to top\"", "href=\"../\" aria-label=\"Bloodicons, the icons\"").replace("href=\"docs/", "href=\"../docs/").replace("href=\"about/", "href=\"../about/")
+    top = top.replace("href=\"llms.txt\"", "href=\"../llms.txt\"")
+    let foot = between(front, "</main>", "</footer>")?.replace("<a href=\"#", "<a href=\"../#").replace("src=\"", "src=\"../").replace("href=\"#top\" aria-label=\"Bloodicons, back to top\"", "href=\"../\" aria-label=\"Bloodicons, the icons\"").replace("href=\"docs/", "href=\"../docs/").replace("href=\"about/", "href=\"../about/").replace("href=\"llms.txt\"", "href=\"../llms.txt\"")
     let picks = std.text.join(["<button type=\"button\" value=\"${i.name}\" aria-pressed=\"${i.name == "arena"}\" aria-label=\"${i.name}\" title=\"${i.name}\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\">${i.themed()}</svg></button>" for i in icons if i.group == PICKS], "\n")
     let out = page.replace("<!-- head -->", head).replace("<!-- header -->", top).replace("<!-- footer -->", "$foot\n</footer>").replace("<!-- picks -->", picks)
     for i in icons {

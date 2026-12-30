@@ -1,0 +1,42 @@
+/// What AI agents read to find an icon: `llms.txt` has every icon with its search words in one request, `icons.json` the
+/// same as data, and `svg/` the drawings. All of it is plain files, so it works on any host.
+namespace build
+
+priv const SITE: str = "https://bloodicons.com"
+
+/// An icon in `icons.json`, with its name spelled the way each format needs it.
+@derive(std.Json)
+struct Listed {
+    name: str,
+    group: str,
+    tags: Vec<str>,
+    svg: str,
+    js: str,
+    blood: str,
+}
+
+/// One icon on each line, so a search through the lines finds whole icons.
+fn listing(icons: [Icon]) -> str {
+    let lines = [std.json.encode(Listed {
+        name: i.name.clone(),
+        group: i.group.clone(),
+        tags: [tag.clone() for tag in i.tags.split(" ") if !tag.is_empty()],
+        svg: "$SITE/svg/${i.name}.svg",
+        js: js_name(i.name),
+        blood: "Icon.${pascal(i.name)}",
+    }) for i in icons]
+    "[\n${std.text.join(lines, ",\n")}\n]\n"
+}
+
+/// The icon as a file to paste into a page, where `--drop` can colour the blood.
+fn pasted(icon: Icon) -> str { "$ROOT${icon.themed()}</svg>\n" }
+
+/// Fills in `build/llms.txt`: a heading for each group, and under it a line for each icon with its search words.
+fn guide(icons: [Icon], text: str) -> str {
+    let parts: Vec<str> = []
+    for g in groups_of(icons) {
+        let lines = std.text.join(["- ${i.name}: ${i.tags}" for i in icons if i.group == g], "\n")
+        parts.push("### $g\n\n$lines")
+    }
+    text.replace("<!-- count -->", "${icons.len()}").replace("<!-- icons -->", std.text.join(parts, "\n\n"))
+}

@@ -9,16 +9,27 @@ pub struct File {
     pub text: str,
 }
 
-/// Everything there is to write. `page` is the gallery's template, `docs` and `about` those of the other pages.
-fn outputs(icons: [Icon], page: str, docs: str, about: str) -> Vec<File> fails { Bad } {
+/// What is written by hand in `build/`: the gallery's template, those of the other pages, and that of the guide for AI agents.
+struct Templates {
+    page: str,
+    docs: str,
+    about: str,
+    llms: str,
+}
+
+/// Everything there is to write.
+fn outputs(icons: [Icon], from: Templates) -> Vec<File> fails { Bad } {
     let files: Vec<File> = [File { path: "dist/svg/${i.name}.svg", text: "${i.plain()}\n" } for i in icons]
+    for i in icons { files.push(File { path: "site/svg/${i.name}.svg", text: pasted(i) }) }
+    files.push(File { path: "site/icons.json", text: listing(icons) })
+    files.push(File { path: "site/llms.txt", text: guide(icons, from.llms) })
     files.push(File { path: "dist/sprite.svg", text: sprite(icons) })
     files.push(File { path: "dist/index.js", text: script(icons) })
     files.push(File { path: "dist/index.d.ts", text: types(icons) })
     files.push(File { path: "lib/bloodicons.blood", text: library(icons) })
-    files.push(File { path: "site/index.html", text: gallery(icons, page) })
-    files.push(File { path: "site/docs/index.html", text: inner(icons, page, docs, "docs")? })
-    files.push(File { path: "site/about/index.html", text: inner(icons, page, about, "about")? })
+    files.push(File { path: "site/index.html", text: gallery(icons, from.page) })
+    files.push(File { path: "site/docs/index.html", text: inner(icons, from.page, from.docs, "docs")? })
+    files.push(File { path: "site/about/index.html", text: inner(icons, from.page, from.about, "about")? })
     files
 }
 

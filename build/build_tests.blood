@@ -82,7 +82,7 @@ test "names must work as file names and identifiers" {
 }
 
 /// The parts of the front page that the other pages use.
-const FRONT: str = "<head>\n<link rel=\"stylesheet\" href=\"site.css\">\n</head>\n<body id=\"top\">\n<a class=\"skip\" href=\"#icons\">Skip to the icons</a>\n<a href=\"#top\" aria-label=\"Bloodicons, back to top\"></a>\n<!-- site nav -->\n<main>\n<!-- count --><!-- icons -->\n</main>\n<footer><use href=\"#logo\"/><a href=\"#icons\">Icons</a><a href=\"docs/#use\">Add</a><!-- group links --><img src=\"huh.jpg\">\n</footer>\n"
+const FRONT: str = "<head>\n<link rel=\"stylesheet\" href=\"site.css\">\n</head>\n<body id=\"top\">\n<a class=\"skip\" href=\"#icons\">Skip to the icons</a>\n<a href=\"#top\" aria-label=\"Bloodicons, back to top\"></a>\n<!-- site nav -->\n<main>\n<!-- count --><!-- icons -->\n</main>\n<footer><use href=\"#logo\"/><a href=\"#icons\">Icons</a><a href=\"docs/#use\">Add</a><a href=\"llms.txt\">For AI agents</a><!-- group links --><img src=\"huh.jpg\">\n</footer>\n"
 
 /// A repository in memory with one icon.
 fn seed() needs { std.sys.Fs } fails { std.sys.IoError } {
@@ -94,6 +94,7 @@ fn seed() needs { std.sys.Fs } fails { std.sys.IoError } {
     std.sys.write_text("icons/one.svg", drawing("<path d=\"M8 8H16V16H8Z\"/>"))?
     std.sys.write_text("build/page.html", FRONT)?
     for page in ["docs", "about"] { std.sys.write_text("build/$page.html", "<!-- header --><!-- picks --><!-- icon one --><!-- footer -->\n")? }
+    std.sys.write_text("build/llms.txt", "<!-- count -->\n<!-- icons -->\n")?
 }
 
 test "check fails until the files are written, and again when a drawing changes" {
@@ -111,10 +112,12 @@ test "the file of a removed icon is cleared away" {
     provide { std.sys.MemFs, std.sys.Stdio.Capture } {
         seed()?
         assert run(false)? == 0
-        std.sys.write_text("dist/svg/gone.svg", "old")?
-        assert run(true)? == 1
-        assert run(false)? == 0
-        assert !std.sys.Fs.exists("dist/svg/gone.svg")?
+        for dir in ["dist/svg", "site/svg"] {
+            std.sys.write_text("$dir/gone.svg", "old")?
+            assert run(true)? == 1
+            assert run(false)? == 0
+            assert !std.sys.Fs.exists("$dir/gone.svg")?
+        }
     }
 }
 
@@ -148,6 +151,18 @@ test "the gallery shows every icon and names each group once" {
     }
 }
 
+test "agents get every icon with its words, and its name in each format" {
+    let icon = read_icon(entry("drop-off"), drawing("<path class=\"drop\" fill=\"currentColor\" d=\"M9 14H11V20H9Z\"/>\n<path d=\"M8 8H16V16H8Z\"/>"))?
+    assert pasted(icon).contains("var(--drop,currentColor)")
+    let icons = [move icon]
+    assert guide(icons, "<!-- count -->|<!-- icons -->") == "1|### Tools\n\n- drop-off: one two"
+    let listed = std.json.decode<Vec<Listed>>(listing(icons))?
+    assert listed[0].tags == ["one", "two"]
+    assert listed[0].svg.ends_with("/svg/drop-off.svg")
+    assert listed[0].js == "iconDropOff"
+    assert listed[0].blood == "Icon.DropOff"
+}
+
 test "the docs have the header and footer of the front page, one folder down" {
     let icons = [read_icon(entry("one"), drawing("<path d=\"M8 8H16V16H8Z\"/>"))?]
     let page = inner(icons, FRONT, "<!-- head -->|<!-- header -->|<!-- icon one -->|<!-- footer -->", "docs")?
@@ -159,6 +174,7 @@ test "the docs have the header and footer of the front page, one folder down" {
     assert parts[3].contains("href=\"../#icons\"")
     assert parts[3].contains("<use href=\"#logo\"/>")
     assert parts[3].contains("href=\"../docs/#use\"")
+    assert parts[3].contains("href=\"../llms.txt\"")
     assert parts[3].contains("src=\"../huh.jpg\"")
     assert parts[3].contains("href=\"../#icons\" data-group=\"Tools\"")
     assert gallery(icons, FRONT).contains("<nav class=\"switch\" aria-label=\"Site\"><a href=\"./docs/\">Docs</a><a href=\"./about/\">About</a></nav>")
