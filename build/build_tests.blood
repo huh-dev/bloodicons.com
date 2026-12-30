@@ -1,0 +1,173 @@
+namespace build
+
+fn entry(name: str) -> Entry { Entry { name: name.clone(), group: "Tools", tags: "one two", hang: [8.0, 16.0, 14.0, 16.0] } }
+
+fn drawing(body: str) -> str { "$ROOT\n  $body\n</svg>\n" }
+
+fn refusal(name: str, source: str) -> str {
+    try {
+        let _ = read_icon(entry(name), source)?
+        "accepted"
+    } catch { Bad { why, .. } => why }
+}
+
+test "a good drawing is accepted, and its blood can be coloured" {
+    let icon = read_icon(entry("a-b"), drawing("<path class=\"drop\" fill=\"currentColor\" d=\"M8 8H16V16H8Z\"/>\n<path d=\"M8 8H16V12H8Z\"/>"))?
+    assert icon.themed().contains("fill=\"var(--drop,currentColor)\"")
+    assert icon.plain().contains("<path d=\"M8 8h8v8H8Z\"/>")
+    assert !icon.plain().contains("class=")
+}
+
+test "an icon can be shown without its blood" {
+    let icon = read_icon(entry("a"), drawing("<path class=\"drop\" fill=\"currentColor\" d=\"M9 10H11V20H9Z\"/>\n<path d=\"M8 4H16V12H8Z\"/>\n<path d=\"M5 5H6V6H5Z\"/>"))?
+    assert icon.dry() == "<path d=\"M8 4h8v8H8Z\"/><path d=\"M5 5H6V6H5Z\"/>"
+    assert icon.frame() == "3.625 1.125 13.75 13.75"
+}
+
+test "a drawing in the outer unit of the grid is refused" {
+    assert refusal("a", drawing("<path d=\"M0 8H12V16H0Z\"/>")).starts_with("it reaches into the outer unit")
+}
+
+test "the box is that of the icon without its blood" {
+    let icon = read_icon(entry("a"), drawing("<path class=\"drop\" fill=\"currentColor\" d=\"M9 14H11V20H9Z\"/>\n<path d=\"M8 8H16V16H8Z\"/>"))?
+    assert numbers(icon.box) == "8.0 8.0 16.0 16.0"
+    assert gallery([icon], "<!-- icons -->\n").contains("data-box=\"8.0 8.0 16.0 16.0\" data-hang=\"8.0 16.0 14.0 16.0\"")
+}
+
+test "blood needs a place to hang from" {
+    let bad = Entry { name: "a", group: "", tags: "", hang: [16.0, 8.0, 14.0, 16.0] }
+    let why = try {
+        let _ = read_icon(bad, drawing("<path d=\"M8 8H16V16H8Z\"/>"))?
+        "accepted"
+    } catch { Bad { why, .. } => why }
+    assert why.contains("hang")
+}
+
+test "an empty drawing is refused" {
+    assert refusal("a", drawing("<path d=\"\"/>")) == "it is empty"
+}
+
+test "other colours and another first line are refused" {
+    assert refusal("a", drawing("<path fill=\"#f00\" d=\"M8 8H16V16H8Z\"/>")).starts_with("only currentColor")
+    assert refusal("a", "<svg>\n<path d=\"M8 8H16V16H8Z\"/>\n</svg>").starts_with("the first line")
+}
+
+test "a path is written in as few letters as possible" {
+    assert tight("M5.5 14V17.1A1.5 1.5 0 0 0 8.5 17.1V14Z")? == "M5.5 14v3.1a1.5 1.5 0 0 0 3 0V14Z"
+    assert tight("M 0.50,0.5 L 10.5 0.50 L 10.5 -0.05 Z")? == "M.5.5h10V-.05Z"
+    assert tight("m2 2 4 4h2zm1 1")? == "M2 2L6 6H8ZM3 3"
+    // Lines to nowhere, and the one that Z draws anyway.
+    assert tight("M2 2H8H8V8L2 2Z")? == "M2 2H8V8Z"
+    // The flags of an arc are not places.
+    assert tight("M12 12a4 4 0 1 1 8 0A4 4 0 1 1 12 12Z")? == "M12 12a4 4 0 1 1 8 0 4 4 0 1 1-8 0Z"
+}
+
+test "a path that is tight stays as it is" {
+    for d in ["M12 3.3S5.7 10.4 5.7 14.3A6.3 6.3 0 0 0 18.3 14.3C18.3 10.4 12 3.3 12 3.3Z", "M3 1.4H5.4V10Q7 8 9 10T13 10"] {
+        let once = tight(d)?
+        assert tight(once)? == once
+        assert once.len() < d.len()
+    }
+}
+
+test "a path that cannot be read is refused" {
+    assert refusal("a", drawing("<path d=\"M8 8K16 16\"/>")) == "it has a path that cannot be read"
+    assert refusal("a", drawing("<path d=\"M8 8L16\"/>")) == "it has a path that cannot be read"
+}
+
+test "names must work as file names and identifiers" {
+    for name in ["", "-a", "a-", "a--b", "A", "a b", "../a", "2d"] { assert !is_name(name) }
+    assert is_name("drop-off")
+    assert pascal("drop-off") == "DropOff"
+}
+
+/// The parts of the front page that the other pages use.
+const FRONT: str = "<head>\n<link rel=\"stylesheet\" href=\"site.css\">\n</head>\n<body id=\"top\">\n<a class=\"skip\" href=\"#icons\">Skip to the icons</a>\n<a href=\"#top\" aria-label=\"Bloodicons, back to top\"></a>\n<!-- site nav -->\n<main>\n<!-- count --><!-- icons -->\n</main>\n<footer><use href=\"#logo\"/><a href=\"#icons\">Icons</a><a href=\"docs/#use\">Add</a><!-- group links --><img src=\"huh.jpg\">\n</footer>\n"
+
+/// A repository in memory with one icon.
+fn seed() needs { std.sys.Fs } fails { std.sys.IoError } {
+    std.sys.Fs.make_dir_all("icons")?
+    std.sys.Fs.make_dir_all("build")?
+    std.sys.Fs.make_dir_all("lib")?
+    std.sys.Fs.make_dir_all("site")?
+    std.sys.write_text("icons/icons.json", "[{\"name\":\"one\",\"group\":\"Tools\",\"tags\":\"\",\"hang\":[8,16,14,16]}]")?
+    std.sys.write_text("icons/one.svg", drawing("<path d=\"M8 8H16V16H8Z\"/>"))?
+    std.sys.write_text("build/page.html", FRONT)?
+    for page in ["docs", "about"] { std.sys.write_text("build/$page.html", "<!-- header --><!-- picks --><!-- icon one --><!-- footer -->\n")? }
+}
+
+test "check fails until the files are written, and again when a drawing changes" {
+    provide { std.sys.MemFs, std.sys.Stdio.Capture } {
+        seed()?
+        assert run(true)? == 1
+        assert run(false)? == 0
+        assert run(true)? == 0
+        std.sys.write_text("icons/one.svg", drawing("<path d=\"M8 9H16V16H8Z\"/>"))?
+        assert run(true)? == 1
+    }
+}
+
+test "the file of a removed icon is cleared away" {
+    provide { std.sys.MemFs, std.sys.Stdio.Capture } {
+        seed()?
+        assert run(false)? == 0
+        std.sys.write_text("dist/svg/gone.svg", "old")?
+        assert run(true)? == 1
+        assert run(false)? == 0
+        assert !std.sys.Fs.exists("dist/svg/gone.svg")?
+    }
+}
+
+test "a drawing that is not listed is refused" {
+    provide { std.sys.MemFs, std.sys.Stdio.Capture } {
+        seed()?
+        std.sys.write_text("icons/two.svg", drawing("<path d=\"M8 8H16V16H8Z\"/>"))?
+        let why = try {
+            let _ = read_icons()?
+            "accepted"
+        } catch {
+            Bad { why, .. } => why,
+            std.sys.IoError { .. } => "could not read",
+            std.Malformed { .. } => "not text",
+            std.json.Bad { .. } => "not JSON",
+        }
+        assert why == "it is not in icons.json"
+    }
+}
+
+test "the gallery shows every icon and names each group once" {
+    let icons = [read_icon(entry(name), drawing("<path d=\"M8 8H16V16H8Z\"/>"))? for name in ["one", "two"]]
+    let page = gallery(icons, "<!-- count -->|<!-- groups -->|<!-- icons -->\n|<!-- group links -->")
+    let parts = page.split("|")
+    assert parts[0] == "2"
+    assert parts[1] == "<button type=\"button\" role=\"option\" tabindex=\"-1\" aria-selected=\"false\" data-group=\"Tools\">Tools</button>"
+    assert parts[3] == "<li><a href=\"#icons\" data-group=\"Tools\">Tools <span>2</span></a></li>"
+    for name in ["one", "two"] {
+        assert parts[2].contains("data-name=\"$name\" aria-label=\"Open $name\"")
+        assert parts[2].contains("<span class=\"name\">$name</span>")
+    }
+}
+
+test "the docs have the header and footer of the front page, one folder down" {
+    let icons = [read_icon(entry("one"), drawing("<path d=\"M8 8H16V16H8Z\"/>"))?]
+    let page = inner(icons, FRONT, "<!-- head -->|<!-- header -->|<!-- icon one -->|<!-- footer -->", "docs")?
+    let parts = page.split("|")
+    assert parts[0].contains("href=\"../site.css\"")
+    assert parts[1].contains("<a href=\"../\">Icons</a><a href=\"../docs/\" aria-current=\"page\">Docs</a><a href=\"../about/\">About</a>")
+    assert !parts[1].contains("<button")
+    assert parts[2] == "<path d=\"M8 8h8v8H8Z\"/>"
+    assert parts[3].contains("href=\"../#icons\"")
+    assert parts[3].contains("<use href=\"#logo\"/>")
+    assert parts[3].contains("href=\"../docs/#use\"")
+    assert parts[3].contains("src=\"../huh.jpg\"")
+    assert parts[3].contains("href=\"../#icons\" data-group=\"Tools\"")
+    assert gallery(icons, FRONT).contains("<a href=\"./\" aria-current=\"page\">Icons</a><a href=\"./docs/\">Docs</a>")
+}
+
+test "a header the docs cannot use is refused" {
+    let why = try {
+        let _ = inner([], FRONT.replace("href=\"#top\"", ""), "", "docs")?
+        "accepted"
+    } catch { Bad { why, .. } => why }
+    assert why.contains("it is gone")
+}
