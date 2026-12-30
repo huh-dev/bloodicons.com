@@ -1,0 +1,67 @@
+namespace serve
+
+const PAGE: str = "about/index.html"
+const CLAUDE: str = "User-Agent: Mozilla/5.0 (compatible; Claude-User/1.0; +Claude-User@anthropic.com)\r\n"
+const PERSON: str = "User-Agent: Mozilla/5.0 (Macintosh) Safari/605\r\nSec-Fetch-Site: same-origin\r\n"
+
+/// A site in memory with one page and one script.
+fn site() needs { std.sys.Fs } fails { std.sys.IoError } {
+    std.sys.Fs.make_dir_all("site/about")?
+    std.sys.write_text("site/$PAGE", "about")?
+    std.sys.write_text("site/a.js", "1")?
+}
+
+test "a browser, an assistant and a crawler are told apart" {
+    assert visitor("Mozilla/5.0 (Macintosh) Safari/605") == .Person
+    assert visitor("Mozilla/5.0; compatible; ChatGPT-User/1.0; +https://openai.com/bot") == .Agent
+    assert visitor("DuckAssistBot/1.2") == .Agent
+    assert visitor("Mozilla/5.0 (compatible; ClaudeBot/1.0)") == .Crawler
+    assert visitor("Mozilla/5.0 HeadlessChrome/140") == .Crawler
+}
+
+test "a person counts once for each word from the page" {
+    provide { std.sys.MemFs, std.sys.Clock.Test } { site()?; provide { Visits.File("visits.txt", 41), App.Gallery("site", [PAGE, "a.js"]) } {
+        assert http.call(.Get, "/about/", PERSON).status == 200
+        assert Visits.total() == 41
+        assert http.call(.Post, "/api/visits", PERSON).body.as_bytes() == b"{\"total\":42}"
+        assert http.call(.Get, "/api/visits", PERSON).body.as_bytes() == b"{\"total\":42}"
+        assert load_total("visits.txt")? == 42
+    } }
+}
+
+test "other sites and crawlers cannot add a visit" {
+    provide { std.sys.MemFs, std.sys.Clock.Test } { site()?; provide { Visits.File("visits.txt", 0), App.Gallery("site", [PAGE]) } {
+        assert http.call(.Post, "/api/visits", "").status == 403
+        assert http.call(.Post, "/api/visits", "Sec-Fetch-Site: cross-site\r\n").status == 403
+        assert http.call(.Post, "/api/visits", "User-Agent: Googlebot\r\nSec-Fetch-Site: same-origin\r\n").status == 200
+        assert http.call(.Get, "/about/", "User-Agent: Googlebot\r\n").status == 200
+        assert Visits.total() == 0
+    } }
+}
+
+test "an agent counts once in half an hour, and only for pages" {
+    provide { std.sys.MemFs, std.sys.Clock.Test } { site()?; provide { Visits.File("visits.txt", 0), App.Gallery("site", [PAGE, "a.js"]) } {
+        assert http.call(.Get, "/a.js", CLAUDE).status == 200
+        assert Visits.total() == 0
+        for _ in 0..3 { assert http.call(.Get, "/about/", CLAUDE).status == 200 }
+        assert Visits.total() == 1
+        assert http.call(.Get, "/about/", "${CLAUDE}X-Real-IP: 192.0.2.7\r\n").status == 200
+        assert Visits.total() == 2
+    } }
+}
+
+test "the next visit of an agent begins half an hour later" {
+    let seen: Map<str, u64> = Map.new()
+    let t = Tally { total: 0, seen: move seen }
+    assert begins(mut t, "a", 5)
+    assert !begins(mut t, "a", 4 + SAME_VISIT_MS)
+    assert begins(mut t, "a", 5 + SAME_VISIT_MS)
+}
+
+test "a broken total stops the server instead of starting over" {
+    provide { std.sys.MemFs } {
+        assert load_total("visits.txt")? == 0
+        std.sys.write_text("visits.txt", "12x")?
+        assert try { let _ = load_total("visits.txt")?; false } catch { std.Malformed { .. } => true, std.Overflow { .. } => false, std.sys.IoError { .. } => false }
+    }
+}
