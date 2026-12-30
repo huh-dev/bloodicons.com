@@ -386,5 +386,20 @@
   { "name": "door", "group": "Places", "tags": "exit enter room open", "hang": [5.8, 18.2, 14.1, 15] },
   { "name": "toilet", "group": "Places", "tags": "wc bathroom restroom", "hang": [8.9, 14.4, 14.1, 15] },
   { "name": "stairs", "group": "Places", "tags": "steps climb level floor", "hang": [5.1, 18.9, 14.1, 15] },
-  { "name": "cone", "group": "Places", "tags": "traffic road work warning", "hang": [5.4, 18.6, 14.1, 15] }
+  { "name": "cone", "group": "Places", "tags": "traffic road work warning", "hang": [5.4, 18.6, 14.1, 15] },
+  { "name": "sun", "group": "Nature", "tags": "light day weather bright theme", "hang": [10.6, 13.4, 14.8, 15.7] },
+  { "name": "rain", "group": "Nature", "tags": "weather cloud wet", "hang": [4.9, 19, 14.1, 15] },
+  { "name": "snow", "group": "Nature", "tags": "weather cloud winter cold", "hang": [13, 14, 13.9, 14.8] },
+  { "name": "storm", "group": "Nature", "tags": "weather lightning thunder cloud", "hang": [9.8, 14.1, 15.3, 17.5] },
+  { "name": "bolt", "group": "Nature", "tags": "lightning fast power energy flash", "hang": [10.9, 13.5, 15.8, 18.7] },
+  { "name": "wind", "group": "Nature", "tags": "weather air breeze blow", "hang": [6.2, 13.9, 12.2, 13.1] },
+  { "name": "fog", "group": "Nature", "tags": "weather mist cloud haze", "hang": [10.9, 17.6, 14.1, 15] },
+  { "name": "snowflake", "group": "Nature", "tags": "cold winter freeze ice", "hang": [9.8, 14.2, 12.7, 13.6] },
+  { "name": "thermometer", "group": "Nature", "tags": "temperature fever heat weather", "hang": [9.3, 14.7, 13, 14.6] },
+  { "name": "umbrella", "group": "Nature", "tags": "rain weather protect insurance", "hang": [7.8, 12.5, 17.8, 19.6] },
+  { "name": "rainbow", "group": "Nature", "tags": "weather colour pride", "hang": [14.4, 16.3, 13.5, 14.7] },
+  { "name": "sunrise", "group": "Nature", "tags": "morning dawn day", "hang": [4.8, 19.2, 14.1, 15] },
+  { "name": "fire", "group": "Nature", "tags": "flame hot burn trending", "hang": [9.4, 14.6, 13.6, 14.7] },
+  { "name": "waves", "group": "Nature", "tags": "water sea ocean swim", "hang": [8.6, 15.4, 12.6, 14.5] },
+  { "name": "mountain", "group": "Nature", "tags": "landscape peak hike outdoors", "hang": [3.7, 20.4, 14.1, 15] }
 ]
