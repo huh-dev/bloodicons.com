@@ -12,9 +12,6 @@
 
 Over 500 solid icons, and all of them bleed. They were made for projects written in [Blood](https://blood-lang.org), and work anywhere that can show an SVG. An icon takes the colour of your text, and its blood can have [a colour of its own](#colour-and-size).
 
-> [!NOTE]
-> The packages are not released yet. Until they are, take the icons from [`dist`](dist).
-
 ## Quick start
 
 This is for Blood. For anything else, see [other formats](#other-formats).

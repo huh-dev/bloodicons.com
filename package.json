@@ -1,7 +1,9 @@
 {
   "name": "bloodicons",
   "version": "0.1.0",
-  "description": "Icons for Blood projects.",
+  "description": "505 solid SVG icons that bleed.",
+  "keywords": ["icons", "svg", "svg-icons", "blood"],
+  "homepage": "https://bloodicons.com",
   "license": "MIT",
   "type": "module",
   "sideEffects": false,
