@@ -1,0 +1,5 @@
+.DS_Store
+node_modules/
+*.tgz
+# How many visits there were, written by the server
+/visits.txt*
