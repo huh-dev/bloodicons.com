@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+  <path class="drop" fill="currentColor" d="M7.8 11.8V19.04A1.03 1.03 0 0 0 9.85 19.04V13.82A0.62 0.62 0 0 1 11.09 13.82V15.7A1.16 1.16 0 0 0 13.41 15.7V13.82A0.62 0.62 0 0 1 14.65 13.82V21.32A1.03 1.03 0 0 0 16.7 21.32V11.8Z"/>
+  <path fill-rule="evenodd" d="M5.2 7.38A5.54 5.54 0 1 1 16.27 7.38 5.54 5.54 0 1 1 5.2 7.38ZM7.89 6.44H13.58V8.33H7.89V6.44Z"/>
+  <path fill="none" stroke="currentColor" stroke-width="2.53" stroke-linecap="round" stroke-linejoin="round" d="M15.16 11.81L17.54 14.19"/>
+</svg>
