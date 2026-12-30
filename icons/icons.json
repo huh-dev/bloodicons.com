@@ -188,5 +188,21 @@
   { "name": "heartbreak", "group": "Horror", "tags": "broken heart love sad split", "hang": [12.3, 15.6, 11.2, 14.1] },
   { "name": "cell", "group": "Horror", "tags": "blood red biology organ", "hang": [5.3, 18.7, 12.3, 14.5] },
   { "name": "tape", "group": "Horror", "tags": "tape crime scene murder warning", "hang": [6.7, 9.1, 11.9, 13] },
-  { "name": "outline", "group": "Horror", "tags": "chalk crime scene body murder", "hang": [14.9, 17.2, 17.4, 19.4] }
+  { "name": "outline", "group": "Horror", "tags": "chalk crime scene body murder", "hang": [14.9, 17.2, 17.4, 19.4] },
+  { "name": "arena", "group": "Code", "tags": "memory region allocate container", "hang": [5.5, 18.5, 14, 15.3] },
+  { "name": "borrow", "group": "Code", "tags": "reference return loan refresh loop", "hang": [7, 13, 12.6, 15] },
+  { "name": "move", "group": "Code", "tags": "ownership transfer arrow send", "hang": [3.8, 11.2, 10.8, 12.1] },
+  { "name": "shield", "group": "Code", "tags": "safe memory-safe verify protect", "hang": [6.9, 17.3, 14, 15] },
+  { "name": "gauge", "group": "Code", "tags": "fast speed benchmark performance", "hang": [5.5, 18.5, 14, 15.3] },
+  { "name": "package", "group": "Code", "tags": "box dependency module library", "hang": [5.5, 18.5, 14, 15.3] },
+  { "name": "terminal", "group": "Code", "tags": "console shell cli prompt command", "hang": [5.5, 18.5, 14, 15.3] },
+  { "name": "file", "group": "Code", "tags": "document source code page", "hang": [5.5, 18.5, 14, 15.3] },
+  { "name": "branch", "group": "Code", "tags": "git fork vein merge version", "hang": [4.5, 13.2, 12, 14.9] },
+  { "name": "search", "group": "Code", "tags": "find magnifier look inspect", "hang": [5.6, 11.8, 12.6, 14.8] },
+  { "name": "code", "group": "Code", "tags": "brackets source html developer", "hang": [14.2, 16.8, 13.4, 14.7] },
+  { "name": "braces", "group": "Code", "tags": "json object curly brackets", "hang": [13.3, 16.4, 13.7, 14.8] },
+  { "name": "bug", "group": "Code", "tags": "insect error issue debug beetle", "hang": [6.5, 17.5, 12.4, 13.9] },
+  { "name": "commit", "group": "Code", "tags": "git node version change", "hang": [7.9, 16.1, 10.3, 12.8] },
+  { "name": "merge", "group": "Code", "tags": "git join branch combine", "hang": [5.1, 9.4, 18.2, 19.7] },
+  { "name": "pull", "group": "Code", "tags": "git request review change", "hang": [15, 19.2, 18.3, 19.7] }
 ]
