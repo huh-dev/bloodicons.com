@@ -30,6 +30,7 @@
 <script src="more.js" defer></script>
 <script src="blood.js" defer></script>
 <script src="jelly.js" defer></script>
+<script src="kept.js" defer></script>
 <script src="icon.js" defer></script>
 <script src="search.js" defer></script>
 <script src="bleed.js" defer></script>
@@ -58,11 +59,11 @@
 <div class="pick" style="--wide: 5ch">
 <button type="button" class="picked" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="managers" aria-label="Package manager"><span>npm</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9 12 16 19 9"/></svg></button>
 <div class="list" id="managers" role="listbox" aria-label="Package manager">
-<button type="button" role="option" tabindex="-1" aria-selected="true" data-command="npm install bloodicons">npm</button>
-<button type="button" role="option" tabindex="-1" aria-selected="false" data-command="pnpm add bloodicons">pnpm</button>
-<button type="button" role="option" tabindex="-1" aria-selected="false" data-command="yarn add bloodicons">yarn</button>
-<button type="button" role="option" tabindex="-1" aria-selected="false" data-command="bun add bloodicons">bun</button>
-<button type="button" role="option" tabindex="-1" aria-selected="false" data-command="blood pkg add github:huh-dev/bloodicons.com@v0.1.0 --name bloodicons --path lib">blood</button>
+<button type="button" role="option" tabindex="-1" aria-selected="true" data-manager="npm" data-command="npm install bloodicons">npm</button>
+<button type="button" role="option" tabindex="-1" aria-selected="false" data-manager="pnpm" data-command="pnpm add bloodicons">pnpm</button>
+<button type="button" role="option" tabindex="-1" aria-selected="false" data-manager="yarn" data-command="yarn add bloodicons">yarn</button>
+<button type="button" role="option" tabindex="-1" aria-selected="false" data-manager="bun" data-command="bun add bloodicons">bun</button>
+<button type="button" role="option" tabindex="-1" aria-selected="false" data-manager="blood" data-command="blood pkg add github:huh-dev/bloodicons.com@v0.1.0 --name bloodicons --path lib">blood</button>
 </div>
 </div>
 <button type="button" class="command" id="install"><code>npm install bloodicons</code><i>copy</i></button>

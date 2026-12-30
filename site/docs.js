@@ -65,9 +65,9 @@ function tint(code, words) {
   }
 }
 
-// What you install with is kept in this browser. Without storage it lasts as long as the page.
+// What you install with is kept, also for the front page.
 {
-  const KEPT = "install-with", ADD = { npm: "npm install", pnpm: "pnpm add", yarn: "yarn add", bun: "bun add" };
+  const ADD = { npm: "npm install", pnpm: "pnpm add", yarn: "yarn add", bun: "bun add" };
   const managers = [...main.querySelectorAll("[data-with]")];
   const installWith = (name) => {
     for (const manager of managers) manager.setAttribute("aria-pressed", manager.dataset.with === name);
@@ -78,11 +78,10 @@ function tint(code, words) {
   };
   for (const manager of managers) manager.addEventListener("click", () => {
     installWith(manager.dataset.with);
-    try { localStorage.setItem(KEPT, manager.dataset.with); } catch { /* it is only a preference */ }
+    keep(INSTALL_WITH, manager.dataset.with);
   });
-  let kept = null;
-  try { kept = localStorage.getItem(KEPT); } catch { /* as above */ }
-  installWith(Object.hasOwn(ADD, kept) ? kept : "npm");
+  const last = kept(INSTALL_WITH);
+  installWith(Object.hasOwn(ADD, last) ? last : "npm");
 }
 
 for (const block of main.querySelectorAll(".block")) {

@@ -241,6 +241,7 @@ const coloured = (shapes, line = "currentColor") => shapes.replaceAll(PAINT, blo
     // A colour is only CSS, but the coat of a dipped icon shows in another colour than its own.
     const coat = blood.kind === "dipped" && (blood.colour === AS_DRAWN.colour) !== (before.colour === AS_DRAWN.colour);
     if (coat || ["kind", "amount", "seed"].some((key) => blood[key] !== before[key])) redraw(run);
+    document.dispatchEvent(new Event("blood"));
   };
 
   panel.addEventListener("click", (event) => {

@@ -97,6 +97,16 @@ function pick(id, then) {
   });
 }
 
+/** What was picked, kept in this browser. Without storage it lasts as long as the page: it is only a preference. */
+function keep(name, value) {
+  try { localStorage.setItem(name, value); } catch { /* as above */ }
+}
+function kept(name) {
+  try { return localStorage.getItem(name); } catch { return null; }
+}
+/** The package manager, which the front page and the docs share. */
+const INSTALL_WITH = "install-with";
+
 let hush;
 function say(text, stamp) {
   clearTimeout(hush);
