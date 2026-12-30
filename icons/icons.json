@@ -300,5 +300,18 @@
   { "name": "usb", "group": "Devices", "tags": "stick flash drive", "hang": [8.3, 15.7, 14, 14.9] },
   { "name": "calculator", "group": "Devices", "tags": "math count sum", "hang": [7.2, 16.8, 14, 14.9] },
   { "name": "robot", "group": "Devices", "tags": "bot ai assistant automation", "hang": [6.5, 17.5, 13.9, 14.8] },
-  { "name": "sim", "group": "Devices", "tags": "card mobile phone", "hang": [7.8, 16.2, 14.1, 15] }
+  { "name": "sim", "group": "Devices", "tags": "card mobile phone", "hang": [7.8, 16.2, 14.1, 15] },
+  { "name": "align-left", "group": "Text", "tags": "paragraph lines format", "hang": [5.3, 18.7, 11.4, 12.3] },
+  { "name": "align-center", "group": "Text", "tags": "paragraph lines format", "hang": [5.3, 18.7, 11.4, 12.3] },
+  { "name": "align-right", "group": "Text", "tags": "paragraph lines format", "hang": [5.3, 18.7, 11.4, 12.3] },
+  { "name": "justify", "group": "Text", "tags": "paragraph lines format align", "hang": [5.3, 18.7, 14, 14.9] },
+  { "name": "bold", "group": "Text", "tags": "strong format letter weight", "hang": [7.2, 15.2, 13.7, 14.8] },
+  { "name": "italic", "group": "Text", "tags": "slant emphasis format letter", "hang": [6.9, 14, 14.1, 15] },
+  { "name": "underline", "group": "Text", "tags": "format letter line", "hang": [6.8, 17.2, 14.1, 15] },
+  { "name": "strike", "group": "Text", "tags": "strikethrough format delete letter", "hang": [10.4, 13.6, 19.1, 20] },
+  { "name": "quote", "group": "Text", "tags": "citation blockquote testimonial text", "hang": [13.7, 20.5, 14.1, 15] },
+  { "name": "numbered", "group": "Text", "tags": "ordered list steps count", "hang": [10.7, 18, 13.7, 14.6] },
+  { "name": "indent", "group": "Text", "tags": "tab nesting format", "hang": [5.1, 18.9, 14.1, 15] },
+  { "name": "eraser", "group": "Text", "tags": "rubber delete clear remove", "hang": [10.8, 17.3, 14.1, 15] },
+  { "name": "marker", "group": "Text", "tags": "highlight pen text colour", "hang": [5, 17.6, 14.1, 15] }
 ]
