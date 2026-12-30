@@ -83,5 +83,20 @@
   { "name": "target", "group": "App", "tags": "aim goal crosshair focus", "hang": [8.6, 15.4, 11.5, 13.1] },
   { "name": "contrast", "group": "App", "tags": "theme dark light", "hang": [7.8, 16.2, 12.8, 14.6] },
   { "name": "palette", "group": "App", "tags": "colour theme paint art", "hang": [5.8, 17.5, 9.9, 14.3] },
-  { "name": "brush", "group": "App", "tags": "paint draw art", "hang": [5.8, 11.6, 12.7, 14.4] }
+  { "name": "brush", "group": "App", "tags": "paint draw art", "hang": [5.8, 11.6, 12.7, 14.4] },
+  { "name": "language", "group": "App", "tags": "translate letter text font", "hang": [5.1, 18.9, 14.1, 15] },
+  { "name": "text", "group": "App", "tags": "type font title letter", "hang": [8.2, 15.8, 19.1, 20] },
+  { "name": "mail", "group": "App", "tags": "email letter message inbox", "hang": [4, 20, 14.1, 15] },
+  { "name": "inbox", "group": "App", "tags": "tray mail receive", "hang": [4.8, 19.2, 14.1, 15] },
+  { "name": "chat", "group": "App", "tags": "message comment talk bubble", "hang": [5.3, 18.7, 11, 13.9] },
+  { "name": "chats", "group": "App", "tags": "conversation messages talk forum", "hang": [10.5, 18.6, 11.9, 14.4] },
+  { "name": "phone", "group": "App", "tags": "call telephone contact", "hang": [10, 18.5, 12.2, 14.8] },
+  { "name": "at", "group": "App", "tags": "email address mention", "hang": [8.2, 15.7, 13.1, 14.6] },
+  { "name": "hash", "group": "App", "tags": "number channel topic tag", "hang": [5.3, 18.2, 10.5, 14.6] },
+  { "name": "megaphone", "group": "App", "tags": "announce news marketing loud", "hang": [7.8, 10, 14.1, 15] },
+  { "name": "rss", "group": "App", "tags": "feed blog subscribe", "hang": [5.8, 9, 13.5, 14.8] },
+  { "name": "thumbs-up", "group": "App", "tags": "like yes good approve", "hang": [9.4, 17.2, 14.1, 15] },
+  { "name": "thumbs-down", "group": "App", "tags": "dislike no bad reject", "hang": [11.3, 13.9, 18.4, 19.8] },
+  { "name": "smile", "group": "App", "tags": "happy face emoji good", "hang": [8, 16, 13, 14.6] },
+  { "name": "frown", "group": "App", "tags": "sad face emoji bad", "hang": [7.4, 16.6, 12.5, 14.5] }
 ]
