@@ -15,7 +15,7 @@ priv const ROUTE_VISIT: u32 = 1000001
 @derive(std.Json, Copy)
 struct Total { total: u64 }
 
-/// The files in `dir`, two levels deep, as paths below it.
+/// The files in `dir`, its pages, fonts and icons, as paths below it.
 fn find_files(dir: str) -> Vec<str> needs { std.sys.Fs } fails { std.sys.IoError } {
     let out: Vec<str> = []
     for entry in std.sys.Fs.list(dir)? {
@@ -26,6 +26,11 @@ fn find_files(dir: str) -> Vec<str> needs { std.sys.Fs } fails { std.sys.IoError
     for entry in std.sys.Fs.list("$dir/fonts")? {
         if entry.name.ends_with(".woff2") { out.push("fonts/${entry.name}") }
     }
+    if std.sys.Fs.exists("$dir/svg")? {
+        for entry in std.sys.Fs.list("$dir/svg")? {
+            if entry.name.ends_with(".svg") { out.push("svg/${entry.name}") }
+        }
+    }
     out
 }
 
@@ -34,6 +39,8 @@ fn content_type(name: str) -> Option<str> {
         (".html", "text/html; charset=utf-8"),
         (".css", "text/css; charset=utf-8"),
         (".js", "text/javascript; charset=utf-8"),
+        (".txt", "text/plain; charset=utf-8"),
+        (".json", "application/json"),
         (".svg", "image/svg+xml"),
         (".png", "image/png"),
         (".jpg", "image/jpeg"),
@@ -77,7 +84,7 @@ layer App.Gallery(dir: str, files: Vec<str>): http.App needs { std.sys.Fs, Visit
             return http.Response.json(200, Total { total: Visits.total() }).with_header("Cache-Control", "no-store")
         }
         let name = files[req.route_id.to_u64()]
-        if name.ends_with(".html") { note_agent(req) }
+        if name.ends_with(".html") || name == "llms.txt" { note_agent(req) }
         try {
             let bytes = std.sys.Fs.read("$dir/$name")?
             http.Response.bytes(200, bytes).with_content_type(content_type(name) ?? "application/octet-stream").with_header("Cache-Control", "no-cache")

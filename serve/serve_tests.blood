@@ -50,6 +50,25 @@ test "an agent counts once in half an hour, and only for pages" {
     } }
 }
 
+test "an agent that reads the list of icons counts, and one that takes an icon does not" {
+    provide { std.sys.MemFs, std.sys.Clock.Test } {
+        site()?
+        std.sys.Fs.make_dir_all("site/docs")?
+        std.sys.Fs.make_dir_all("site/fonts")?
+        std.sys.Fs.make_dir_all("site/svg")?
+        for file in ["llms.txt", "icons.json", "svg/one.svg"] { std.sys.write_text("site/$file", "one")? }
+        let files = find_files("site")?
+        provide { Visits.File("visits.txt", 0, [1]), App.Gallery("site", files) } {
+            assert http.call(.Get, "/svg/one.svg", CLAUDE).status == 200
+            assert http.call(.Get, "/icons.json", CLAUDE).status == 200
+            assert Visits.total() == 0
+            assert http.call(.Get, "/llms.txt", CLAUDE).status == 200
+            assert Visits.total() == 1
+            assert http.call(.Get, "/svg/two.svg", CLAUDE).status == 404
+        }
+    }
+}
+
 test "asking for the head of a page is no visit" {
     provide { std.sys.MemFs, std.sys.Clock.Test } { site()?; provide { Visits.File("visits.txt", 0, [1]), App.Gallery("site", [PAGE]) } {
         assert http.call(.Head, "/about/", CLAUDE).status == 200
