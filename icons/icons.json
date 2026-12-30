@@ -262,5 +262,20 @@
   { "name": "mic", "group": "Media", "tags": "microphone voice record audio", "hang": [9.4, 14.6, 14.1, 15] },
   { "name": "mic-off", "group": "Media", "tags": "microphone mute silent", "hang": [9.4, 14.6, 14.1, 15] },
   { "name": "headphones", "group": "Media", "tags": "music listen audio", "hang": [15.2, 18.4, 14.1, 15] },
-  { "name": "music", "group": "Media", "tags": "note song audio", "hang": [6.3, 10, 13.4, 14.7] }
+  { "name": "music", "group": "Media", "tags": "note song audio", "hang": [6.3, 10, 13.4, 14.7] },
+  { "name": "camera", "group": "Media", "tags": "photo picture lens", "hang": [4.6, 19.4, 14.1, 15] },
+  { "name": "video", "group": "Media", "tags": "camera film record movie", "hang": [2.3, 15.2, 13.5, 14.5] },
+  { "name": "video-off", "group": "Media", "tags": "camera disabled hidden", "hang": [11.1, 13.9, 12.6, 13.5] },
+  { "name": "image", "group": "Media", "tags": "picture photo gallery", "hang": [4.6, 19.4, 14.1, 15] },
+  { "name": "images", "group": "Media", "tags": "pictures photos gallery album", "hang": [5, 16.4, 14.1, 15] },
+  { "name": "film", "group": "Media", "tags": "movie strip cinema video", "hang": [5, 19, 14.1, 15] },
+  { "name": "clapper", "group": "Media", "tags": "movie scene film action", "hang": [6.1, 18.2, 14.1, 15] },
+  { "name": "tv", "group": "Media", "tags": "television screen watch", "hang": [5.4, 18.6, 14.1, 15] },
+  { "name": "speaker", "group": "Media", "tags": "audio sound loudspeaker music", "hang": [7.5, 16.5, 14, 14.9] },
+  { "name": "radio", "group": "Media", "tags": "fm music broadcast", "hang": [5.4, 18.6, 13.9, 14.8] },
+  { "name": "disc", "group": "Media", "tags": "cd vinyl record album", "hang": [6.4, 17.6, 11.2, 14.4] },
+  { "name": "playlist", "group": "Media", "tags": "queue songs list music", "hang": [13.3, 18.1, 12.2, 14.2] },
+  { "name": "captions", "group": "Media", "tags": "subtitles cc closed", "hang": [3.9, 20.1, 14.1, 15] },
+  { "name": "cast", "group": "Media", "tags": "stream screen airplay chromecast", "hang": [13.6, 18.9, 13.6, 14.6] },
+  { "name": "broadcast", "group": "Media", "tags": "live podcast antenna stream", "hang": [10.6, 13.4, 14.1, 15] }
 ]
