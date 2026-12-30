@@ -1,0 +1,117 @@
+/* The gallery. Type, colours and stamps are those of bloodtrail.dev. */
+@font-face { font-family: "OpenMono"; src: url("fonts/openmono-kinky-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "OpenMono"; src: url("fonts/openmono-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "OpenMono Cond"; src: url("fonts/openmono-cond-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Anton"; src: url("fonts/anton.woff2") format("woff2"); font-display: swap; }
+:root {
+  color-scheme: dark;
+  --ground: #0a0a0a; --box: #131211; --lift: #1d1b1a; --line: #262626; --line-lit: #505050;
+  --ink: #fff; --ink-1: #e6e6e6; --ink-2: #a2a2a2; --ink-3: #898989;
+  --red: #dc1f3a; --red-text: #f4475f; --drop: #f23652; --blood: currentColor; --stamp: #e8324c;
+  --text: "OpenMono", ui-monospace, Menlo, monospace;
+  --head: "OpenMono Cond", "OpenMono", monospace;
+  --big: "Anton", Impact, sans-serif;
+  --out: cubic-bezier(.16, 1, .3, 1);
+  --side: 32px;
+  --bar: 96px; /* The header. */
+  --top: 12px; /* Where what stays in view stands: at the top of the window, or below the header when that is back. */
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html:has(header.back, header :focus-visible) { --top: var(--bar); }
+html { scroll-padding-top: calc(var(--top) + 16px); background: var(--ground); scrollbar-color: var(--line-lit) transparent; -webkit-text-size-adjust: 100%; }
+body { position: relative; max-width: 1680px; margin: 0 auto; padding: 0 var(--side) 72px; color: var(--ink); font: 400 16px/1.65 var(--text); font-variant-ligatures: none; -webkit-font-smoothing: antialiased; }
+h1, h2, p, ul { margin: 0; padding: 0; font: inherit; }
+ul { list-style: none; }
+button, input { font: inherit; color: inherit; }
+button { padding: 0; border: 0; background: none; cursor: pointer; }
+::selection { background: var(--red); color: #fff; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+#icons:focus { outline: none; }
+.defs { position: absolute; }
+.said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.skip { position: absolute; left: var(--side); top: -80px; z-index: 4; padding: 8px 16px; background: var(--ink); color: #000; }
+.skip:focus { top: 8px; }
+
+/* Header. It scrolls away with the page, drips and all, and common.js brings it back when you scroll up. The skull is in the middle of the window. */
+header:is(.back, :has(:focus-visible)) { top: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  header { transition: top .25s var(--out); }
+  .side { transition: top .25s var(--out), max-height .25s var(--out); }
+}
+@media (prefers-reduced-motion: reduce) { header.back { animation: fade .15s; } }
+header { position: sticky; top: calc(var(--bar) * -1 - 40px); z-index: 2; background: var(--ground); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: var(--bar); }
+.lockup { --cap: 32px; display: flex; align-items: flex-start; width: max-content; height: var(--cap); color: var(--red); font: 400 calc(var(--cap) / .86)/1 var(--big); text-transform: uppercase; text-decoration: none; filter: url(#plate); }
+.lockup svg { height: var(--cap); margin-right: calc(var(--cap) * .2); fill: currentColor; }
+.lockup span { line-height: var(--cap); }
+.lockup:hover { color: var(--drop); }
+.switch { grid-area: 1 / 1; display: flex; margin-left: -14px; }
+.switch a { position: relative; display: flex; align-items: center; min-height: 44px; padding: 0 14px; color: var(--ink-2); font: 500 20px/1 var(--head); letter-spacing: .04em; text-decoration: none; text-transform: uppercase; transition: color .15s; }
+.switch a:hover, .switch [aria-current] { color: var(--ink); }
+.switch a:active { color: var(--red-text); }
+.switch [aria-current]::before { content: ""; position: absolute; inset: auto 14px 6px; height: 3px; background: var(--red); filter: url(#ink); }
+/* From page to page the line slides over to the new name. The page itself asks for that, in its head. */
+@media (prefers-reduced-motion: no-preference) {
+  .switch [aria-current]::before { view-transition-name: stamp; }
+  .switch { view-transition-name: switch; }
+  ::view-transition-group(stamp) { z-index: 1; animation-duration: .32s; animation-timing-function: var(--out); }
+  ::view-transition-group(switch) { z-index: 2; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .18s; }
+}
+/* The tag hangs from the top of the window, as on bloodtrail.dev. */
+.tag { position: relative; grid-area: 1 / 3; place-self: start end; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; width: 58px; height: 76px; color: var(--ground); font: 700 14px/1 var(--text); text-decoration: none; isolation: isolate; }
+.tag::before { content: ""; position: absolute; z-index: -1; left: 0; top: 0; width: 100%; aspect-ratio: 58 / 112; background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 58 112'><path fill='%23e8324c' d='M0 0H58V78a5 5 0 0 1-10 0a4 4 0 0 0-8 0V101a6 6 0 0 1-12 0V80a4 4 0 0 0-8 0V88a5 5 0 0 1-10 0V76a3 3 0 0 0-5-2A3.5 3.5 0 0 1 0 72Z'/></svg>") 0 0 / 100% 100%; filter: url(#plate); transform-origin: top; pointer-events: none; }
+.tag:hover::before { filter: url(#plate) brightness(1.15); }
+.tag svg { width: 26px; fill: currentColor; }
+@media (prefers-reduced-motion: no-preference) {
+  .tag::before { transition: transform .3s var(--out); }
+  .tag:is(:hover, :focus-visible)::before { transform: scaleY(1.09); }
+  .tag:active::before { transform: scaleY(1.03); }
+}
+
+/* The skull. skull.js says where it looks, in --x and --y, and starts the splash. */
+.mark { grid-area: 1 / 2; width: 68px; height: 68px; color: var(--red); transition: color .15s; }
+.mark:hover { color: var(--drop); }
+.mark svg { --x: 0; --y: 0; display: block; width: 100%; height: 100%; overflow: visible; fill: currentColor; }
+.mark svg * { transform-box: view-box; }
+.eyes { fill: #000; transform: translate(calc(var(--x) * 1.4px), calc(var(--y) * 1.2px)); }
+.pupil { transform: translate(calc(var(--x) * 3.6px), calc(var(--y) * 3.4px)); }
+.lean { transform: translate(calc(var(--x) * 1.2px), calc(var(--y) * 1px)) rotate(calc(var(--x) * 4deg)); transform-origin: 50% 80%; }
+.skull { transform-origin: 50% 92%; }
+.mark .lid { transform-box: fill-box; transform-origin: 50% 66%; }
+.spray path { opacity: 0; transform-origin: 50% 50%; }
+@media (prefers-reduced-motion: reduce) { .splash { animation: dip .18s ease-out; } }
+@media (prefers-reduced-motion: no-preference) {
+  .splash .skull { animation: squash .7s both; }
+  .splash .lid { animation: wince .7s both; }
+  .splash .spray path { animation: spray .7s var(--out) both; }
+}
+@keyframes dip { from { opacity: .45; } }
+@keyframes squash {
+  0% { transform: none; }
+  16% { transform: scale(1.16, .76); animation-timing-function: var(--out); }
+  42% { transform: scale(.93, 1.1); }
+  68% { transform: scale(1.03, .97); }
+  100% { transform: none; }
+}
+@keyframes wince {
+  0% { transform: none; }
+  14%, 36% { transform: scale(1.12, .14); }
+  60%, 100% { transform: none; }
+}
+@keyframes spray {
+  0%, 10% { opacity: 1; transform: rotate(var(--a)) translateY(8px) scale(.5); }
+  55% { opacity: 1; transform: rotate(var(--a)) translateY(var(--far)); }
+  100% { opacity: 1; transform: rotate(var(--a)) translateY(calc(var(--far) + 5px)) scale(0); }
+}
+
+/* Title. The word is as high as the canvas that bleed.js puts over it, so nothing moves when that arrives.
+   --tall is that height. A line is as high as the capitals, so both parts stand on the foot of the word. */
+h1 { --tall: min(21.5vw, 205px); display: flex; justify-content: center; gap: .2em; margin-top: 28px; font: 400 calc(var(--tall) / 1.6)/calc(var(--tall) / 1.86) var(--big); white-space: nowrap; }
+.lead, .bleed { text-transform: uppercase; }
+.lead { padding-top: .007em; } /* The canvas puts the foot that much lower. */
+.bleed { position: relative; width: calc(var(--tall) * 1.427); height: var(--tall); }
+.bleed span { display: block; }
+.bleed button { display: block; height: 100%; text-align: left; text-transform: inherit; }
+.bleed canvas { position: absolute; left: 0; top: 0; height: 100%; image-rendering: pixelated; }
+.drawn span { opacity: 0; }
