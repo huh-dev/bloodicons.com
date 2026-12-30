@@ -1,0 +1,111 @@
+/// The files made from the icons.
+namespace build
+
+priv const NOTE: str = "Made by `blood run build.main` from icons/. Do not edit."
+
+/// A generated file, by its path from the root of the repository.
+pub struct File {
+    pub path: str,
+    pub text: str,
+}
+
+/// Everything there is to write. `page` is the gallery's template, `docs` and `about` those of the other pages.
+fn outputs(icons: [Icon], page: str, docs: str, about: str) -> Vec<File> fails { Bad } {
+    let files: Vec<File> = [File { path: "dist/svg/${i.name}.svg", text: "${i.plain()}\n" } for i in icons]
+    files.push(File { path: "dist/sprite.svg", text: sprite(icons) })
+    files.push(File { path: "dist/index.js", text: script(icons) })
+    files.push(File { path: "dist/index.d.ts", text: types(icons) })
+    files.push(File { path: "lib/bloodicons.blood", text: library(icons) })
+    files.push(File { path: "site/index.html", text: gallery(icons, page) })
+    files.push(File { path: "site/docs/index.html", text: inner(icons, page, docs, "docs")? })
+    files.push(File { path: "site/about/index.html", text: inner(icons, page, about, "about")? })
+    files
+}
+
+fn sprite(icons: [Icon]) -> str {
+    let out = "<svg xmlns=\"http://www.w3.org/2000/svg\">\n<!-- $NOTE -->\n"
+    for i in icons {
+        out.push("<symbol id=\"${i.name}\" viewBox=\"0 0 24 24\" fill=\"currentColor\">${i.themed()}</symbol>\n")
+    }
+    out.push("</svg>\n")
+    out
+}
+
+/// `drop-off` to `iconDropOff`. The prefix keeps names such as `package` legal in JavaScript.
+fn js_name(name: str) -> str { "icon${pascal(name)}" }
+
+fn script(icons: [Icon]) -> str {
+    // The outer tag is written once. The mark tells bundlers that an icon nobody imports can go.
+    let out = "// $NOTE\nconst svg = (shapes) => '$ROOT' + shapes + '</svg>';\n"
+    for i in icons {
+        out.push("export const ${js_name(i.name)} = /*#__PURE__*/ svg('${i.themed()}');\n")
+    }
+    out
+}
+
+fn types(icons: [Icon]) -> str {
+    let out = "// $NOTE\n"
+    for i in icons { out.push("export declare const ${js_name(i.name)}: string;\n") }
+    out
+}
+
+/// The Blood package.
+fn library(icons: [Icon]) -> str {
+    let root = std.json.encode(ROOT)
+    let variants = std.text.join(["    ${pascal(i.name)},\n" for i in icons], "")
+    let names = std.text.join(["        .${pascal(i.name)} => \"${i.name}\",\n" for i in icons], "")
+    let bodies = std.text.join(["        .${pascal(i.name)} => ${std.json.encode(i.themed())},\n" for i in icons], "")
+    let lookup = std.text.join(["        \"${i.name}\" => .Some(.${pascal(i.name)}),\n" for i in icons], "")
+    let list = std.text.join(["\"${i.name}\"" for i in icons], ", ")
+    let head = std.text.join([
+        "/// Icons for Blood projects, as SVG text. $NOTE",
+        "namespace bloodicons",
+        "",
+        "priv const ROOT: str = $root",
+        "",
+        "@derive(Copy, Eq)",
+        "pub enum Icon {",
+    ], "\n")
+    let parts: Vec<str> = [
+        "$head\n$variants}\n",
+        "/// The name used for files and in the gallery, such as `drop-off`.\npub fn Icon.name(i: Icon) -> str {\n    match i {\n$names    }\n}\n",
+        "/// The shapes inside `<svg>`. Set `--drop` in CSS to colour the blood.\npub fn Icon.body(i: Icon) -> str {\n    match i {\n$bodies    }\n}\n",
+        "/// The whole icon, 24 by 24.\npub fn Icon.svg(i: Icon) -> str { \"$$ROOT$${i.body()}</svg>\" }\n",
+        "/// The whole icon, `px` by `px`.\npub fn Icon.sized(i: Icon, px: u64) -> str {\n    i.svg().replace(\" width=\\\"24\\\" height=\\\"24\\\"\", \" width=\\\"$$px\\\" height=\\\"$$px\\\"\")\n}\n",
+        "/// The icon called `name`, if there is one.\npub fn Icon.by_name(name: str) -> Option<Icon> {\n    match name {\n$lookup        _ => .None,\n    }\n}\n",
+        "/// Every name, in the order of the gallery.\npub fn Icon.names() -> Vec<str> { [$list] }\n",
+    ]
+    std.text.join(parts, "\n")
+}
+
+fn numbers(of: [f64]) -> str { std.text.join(["$n" for n in of], " ") }
+
+/// Fills in the gallery: every icon in order, and a button and a link in the footer for each group in the order they first appear.
+fn gallery(icons: [Icon], page: str) -> str {
+    let groups = groups_of(icons)
+    let tiles = ""
+    for i in icons {
+        tiles.push("<li data-find=\"${i.name} ${i.tags}\" data-group=\"${i.group}\" data-box=\"${numbers(i.box)}\" data-hang=\"${numbers(i.hang)}\"><button type=\"button\" class=\"tile\" data-name=\"${i.name}\" aria-label=\"Open ${i.name}\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\">${i.themed()}</svg><span class=\"name\">${i.name}</span></button></li>\n")
+    }
+    let buttons = std.text.join(["<button type=\"button\" role=\"option\" tabindex=\"-1\" aria-selected=\"false\" data-group=\"$g\">$g</button>" for g in groups], "\n")
+    let filled = page.replace("<!-- icons -->\n", tiles).replace("<!-- groups -->", buttons).replace("<!-- site nav -->", site_nav("", "./"))
+    common(icons, filled, "page.html", "")
+}
+
+/// The groups in the order they first appear.
+priv fn groups_of(icons: [Icon]) -> Vec<str> {
+    let groups: Vec<str> = []
+    for i in icons { if !groups.contains(i.group) { groups.push(i.group.clone()) } }
+    groups
+}
+
+/// Fills in what every page has. `source` is its template in `build/`, and `up` leads to the front page.
+fn common(icons: [Icon], page: str, source: str, up: str) -> str {
+    let links: Vec<str> = []
+    for g in groups_of(icons) {
+        let count: u64 = 0
+        for i in icons { if i.group == g { count += 1 } }
+        links.push("<li><a href=\"$up#icons\" data-group=\"$g\">$g <span>$count</span></a></li>")
+    }
+    page.replace("<!-- group links -->", std.text.join(links, "\n")).replace("<!-- count -->", "${icons.len()}").replace("<!-- note -->", "<!-- $NOTE The page itself is in build/$source. -->")
+}
