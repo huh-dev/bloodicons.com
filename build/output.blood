@@ -23,6 +23,7 @@ fn outputs(icons: [Icon], from: Templates) -> Vec<File> fails { Bad } {
     for i in icons { files.push(File { path: "site/svg/${i.name}.svg", text: pasted(i) }) }
     files.push(File { path: "site/icons.json", text: listing(icons) })
     files.push(File { path: "site/llms.txt", text: guide(icons, from.llms) })
+    files.push(File { path: "site/sitemap.xml", text: sitemap() })
     files.push(File { path: "dist/sprite.svg", text: sprite(icons) })
     files.push(File { path: "dist/index.js", text: script(icons) })
     files.push(File { path: "dist/index.d.ts", text: types(icons) })

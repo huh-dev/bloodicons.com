@@ -11,6 +11,8 @@ priv const DEFAULT_VISITS: str = "visits.txt"
 /// The files have their place in the list as route.
 priv const ROUTE_TOTAL: u32 = 1000000
 priv const ROUTE_VISIT: u32 = 1000001
+/// And from here on the pages in a folder, asked for without the `/` at the end.
+priv const ROUTE_BARE: u32 = 2000000
 
 @derive(std.Json, Copy)
 struct Total { total: u64 }
@@ -40,6 +42,7 @@ fn content_type(name: str) -> Option<str> {
         (".css", "text/css; charset=utf-8"),
         (".js", "text/javascript; charset=utf-8"),
         (".txt", "text/plain; charset=utf-8"),
+        (".xml", "application/xml; charset=utf-8"),
         (".json", "application/json"),
         (".svg", "image/svg+xml"),
         (".png", "image/png"),
@@ -71,6 +74,7 @@ layer App.Gallery(dir: str, files: Vec<str>): http.App needs { std.sys.Fs, Visit
     fn routes(mut b: http.RouterBuilder) fails { http.RouteConflict } {
         for i in 0..files.len() {
             b.add(.Get, "/${files[i].replace("index.html", "")}", i.to_u32())?
+            if files[i].ends_with("/index.html") { b.add(.Get, "/${files[i].replace("/index.html", "")}", ROUTE_BARE + i.to_u32())? }
         }
         b.add(.Get, "/api/visits", ROUTE_TOTAL)?
         b.add(.Post, "/api/visits", ROUTE_VISIT)?
@@ -78,6 +82,10 @@ layer App.Gallery(dir: str, files: Vec<str>): http.App needs { std.sys.Fs, Visit
 
     fn handle(mut req: http.Request) -> http.Response {
         if http.unmatched_response(req) is .Some(answer) { return answer }
+        if req.route_id >= ROUTE_BARE {
+            let page = files[(req.route_id - ROUTE_BARE).to_u64()].replace("index.html", "")
+            return http.Response.status(301).with_header("Location", "/$page")
+        }
         if req.route_id >= ROUTE_TOTAL {
             let status: u16 = if req.route_id == ROUTE_VISIT { note_person(req) } else { 200 }
             if status != 200 { return http.Response.status(status) }

@@ -82,7 +82,7 @@ test "names must work as file names and identifiers" {
 }
 
 /// The parts of the front page that the other pages use.
-const FRONT: str = "<head>\n<link rel=\"stylesheet\" href=\"site.css\">\n</head>\n<body id=\"top\">\n<a class=\"skip\" href=\"#icons\">Skip to the icons</a>\n<a href=\"#top\" aria-label=\"Bloodicons, back to top\"></a>\n<!-- site nav -->\n<main>\n<!-- count --><!-- icons -->\n</main>\n<footer><use href=\"#logo\"/><a href=\"#icons\">Icons</a><a href=\"docs/#use\">Add</a><a href=\"llms.txt\">For AI agents</a><!-- group links --><img src=\"huh.jpg\">\n</footer>\n"
+const FRONT: str = "<head>\n<link rel=\"canonical\" href=\"$SITE/\">\n<link rel=\"stylesheet\" href=\"site.css\">\n</head>\n<body id=\"top\">\n<a class=\"skip\" href=\"#icons\">Skip to the icons</a>\n<a href=\"#top\" aria-label=\"Bloodicons, back to top\"></a>\n<!-- site nav -->\n<main>\n<!-- count --><!-- icons -->\n</main>\n<footer><use href=\"#logo\"/><a href=\"#icons\">Icons</a><a href=\"docs/#use\">Add</a><a href=\"llms.txt\">For AI agents</a><!-- group links --><img src=\"huh.jpg\">\n</footer>\n"
 
 /// A repository in memory with one icon.
 fn seed() needs { std.sys.Fs } fails { std.sys.IoError } {
@@ -168,6 +168,7 @@ test "the docs have the header and footer of the front page, one folder down" {
     let page = inner(icons, FRONT, "<!-- head -->|<!-- header -->|<!-- icon one -->|<!-- footer -->", "docs")?
     let parts = page.split("|")
     assert parts[0].contains("href=\"../site.css\"")
+    assert !parts[0].contains("canonical")
     assert parts[1].contains("<nav class=\"switch\" aria-label=\"Site\"><a href=\"../docs/\" aria-current=\"page\">Docs</a><a href=\"../about/\">About</a>")
     assert !parts[1].contains("<button")
     assert parts[2] == "<path d=\"M8 8h8v8H8Z\"/>"
@@ -178,6 +179,11 @@ test "the docs have the header and footer of the front page, one folder down" {
     assert parts[3].contains("src=\"../huh.jpg\"")
     assert parts[3].contains("href=\"../#icons\" data-group=\"Tools\"")
     assert gallery(icons, FRONT).contains("<nav class=\"switch\" aria-label=\"Site\"><a href=\"./docs/\">Docs</a><a href=\"./about/\">About</a></nav>")
+}
+
+test "search engines are told of every page" {
+    let map = sitemap()
+    for page in ["", "docs/", "about/"] { assert map.contains("<loc>$SITE/$page</loc>") }
 }
 
 test "a header the docs cannot use is refused" {

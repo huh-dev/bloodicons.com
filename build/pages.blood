@@ -14,6 +14,13 @@ fn site_nav(here: str, up: str) -> str {
     "<nav class=\"switch\" aria-label=\"Site\">${std.text.join(links, "")}</nav>"
 }
 
+/// The pages for search engines. Without dates, because the build does not know when a page last changed.
+fn sitemap() -> str {
+    let urls: Vec<str> = ["<url><loc>$SITE/</loc></url>"]
+    for p in PAGES { urls.push("<url><loc>$SITE/${p.0}/</loc></url>") }
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n${std.text.join(urls, "\n")}\n</urlset>\n"
+}
+
 /// What is between two pieces of `page`.
 priv fn between(page: str, from: str, to: str) -> str fails { Bad } {
     let parts = page.split(from)
@@ -29,7 +36,7 @@ priv fn swap(text: str, from: str, to: str) -> str fails { Bad } {
 
 /// Fills in the page of one folder. `front` is the template of the front page.
 fn inner(icons: [Icon], front: str, page: str, here: str) -> str fails { Bad } {
-    let links = [line.replace("href=\"", "href=\"../") for line in between(front, "<head>", "</head>")?.lines() if line.starts_with("<link") || line.starts_with("<style>") || line.starts_with("<meta name=\"theme-color\"")]
+    let links = [line.replace("href=\"", "href=\"../") for line in between(front, "<head>", "</head>")?.lines() if (line.starts_with("<link") && !line.contains("rel=\"canonical\"")) || line.starts_with("<style>") || line.starts_with("<meta name=\"theme-color\"")]
     let head = "${std.text.join(links, "\n")}\n<link rel=\"stylesheet\" href=\"../pages.css\">\n<script src=\"../common.js\" defer></script>\n<script src=\"../inner.js\" defer></script>\n<script src=\"../skull.js\" defer></script>"
     let top = between(front, "<body id=\"top\">", "<main>")?
     top = swap(top, "<a class=\"skip\" href=\"#icons\">Skip to the icons</a>", "<a class=\"skip\" href=\"#main\">Skip to the text</a>")?

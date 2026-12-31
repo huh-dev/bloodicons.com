@@ -76,6 +76,15 @@ test "asking for the head of a page is no visit" {
     } }
 }
 
+test "a page without the slash at the end leads to the page, and is no visit" {
+    provide { std.sys.MemFs, std.sys.Clock.Test } { site()?; provide { Visits.File("visits.txt", 0, [1]), App.Gallery("site", ["index.html", PAGE]) } {
+        let answer = http.call(.Get, "/about", CLAUDE)
+        assert answer.status == 301
+        assert answer.header("Location") == .Some("/about/")
+        assert Visits.total() == 0
+    } }
+}
+
 test "a visit of an agent ends half an hour after its last request" {
     let seen: Map<str, u64> = Map.new()
     let t = Tally { total: 0, seen: move seen }
