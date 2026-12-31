@@ -25,6 +25,13 @@ fn find_files(dir: str) -> Vec<str> needs { std.sys.Fs } fails { std.sys.IoError
         if content_type(entry.name) is .Some(_) { out.push(entry.name.clone()) }
     }
     for page in ["docs", "about"] { out.push("$page/index.html") }
+    if std.sys.Fs.exists("$dir/icons")? {
+        out.push("icons/index.html")
+        for entry in std.sys.Fs.list("$dir/icons")? {
+            let page = "icons/${entry.name}/index.html"
+            if std.sys.Fs.exists("$dir/$page")? { out.push(page) }
+        }
+    }
     for entry in std.sys.Fs.list("$dir/fonts")? {
         if entry.name.ends_with(".woff2") { out.push("fonts/${entry.name}") }
     }

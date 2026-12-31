@@ -93,7 +93,8 @@ fn seed() needs { std.sys.Fs } fails { std.sys.IoError } {
     std.sys.write_text("icons/icons.json", "[{\"name\":\"one\",\"group\":\"Tools\",\"tags\":\"\",\"hang\":[8,16,14,16]}]")?
     std.sys.write_text("icons/one.svg", drawing("<path d=\"M8 8H16V16H8Z\"/>"))?
     std.sys.write_text("build/page.html", FRONT)?
-    for page in ["docs", "about"] { std.sys.write_text("build/$page.html", "<!-- header --><!-- picks --><!-- icon one --><!-- footer -->\n")? }
+    std.sys.write_text("icons/pages.json", "[{\"name\":\"one\",\"title\":\"One\",\"looks\":\"A square.\",\"use\":\"For squares.\",\"near\":[]}]")?
+    for page in ["docs", "about", "icon", "horror"] { std.sys.write_text("build/$page.html", "<!-- header --><!-- picks --><!-- icon one --><!-- footer -->\n")? }
     std.sys.write_text("build/llms.txt", "<!-- count -->\n<!-- icons -->\n")?
 }
 
@@ -118,6 +119,19 @@ test "the file of a removed icon is cleared away" {
             assert run(false)? == 0
             assert !std.sys.Fs.exists("$dir/gone.svg")?
         }
+    }
+}
+
+test "the page of an icon that lost it is cleared away" {
+    provide { std.sys.MemFs, std.sys.Stdio.Capture } {
+        seed()?
+        assert run(false)? == 0
+        assert std.sys.Fs.exists("site/icons/one/index.html")?
+        std.sys.write_text("icons/pages.json", "[]")?
+        assert run(true)? == 1
+        assert run(false)? == 0
+        assert !std.sys.Fs.exists("site/icons/one/index.html")?
+        assert run(true)? == 0
     }
 }
 
@@ -165,7 +179,7 @@ test "agents get every icon with its words, and its name in each format" {
 
 test "the docs have the header and footer of the front page, one folder down" {
     let icons = [read_icon(entry("one"), drawing("<path d=\"M8 8H16V16H8Z\"/>"))?]
-    let page = inner(icons, FRONT, "<!-- head -->|<!-- header -->|<!-- icon one -->|<!-- footer -->", "docs")?
+    let page = inner(icons, FRONT, "<!-- head -->|<!-- header -->|<!-- icon one -->|<!-- footer -->", Spot { source: "docs.html", here: "docs", up: "../" })?
     let parts = page.split("|")
     assert parts[0].contains("href=\"../site.css\"")
     assert !parts[0].contains("canonical")
@@ -181,14 +195,44 @@ test "the docs have the header and footer of the front page, one folder down" {
     assert gallery(icons, FRONT).contains("<nav class=\"switch\" aria-label=\"Site\"><a href=\"./docs/\">Docs</a><a href=\"./about/\">About</a></nav>")
 }
 
+fn alone(name: str, move near: Vec<str>) -> Alone { Alone { name: name.clone(), title: "The One", looks: "A square.", use: "For squares.", near } }
+
+fn templates() -> Templates { Templates { page: FRONT, docs: "", about: "", icon: "<!-- head -->|<!-- title -->|<!-- lower -->|<!-- name -->|<!-- js -->|<!-- source -->|<!-- near -->|<!-- footer -->", horror: "<!-- total -->|<!-- near -->", llms: "" } }
+
+test "an icon has a page of its own, two folders down" {
+    let icons = [read_icon(entry(name), drawing("<path d=\"M8 8H16V16H8Z\"/>"))? for name in ["one", "two"]]
+    let files = alone_pages(icons, [alone("one", ["two"]), alone("two", ["one"])], templates())?
+    assert files.len() == 3
+    assert files[0].path == "site/icons/one/index.html"
+    let parts = files[0].text.split("|")
+    assert parts[0].contains("href=\"../../site.css\"")
+    assert parts[1] == "The One" && parts[2] == "the one" && parts[3] == "one" && parts[4] == "iconOne"
+    assert parts[5].starts_with("&lt;svg xmlns=") && parts[5].ends_with("&lt;/svg&gt;")
+    assert parts[6].contains("href=\"../two/\"")
+    assert parts[7].contains("href=\"../../docs/#use\"")
+    assert files[2].text.starts_with("2|") && files[2].text.contains("href=\"one/\"")
+}
+
+test "a page for an icon that is not there, or that leads to one without a page, is refused" {
+    let icons = [read_icon(entry("one"), drawing("<path d=\"M8 8H16V16H8Z\"/>"))?]
+    let lists: Vec<Vec<Alone>> = [[alone("gone", [])], [alone("one", ["gone"])], [alone("one", []), alone("one", [])]]
+    for list in lists {
+        let why = try {
+            let _ = alone_pages(icons, list, templates())?
+            "accepted"
+        } catch { Bad { why, .. } => why }
+        assert why.contains("pages.json")
+    }
+}
+
 test "search engines are told of every page" {
-    let map = sitemap()
-    for page in ["", "docs/", "about/"] { assert map.contains("<loc>$SITE/$page</loc>") }
+    let map = sitemap([alone("one", [])])
+    for page in ["", "docs/", "about/", "icons/", "icons/one/"] { assert map.contains("<loc>$SITE/$page</loc>") }
 }
 
 test "a header the docs cannot use is refused" {
     let why = try {
-        let _ = inner([], FRONT.replace("href=\"#top\"", ""), "", "docs")?
+        let _ = inner([], FRONT.replace("href=\"#top\"", ""), "", Spot { source: "docs.html", here: "docs", up: "../" })?
         "accepted"
     } catch { Bad { why, .. } => why }
     assert why.contains("it is gone")

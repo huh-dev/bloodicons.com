@@ -1,4 +1,4 @@
-/// The docs and the about page. They have their text in `build/docs.html` and `build/about.html`, and take the header and
+/// The docs, the about page and the pages of single icons. They have their text in the templates in `build/`, and take the header and
 /// the footer from `build/page.html`, so those are written once.
 namespace build
 
@@ -15,9 +15,11 @@ fn site_nav(here: str, up: str) -> str {
 }
 
 /// The pages for search engines. Without dates, because the build does not know when a page last changed.
-fn sitemap() -> str {
+fn sitemap(alone: [Alone]) -> str {
     let urls: Vec<str> = ["<url><loc>$SITE/</loc></url>"]
     for p in PAGES { urls.push("<url><loc>$SITE/${p.0}/</loc></url>") }
+    urls.push("<url><loc>$SITE/icons/</loc></url>")
+    for a in alone { urls.push("<url><loc>$SITE/icons/${a.name}/</loc></url>") }
     "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n${std.text.join(urls, "\n")}\n</urlset>\n"
 }
 
@@ -34,21 +36,25 @@ priv fn swap(text: str, from: str, to: str) -> str fails { Bad } {
     text.replace(from, to)
 }
 
-/// Fills in the page of one folder. `front` is the template of the front page.
-fn inner(icons: [Icon], front: str, page: str, here: str) -> str fails { Bad } {
-    let links = [line.replace("href=\"", "href=\"../") for line in between(front, "<head>", "</head>")?.lines() if (line.starts_with("<link") && !line.contains("rel=\"canonical\"")) || line.starts_with("<style>") || line.starts_with("<meta name=\"theme-color\"")]
-    let head = "${std.text.join(links, "\n")}\n<link rel=\"stylesheet\" href=\"../pages.css\">\n<script src=\"../common.js\" defer></script>\n<script src=\"../inner.js\" defer></script>\n<script src=\"../skull.js\" defer></script>"
+/// Where a page is: the name of its template, its folder if that is in the header, and what leads to the front page.
+struct Spot { source: str, here: str, up: str }
+
+/// Fills in a page in a folder. `front` is the template of the front page.
+fn inner(icons: [Icon], front: str, page: str, spot: Spot) -> str fails { Bad } {
+    let up = spot.up.clone()
+    let links = [line.replace("href=\"", "href=\"$up") for line in between(front, "<head>", "</head>")?.lines() if (line.starts_with("<link") && !line.contains("rel=\"canonical\"")) || line.starts_with("<style>") || line.starts_with("<meta name=\"theme-color\"")]
+    let head = "${std.text.join(links, "\n")}\n<link rel=\"stylesheet\" href=\"${up}pages.css\">\n<script src=\"${up}common.js\" defer></script>\n<script src=\"${up}inner.js\" defer></script>\n<script src=\"${up}skull.js\" defer></script>"
     let top = between(front, "<body id=\"top\">", "<main>")?
     top = swap(top, "<a class=\"skip\" href=\"#icons\">Skip to the icons</a>", "<a class=\"skip\" href=\"#main\">Skip to the text</a>")?
-    top = swap(top, "href=\"#top\" aria-label=\"Bloodicons, back to top\"", "href=\"../\" aria-label=\"Bloodicons, the icons\"")?
-    top = swap(top, "<!-- site nav -->", site_nav(here, "../"))?
-    top = top.replace("href=\"llms.txt\"", "href=\"../llms.txt\"")
-    let foot = between(front, "</main>", "</footer>")?.replace("<a href=\"#", "<a href=\"../#").replace("src=\"", "src=\"../").replace("href=\"#top\" aria-label=\"Bloodicons, back to top\"", "href=\"../\" aria-label=\"Bloodicons, the icons\"").replace("href=\"docs/", "href=\"../docs/").replace("href=\"about/", "href=\"../about/").replace("href=\"llms.txt\"", "href=\"../llms.txt\"")
+    top = swap(top, "href=\"#top\" aria-label=\"Bloodicons, back to top\"", "href=\"$up\" aria-label=\"Bloodicons, the icons\"")?
+    top = swap(top, "<!-- site nav -->", site_nav(spot.here, up))?
+    top = top.replace("href=\"llms.txt\"", "href=\"${up}llms.txt\"")
+    let foot = between(front, "</main>", "</footer>")?.replace("<a href=\"#", "<a href=\"$up#").replace("src=\"", "src=\"$up").replace("href=\"#top\" aria-label=\"Bloodicons, back to top\"", "href=\"$up\" aria-label=\"Bloodicons, the icons\"").replace("href=\"docs/", "href=\"${up}docs/").replace("href=\"about/", "href=\"${up}about/").replace("href=\"icons/", "href=\"${up}icons/").replace("href=\"llms.txt\"", "href=\"${up}llms.txt\"")
     let picks = std.text.join(["<button type=\"button\" value=\"${i.name}\" aria-pressed=\"${i.name == "arena"}\" aria-label=\"${i.name}\" title=\"${i.name}\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\">${i.themed()}</svg></button>" for i in icons if i.group == PICKS], "\n")
     let out = page.replace("<!-- head -->", head).replace("<!-- header -->", top).replace("<!-- footer -->", "$foot\n</footer>").replace("<!-- picks -->", picks)
     for i in icons {
         if !out.contains(" ${i.name} -->") { continue }
         out = out.replace("<!-- icon ${i.name} -->", i.themed()).replace("<!-- dry ${i.name} -->", i.dry()).replace("<!-- frame ${i.name} -->", i.frame())
     }
-    common(icons, out, "$here.html", "../")
+    common(icons, out, spot.source, up)
 }

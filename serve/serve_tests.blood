@@ -56,6 +56,8 @@ test "an agent that reads the list of icons counts, and one that takes an icon d
         std.sys.Fs.make_dir_all("site/docs")?
         std.sys.Fs.make_dir_all("site/fonts")?
         std.sys.Fs.make_dir_all("site/svg")?
+        std.sys.Fs.make_dir_all("site/icons/one")?
+        std.sys.write_text("site/icons/one/index.html", "one")?
         for file in ["llms.txt", "icons.json", "svg/one.svg"] { std.sys.write_text("site/$file", "one")? }
         let files = find_files("site")?
         provide { Visits.File("visits.txt", 0, [1]), App.Gallery("site", files) } {
@@ -65,6 +67,9 @@ test "an agent that reads the list of icons counts, and one that takes an icon d
             assert http.call(.Get, "/llms.txt", CLAUDE).status == 200
             assert Visits.total() == 1
             assert http.call(.Get, "/svg/two.svg", CLAUDE).status == 404
+            assert http.call(.Get, "/icons/one/", PERSON).status == 200
+            assert http.call(.Get, "/icons/one", PERSON).status == 301
+            assert http.call(.Get, "/icons/two/", PERSON).status == 404
         }
     }
 }

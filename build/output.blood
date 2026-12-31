@@ -14,23 +14,26 @@ struct Templates {
     page: str,
     docs: str,
     about: str,
+    icon: str,
+    horror: str,
     llms: str,
 }
 
 /// Everything there is to write.
-fn outputs(icons: [Icon], from: Templates) -> Vec<File> fails { Bad } {
+fn outputs(icons: [Icon], alone: [Alone], from: Templates) -> Vec<File> fails { Bad } {
     let files: Vec<File> = [File { path: "dist/svg/${i.name}.svg", text: "${i.plain()}\n" } for i in icons]
     for i in icons { files.push(File { path: "site/svg/${i.name}.svg", text: pasted(i) }) }
     files.push(File { path: "site/icons.json", text: listing(icons) })
     files.push(File { path: "site/llms.txt", text: guide(icons, from.llms) })
-    files.push(File { path: "site/sitemap.xml", text: sitemap() })
+    files.push(File { path: "site/sitemap.xml", text: sitemap(alone) })
+    for f in alone_pages(icons, alone, from)? { files.push(File { path: f.path.clone(), text: f.text.clone() }) }
     files.push(File { path: "dist/sprite.svg", text: sprite(icons) })
     files.push(File { path: "dist/index.js", text: script(icons) })
     files.push(File { path: "dist/index.d.ts", text: types(icons) })
     files.push(File { path: "lib/bloodicons.blood", text: library(icons) })
     files.push(File { path: "site/index.html", text: gallery(icons, from.page) })
-    files.push(File { path: "site/docs/index.html", text: inner(icons, from.page, from.docs, "docs")? })
-    files.push(File { path: "site/about/index.html", text: inner(icons, from.page, from.about, "about")? })
+    files.push(File { path: "site/docs/index.html", text: inner(icons, from.page, from.docs, Spot { source: "docs.html", here: "docs", up: "../" })? })
+    files.push(File { path: "site/about/index.html", text: inner(icons, from.page, from.about, Spot { source: "about.html", here: "about", up: "../" })? })
     files
 }
 

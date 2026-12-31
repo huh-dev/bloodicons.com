@@ -170,6 +170,31 @@ body:has(.docs) header:not(.back, :has(:focus-visible)) { background: none; }
   .parts-here summary .ic { transition: transform .2s var(--out); }
 }
 
+/* The page of one icon, and the list of those that have one. */
+.one { max-width: 1080px; margin-inline: auto; padding-top: 40px; }
+.one h1 { position: static; display: block; width: auto; height: auto; overflow: visible; clip-path: none; color: var(--ink); font: 500 clamp(38px, 4vw, 56px)/1.12 var(--head); letter-spacing: -.02em; text-wrap: balance; white-space: normal; }
+.one section { margin-top: 88px; }
+.one h2 { margin-bottom: 20px; font-size: clamp(28px, 2.6vw, 36px); }
+.one .intro { margin-bottom: 16px; }
+.one > .grid { margin-top: 40px; }
+.trail ol { display: flex; flex-wrap: wrap; align-items: baseline; margin: 0 0 16px; padding: 0; list-style: none; color: var(--ink-2); }
+.trail a { display: inline-block; padding: 8px 0; }
+.trail li + li::before { content: "/"; margin: 0 1ch; color: var(--ink-3); }
+.meet { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px 56px; align-items: center; }
+.plate { --drop: #f23652; display: grid; place-items: center; aspect-ratio: 1; background: var(--box); color: var(--ink); }
+.plate svg { width: 68%; }
+.one .take { margin-top: 32px; }
+.one .take .file { display: grid; place-items: center; text-decoration: none; }
+.one .or { margin-top: 20px; }
+.sizes { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-around; gap: 24px; padding: 40px 32px; background: #fff; }
+/* Six in a row, or three, so that none is left over. The names always show: they are what the links are called. */
+.named { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.one > .named { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.text .named .tile { color: var(--ink); text-decoration: none; }
+.named .tile { --drop: #f23652; }
+.named .tile svg { margin-top: -28px; }
+.named .name { display: block; text-align: center; }
+
 /* About, in one column. A click on the three icons plays them again. */
 .who { max-width: 600px; margin-inline: auto; padding-top: 48px; text-align: center; }
 .who h1 { display: block; margin: 0; font: 500 clamp(38px, 4vw, 56px)/1.12 var(--head); letter-spacing: -.02em; text-wrap: balance; }
@@ -209,6 +234,14 @@ body:has(.docs) header:not(.back, :has(:focus-visible)) { background: none; }
 .flaps u { width: 14px; line-height: 50px; text-decoration: none; }
 
 @media (max-width: 700px) {
+  .one { padding-top: 16px; }
+  .one section { margin-top: 64px; }
+  .meet { grid-template-columns: minmax(0, 1fr); }
+  .plate { aspect-ratio: 4 / 3; }
+  .plate svg { width: auto; height: 78%; }
+  .sizes { padding: 32px 16px; }
+  .named, .one > .named { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .named .name { padding: 0 4px; line-height: 1.3; }
   .who { padding-top: 32px; }
   .who h1 { font-size: 38px; }
   .who h2 { font-size: 26px; }

@@ -1,0 +1,71 @@
+/// The icons with a page of their own, and the page that lists them. A search engine cannot find an icon in the gallery, and it
+/// takes no interest in a page that says nothing, so only the icons in `icons/pages.json` have one, each with its own words.
+namespace build
+
+/// An entry in `icons/pages.json`.
+@derive(std.Json)
+struct Alone {
+    name: str,
+    /// What people call it, with a capital.
+    title: str,
+    /// What the drawing shows, in one sentence. It is also what a search engine shows.
+    looks: str,
+    /// What it is for, and when another icon is better.
+    use: str,
+    /// Icons that go with it. They have a page too.
+    near: Vec<str>,
+}
+
+/// The icon called `name`.
+priv fn find_icon(icons: [Icon], name: str) -> u64 fails { Bad } {
+    for n in 0..icons.len() { if icons[n].name == name { return n } }
+    fail Bad { name: name.clone(), why: "it is in pages.json, and there is no such icon" }
+}
+
+/// A card that leads to the page of an icon. `up` leads to the folder with those pages.
+priv fn card(icon: Icon, title: str, up: str) -> str {
+    "<li><a class=\"tile\" href=\"$up${icon.name}/\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\">${icon.themed()}</svg><span class=\"name\">$title</span></a></li>"
+}
+
+/// The cards of `names`, in that order.
+priv fn cards(icons: [Icon], alone: [Alone], names: [str], up: str) -> str fails { Bad } {
+    let out: Vec<str> = []
+    for name in names {
+        let found = [a.title.clone() for a in alone if a.name == name]
+        if found.is_empty() { fail Bad { name: name.clone(), why: "it is in \"near\" in pages.json, and has no page" } }
+        out.push(card(icons[find_icon(icons, name)?], found[0], up))
+    }
+    std.text.join(out, "\n")
+}
+
+/// The words go into HTML, attributes and JSON as they are.
+priv fn check_words(a: Alone) fails { Bad } {
+    for text in [a.title.clone(), a.looks.clone(), a.use.clone()] {
+        if text.is_empty() { fail Bad { name: a.name.clone(), why: "it needs a title, looks and use in pages.json" } }
+        for sign in ["\"", "<", ">", "&", "\\", "\n"] {
+            if text.contains(sign) { fail Bad { name: a.name.clone(), why: "its words in pages.json cannot have $sign" } }
+        }
+    }
+}
+
+/// The page of every icon in `alone`, and the one that lists them.
+fn alone_pages(icons: [Icon], alone: [Alone], from: Templates) -> Vec<File> fails { Bad } {
+    let files: Vec<File> = []
+    let seen: Set<str> = Set.new()
+    for a in alone {
+        check_words(a)?
+        if !seen.insert(a.name.clone()) { fail Bad { name: a.name.clone(), why: "it is in pages.json twice" } }
+        let icon = icons[find_icon(icons, a.name)?]
+        let source = pasted(icon).trim().replace("<", "&lt;").replace(">", "&gt;")
+        let words = std.text.join([tag.clone() for tag in icon.tags.split(" ") if !tag.is_empty()], ", ")
+        // Around the page first: the header and footer have places of their own.
+        let page = inner(icons, from.page, from.icon, Spot { source: "icon.html", here: "", up: "../../" })?
+        page = page.replace("<!-- near -->", cards(icons, alone, a.near, "../")?).replace("<!-- shapes -->", icon.themed()).replace("<!-- source -->", source).replace("<!-- words -->", words)
+        page = page.replace("<!-- name -->", a.name).replace("<!-- title -->", a.title).replace("<!-- lower -->", std.text.ascii_lower_str(a.title)).replace("<!-- looks -->", a.looks).replace("<!-- use -->", a.use).replace("<!-- js -->", js_name(a.name)).replace("<!-- pascal -->", pascal(a.name))
+        files.push(File { path: "site/icons/${a.name}/index.html", text: page })
+    }
+    let names = [a.name.clone() for a in alone]
+    let list = inner(icons, from.page, from.horror, Spot { source: "horror.html", here: "", up: "../" })?
+    files.push(File { path: "site/icons/index.html", text: list.replace("<!-- near -->", cards(icons, alone, names, "")?).replace("<!-- total -->", "${alone.len()}") })
+    files
+}
