@@ -197,6 +197,32 @@ test "the gallery shows every icon and names each group once" {
     }
 }
 
+/// The text of the file at `path`.
+fn text_of(files: [File], path: str) -> str { std.text.join([f.text.clone() for f in files if f.path == path], "|") }
+
+test "every framework has a component for each icon" {
+    let icons = [read_icon(entry("drop-off"), drawing("<path class=\"drop\" fill=\"currentColor\" d=\"M9 14H11V20H9Z\"/>\n<path d=\"M8 8H16V16H8Z\"/>"))?]
+    let files = components(icons)
+    let shapes = icons[0].themed()
+    for path in ["dist/react.js", "dist/vue.js"] { assert text_of(files, path).contains("export const DropOff = /*#__PURE__*/ icon(\"DropOff\", '$shapes');") }
+    for path in ["dist/react.d.ts", "dist/vue.d.ts", "dist/svelte/index.d.ts"] { assert text_of(files, path).contains("export declare const DropOff: Icon;") }
+    assert text_of(files, "dist/svelte/index.js").contains("export { default as DropOff } from \"./icons/drop-off.svelte\";")
+    assert text_of(files, "dist/svelte/icons/drop-off.svelte").contains("shapes={'$shapes'}")
+    assert text_of(files, "dist/svelte/Icon.svelte").contains("$$props()")
+}
+
+test "the Svelte component of a removed icon is cleared away" {
+    provide { std.sys.MemFs, std.sys.Stdio.Capture } {
+        seed()?
+        assert run(false)? == 0
+        std.sys.write_text("dist/svelte/icons/gone.svelte", "old")?
+        assert run(true)? == 1
+        assert run(false)? == 0
+        assert !std.sys.Fs.exists("dist/svelte/icons/gone.svelte")?
+        assert std.sys.Fs.exists("dist/svelte/Icon.svelte")?
+    }
+}
+
 test "agents get every icon with its words, and its name in each format" {
     let icon = read_icon(entry("drop-off"), drawing("<path class=\"drop\" fill=\"currentColor\" d=\"M9 14H11V20H9Z\"/>\n<path d=\"M8 8H16V16H8Z\"/>"))?
     assert pasted(icon).contains("var(--drop,currentColor)")
@@ -206,6 +232,7 @@ test "agents get every icon with its words, and its name in each format" {
     assert listed[0].tags == ["one", "two"]
     assert listed[0].svg.ends_with("/svg/drop-off.svg")
     assert listed[0].js == "iconDropOff"
+    assert listed[0].component == "DropOff"
     assert listed[0].blood == "Icon.DropOff"
 }
 

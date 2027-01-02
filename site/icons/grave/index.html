@@ -77,7 +77,8 @@
 <p>Paste the SVG into your page. It takes the colour of your text, and <code>--drop</code> gives the blood a colour of its own.</p>
 <figure class="block"><figcaption>SVG</figcaption><pre tabindex="0"><code id="svg">&lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"&gt;&lt;path fill="var(--drop,currentColor)" d="M9.27 14.45v.35q.5 0 .5.9v2.4a.69.69 0 0 0 1.37 0V15.7q0-.9.5-.9v-.35Zm2.42 0v.35q.5 0 .5.9v.69a.65.65 0 0 0 1.29 0V15.7q0-.9.5-.9v-.35Zm2.34 0v.35q.5 0 .5.9v6.05a.88.88 0 0 0 1.75 0V15.7q0-.9.5-.9v-.35Z"/&gt;&lt;path fill-rule="evenodd" d="M12 1.2a4.93 4.93 0 0 1 4.93 4.93v5.68H7.07V6.13A4.93 4.93 0 0 1 12 1.2Zm-.75 2.39h1.5v1.5h1.49V6.58H12.75V9.72h-1.5V6.58H9.76V5.09h1.49ZM5.8 12.86H18.2a.52.52 0 0 1 .53.52v.9a.52.52 0 0 1-.53.52H5.8a.52.52 0 0 1-.52-.52v-.9a.52.52 0 0 1 .52-.52Z"/&gt;&lt;/svg&gt;</code></pre></figure>
 <figure class="block"><figcaption>CSS</figcaption><pre tabindex="0"><code>.icon { color: #fff; --drop: #f23652; }</code></pre></figure>
-<p>Or import it from the package, after <code>npm install bloodicons</code>. It is a string of SVG, so it works in any framework.</p>
+<p>Or import it from the package, after <code>npm install bloodicons</code>. There it is a component for React, Vue and Svelte, and a string of SVG for everything else.</p>
+<figure class="block"><figcaption>React</figcaption><pre tabindex="0"><code>import { Grave } from "bloodicons/react";</code></pre></figure>
 <figure class="block"><figcaption>JavaScript</figcaption><pre tabindex="0"><code>import { iconGrave } from "bloodicons";</code></pre></figure>
 <p>In a project written in Blood it is a value of <code>Icon</code>.</p>
 <figure class="block"><figcaption>Blood</figcaption><pre tabindex="0"><code>let html = bloodicons.Icon.Grave.svg()</code></pre></figure>
@@ -149,7 +150,7 @@
 <li><a href="../../icons/">Horror icons</a></li>
 <li><a href="../../llms.txt">For AI agents</a></li>
 <li><a href="https://github.com/huh-dev/bloodicons.com" target="_blank" rel="noopener">GitHub</a></li>
-<li><a href="https://github.com/huh-dev/bloodicons.com/issues/new" target="_blank" rel="noopener">Request an icon</a></li>
+<li><a href="https://github.com/huh-dev/bloodicons.com/issues/new?template=icon.yml" target="_blank" rel="noopener">Request an icon</a></li>
 </ul>
 </nav>
 </footer>

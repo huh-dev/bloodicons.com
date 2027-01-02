@@ -32,6 +32,7 @@ fn outputs(icons: [Icon], alone: [Alone], from: Templates) -> Vec<File> fails { 
     files.push(File { path: "dist/sprite.svg", text: sprite(icons) })
     files.push(File { path: "dist/index.js", text: script(icons) })
     files.push(File { path: "dist/index.d.ts", text: types(icons) })
+    for f in components(icons) { files.push(File { path: f.path.clone(), text: f.text.clone() }) }
     files.push(File { path: "lib/bloodicons.blood", text: library(icons) })
     files.push(File { path: "site/index.html", text: gallery(icons, from.page) })
     files.push(File { path: "site/docs/index.html", text: inner(icons, from.page, from.docs, Spot { source: "docs.html", here: "docs", up: "../" })? })

@@ -77,7 +77,8 @@
 <p>Paste the SVG into your page. It takes the colour of your text, and <code>--drop</code> gives the blood a colour of its own.</p>
 <figure class="block"><figcaption>SVG</figcaption><pre tabindex="0"><code id="svg">&lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"&gt;&lt;path fill="var(--drop,currentColor)" d="M6.5 13v8.43a1.27 1.27 0 0 0 2.54 0V15.56a.76.76 0 0 1 1.52 0v.57a1.44 1.44 0 0 0 2.88 0v-.57a.76.76 0 0 1 1.52 0v3.11a1.27 1.27 0 0 0 2.54 0V13Z"/&gt;&lt;path fill-rule="evenodd" d="M12 4.34c.75-.45 1.64-.6 2.54-.6 2.69 0 4.48 2.39 4.48 5.53s-1.79 5.53-4.48 5.53c-.9 0-1.79-.15-2.54-.45-.75.3-1.64.45-2.54.45-2.69 0-4.48-2.39-4.48-5.53S6.77 3.74 9.46 3.74c.9 0 1.79.15 2.54.6ZM9.31 6.28l1.64 2.69H7.67Zm5.38 0l1.64 2.69H13.05ZM7.37 10.32l1.94.74 1.34-.59 1.35.74 1.35-.74 1.34.59 1.94-.74-1.94 2.54-1.49-.6-1.2.75-1.2-.75-1.49.6Z"/&gt;&lt;path fill="none" stroke="currentColor" stroke-width="1.49" stroke-linecap="round" stroke-linejoin="round" d="M12 3.44c0-.9.45-1.34 1.35-1.49"/&gt;&lt;/svg&gt;</code></pre></figure>
 <figure class="block"><figcaption>CSS</figcaption><pre tabindex="0"><code>.icon { color: #fff; --drop: #f23652; }</code></pre></figure>
-<p>Or import it from the package, after <code>npm install bloodicons</code>. It is a string of SVG, so it works in any framework.</p>
+<p>Or import it from the package, after <code>npm install bloodicons</code>. There it is a component for React, Vue and Svelte, and a string of SVG for everything else.</p>
+<figure class="block"><figcaption>React</figcaption><pre tabindex="0"><code>import { Pumpkin } from "bloodicons/react";</code></pre></figure>
 <figure class="block"><figcaption>JavaScript</figcaption><pre tabindex="0"><code>import { iconPumpkin } from "bloodicons";</code></pre></figure>
 <p>In a project written in Blood it is a value of <code>Icon</code>.</p>
 <figure class="block"><figcaption>Blood</figcaption><pre tabindex="0"><code>let html = bloodicons.Icon.Pumpkin.svg()</code></pre></figure>
@@ -149,7 +150,7 @@
 <li><a href="../../icons/">Horror icons</a></li>
 <li><a href="../../llms.txt">For AI agents</a></li>
 <li><a href="https://github.com/huh-dev/bloodicons.com" target="_blank" rel="noopener">GitHub</a></li>
-<li><a href="https://github.com/huh-dev/bloodicons.com/issues/new" target="_blank" rel="noopener">Request an icon</a></li>
+<li><a href="https://github.com/huh-dev/bloodicons.com/issues/new?template=icon.yml" target="_blank" rel="noopener">Request an icon</a></li>
 </ul>
 </nav>
 </footer>

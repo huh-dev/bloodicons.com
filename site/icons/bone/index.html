@@ -77,7 +77,8 @@
 <p>Paste the SVG into your page. It takes the colour of your text, and <code>--drop</code> gives the blood a colour of its own.</p>
 <figure class="block"><figcaption>SVG</figcaption><pre tabindex="0"><code id="svg">&lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"&gt;&lt;path fill="var(--drop,currentColor)" d="M6.07 11.75v3.24a.53.53 0 0 0 1.05 0V11.75ZM9 14.35v7.11a.8.8 0 0 0 1.6 0V14.35Z"/&gt;&lt;path d="M7.74 10.29l6.55-6.55 1.97 1.97-6.55 6.55ZM5.83 11.77A2.09 2.09 0 1 1 8.78 8.82a2.09 2.09 0 1 1-2.95 2.95Zm2.4 2.4a2.09 2.09 0 1 1 2.95-2.95 2.09 2.09 0 1 1-2.95 2.95Zm4.59-9.39a2.09 2.09 0 1 1 2.95-2.95 2.09 2.09 0 1 1-2.95 2.95Zm2.4 2.4a2.09 2.09 0 1 1 2.95-2.95 2.09 2.09 0 1 1-2.95 2.95Z"/&gt;&lt;/svg&gt;</code></pre></figure>
 <figure class="block"><figcaption>CSS</figcaption><pre tabindex="0"><code>.icon { color: #fff; --drop: #f23652; }</code></pre></figure>
-<p>Or import it from the package, after <code>npm install bloodicons</code>. It is a string of SVG, so it works in any framework.</p>
+<p>Or import it from the package, after <code>npm install bloodicons</code>. There it is a component for React, Vue and Svelte, and a string of SVG for everything else.</p>
+<figure class="block"><figcaption>React</figcaption><pre tabindex="0"><code>import { Bone } from "bloodicons/react";</code></pre></figure>
 <figure class="block"><figcaption>JavaScript</figcaption><pre tabindex="0"><code>import { iconBone } from "bloodicons";</code></pre></figure>
 <p>In a project written in Blood it is a value of <code>Icon</code>.</p>
 <figure class="block"><figcaption>Blood</figcaption><pre tabindex="0"><code>let html = bloodicons.Icon.Bone.svg()</code></pre></figure>
@@ -149,7 +150,7 @@
 <li><a href="../../icons/">Horror icons</a></li>
 <li><a href="../../llms.txt">For AI agents</a></li>
 <li><a href="https://github.com/huh-dev/bloodicons.com" target="_blank" rel="noopener">GitHub</a></li>
-<li><a href="https://github.com/huh-dev/bloodicons.com/issues/new" target="_blank" rel="noopener">Request an icon</a></li>
+<li><a href="https://github.com/huh-dev/bloodicons.com/issues/new?template=icon.yml" target="_blank" rel="noopener">Request an icon</a></li>
 </ul>
 </nav>
 </footer>

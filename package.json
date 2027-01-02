@@ -1,8 +1,8 @@
 {
   "name": "bloodicons",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "505 solid SVG icons that bleed.",
-  "keywords": ["icons", "svg", "svg-icons", "blood"],
+  "keywords": ["icons", "svg", "svg-icons", "blood", "react", "vue", "svelte"],
   "homepage": "https://bloodicons.com",
   "license": "MIT",
   "type": "module",
@@ -10,8 +10,13 @@
   "repository": "github:huh-dev/bloodicons.com",
   "exports": {
     ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./react": { "types": "./dist/react.d.ts", "default": "./dist/react.js" },
+    "./vue": { "types": "./dist/vue.d.ts", "default": "./dist/vue.js" },
+    "./svelte": { "types": "./dist/svelte/index.d.ts", "svelte": "./dist/svelte/index.js", "default": "./dist/svelte/index.js" },
     "./sprite.svg": "./dist/sprite.svg",
     "./svg/*.svg": "./dist/svg/*.svg"
   },
+  "peerDependencies": { "react": "*", "svelte": "*", "vue": "*" },
+  "peerDependenciesMeta": { "react": { "optional": true }, "svelte": { "optional": true }, "vue": { "optional": true } },
   "files": ["dist"]
 }
