@@ -54,9 +54,10 @@
     if (icon.name === word) return 1;
     if (icon.name.startsWith(word)) return 2;
     if (icon.name.includes(word)) return 3;
-    if (icon.tags.some((tag) => tag.startsWith(word))) return 4;
-    if (icon.tags.some((tag) => tag.includes(word)) || icon.group.includes(word)) return 5;
-    return 0;
+    // A whole word before a part of one, and then the first words of an icon, because those say best what it is.
+    const fits = icon.tags.map((tag, i) => (tag === word ? 4 : tag.startsWith(word) ? 5 : tag.includes(word) ? 6 : Infinity) + i / 100);
+    const best = Math.min(...fits, icon.group.includes(word) ? 7 : Infinity);
+    return best < Infinity ? best : 0;
   }
   /** The icons that have every word, names first. Equal ones stay in the order of the gallery. */
   function search(words) {
@@ -87,6 +88,13 @@
       if (far < least) [best, least] = [known, far];
     }
     return best;
+  }
+
+  /** The form for a new icon on GitHub, with the word filled in. `word` is a field of `.github/ISSUE_TEMPLATE/icon.yml`. */
+  function request(text) {
+    // A pasted page would make an address that GitHub refuses. Cut by character, because half an emoji cannot be in an address.
+    const word = [...text].slice(0, 80).join("");
+    return `https://github.com/huh-dev/bloodicons.com/issues/new?${new URLSearchParams({ template: "icon.yml", title: `Icon: ${word}`, word })}`;
   }
 
   /** The word, with what was typed marked in it. */
@@ -155,6 +163,7 @@
     $("missed-meant").hidden = !word;
     $("missed-meant").value = word;
     $("missed-meant").textContent = `search ${word}`;
+    if (!found.length) $("missed-ask").href = request(input.value.trim());
     unfold(found.length ? 0 : -1);
     say(!words.length ? "" : !found.length ? $("missed-what").textContent : found.length === 1 ? "1 icon" : `${found.length} icons`);
   }

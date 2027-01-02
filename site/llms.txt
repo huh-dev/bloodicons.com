@@ -43,547 +43,547 @@ The icons in the group Brands are logos that belong to their owners. The MIT lic
 
 ### App
 
-- start: terminal install begin
-- recorder: record camera capture
-- player: play video replay
-- server: host storage rack
-- privacy: lock secure mask
-- overview: chart bars dashboard
-- settings: gear options
-- person: user visitor account
-- folder: directory files
-- page: file document text
-- database: postgres storage sql
-- bucket: storage s3 files
-- window: browser app site
-- report: message comment feedback
-- keys: keyboard shortcuts
-- drop: blood logo
-- check: done yes ok
-- find: search look
-- hidden: eye masked private
-- bin: delete trash remove
-- moment: flag mark
-- error: broke crash bug
-- click: pointer cursor mouse
-- send: upload up arrow
-- close: x cancel dismiss exit
-- plus: add new create box
-- minus: remove collapse box
-- cross: close cancel no box
-- add: plus new create
-- less: minus remove subtract
-- tick: check done yes ok
-- menu: hamburger navigation bars
-- more: dots ellipsis options
-- more-vertical: dots ellipsis options kebab
-- drag: grip handle reorder dots
-- grid: gallery tiles view squares
-- list: rows items view
-- columns: layout split view
-- rows: layout split view
-- dashboard: layout widgets home admin
-- panel: sidebar layout drawer
-- table: spreadsheet cells data
-- sliders: filters adjust settings controls
-- filter: funnel narrow refine
-- toggle: switch on off setting
-- fill: input form field password type
-- home: house start front
-- link: url chain connect
-- unlink: broken chain disconnect
-- external: open new tab leave
-- share: send nodes social
-- copy: duplicate clone
-- edit: pencil write change
-- compose: new write pencil post
-- download: save get arrow
-- upload: send put arrow
-- bell: notification alert remind
-- bell-off: notification mute silent
-- bookmark: save read later
-- star: favorite rate best
-- pin: push stick keep
-- tag: label price category
-- lock: secure password private closed
-- unlock: open password public
-- key: password access secret
-- login: sign in enter door
-- logout: sign out leave door
-- power: off on shut down
-- info: about details note
-- help: question support faq
-- warning: alert danger caution attention
-- ban: block forbidden stop not allowed
-- loading: spinner wait busy
-- clock: time hour watch
-- history: past recent undo time
-- calendar: date day month schedule
-- zoom-in: bigger magnify plus
-- zoom-out: smaller magnify minus
-- crop: cut trim resize
-- scan: capture frame read
-- qr: code scan square
-- target: aim goal crosshair focus
-- contrast: theme dark light
-- palette: colour theme paint art
-- brush: paint draw art
-- language: translate letter text font
-- text: type font title letter
-- mail: email letter message inbox
-- inbox: tray mail receive
-- chat: message comment talk bubble
-- chats: conversation messages talk forum
-- phone: call telephone contact
-- at: email address mention
-- hash: number channel topic tag
-- megaphone: announce news marketing loud
-- rss: feed blog subscribe
-- thumbs-up: like yes good approve
-- thumbs-down: dislike no bad reject
-- smile: happy face emoji good
-- frown: sad face emoji bad
-- nobody: person anonymous visitor hidden
-- people: users team group accounts
-- person-add: user invite new account
-- id: badge card identity profile
-- access: accessibility person a11y
-- rage: click angry frustrated pointer
-- support: lifebuoy help ring rescue
-- cookie: consent biscuit privacy
-- trend-up: growth increase chart analytics
-- trend-down: decline decrease chart analytics
-- pie: chart share analytics statistics
-- chart: line graph analytics statistics
-- bars: chart graph analytics statistics
-- slabs: server storage rack host
-- mail-open: email read letter message
-- hang-up: phone call end decline
-- board: kanban tasks columns project
-- point: finger hand tap cursor press
+- start: terminal install begin run launch initialize
+- recorder: record camera capture screen webcam
+- player: play video replay watch movie screen
+- server: host storage rack database backend cloud datacenter
+- privacy: lock secure mask protected security hide
+- overview: chart bars dashboard statistics metrics analytics summary
+- settings: gear options cog preferences configuration cogwheel config
+- person: user visitor account avatar profile member customer human
+- folder: directory files documents organize
+- page: file document text article paper sheet
+- database: postgres storage sql db query mysql table data
+- bucket: storage s3 files pail water container
+- window: browser app site website webpage interface
+- report: message comment feedback complaint speech ticket
+- keys: keyboard shortcuts hotkey type typing
+- drop: blood logo liquid water ink donate
+- check: done yes ok checkmark complete success correct approved verified
+- find: search look magnifier magnifying zoom explore
+- hidden: eye masked private hide invisible unsee blind
+- bin: delete trash remove garbage rubbish waste erase discard
+- moment: flag mark milestone report country goal
+- error: broke crash bug failure problem fault wrong
+- click: pointer cursor mouse tap select press
+- send: upload up arrow submit export publish
+- close: x cancel dismiss exit cancelled abort discard times
+- plus: add new create box insert increase extra positive
+- minus: remove collapse box subtract decrease reduce negative
+- cross: close cancel no box wrong incorrect decline times
+- add: plus new create insert increase extra positive
+- less: minus remove subtract decrease reduce negative
+- tick: check done yes ok checkmark complete correct success selected
+- menu: hamburger navigation bars options list drawer
+- more: dots ellipsis options overflow actions etc
+- more-vertical: dots ellipsis options kebab overflow actions menu
+- drag: grip handle reorder dots move rearrange drop
+- grid: gallery tiles view squares layout apps blocks mosaic
+- list: rows items view bullet menu lines
+- columns: layout split view vertical kanban
+- rows: layout split view horizontal stacked list
+- dashboard: layout widgets home admin overview panels metrics
+- panel: sidebar layout drawer aside navigation column
+- table: spreadsheet cells data grid excel csv
+- sliders: filters adjust settings controls preferences configuration equalizer tune
+- filter: funnel narrow refine sieve sort search
+- toggle: switch on off setting enable disable boolean control
+- fill: input form field password type textbox username autofill
+- home: house start front homepage main building residence
+- link: url chain connect hyperlink website www connection
+- unlink: broken chain disconnect detach separate disconnected
+- external: open new tab leave outside launch website
+- share: send nodes social network distribute spread connections
+- copy: duplicate clone multiple paste replicate
+- edit: pencil write change modify rename pen draw
+- compose: new write pencil post draft create message edit
+- download: save get arrow export install receive
+- upload: send put arrow import export share
+- bell: notification alert remind alarm reminder ring subscribe
+- bell-off: notification mute silent disable unsubscribe snooze quiet
+- bookmark: save read later favorite wishlist ribbon
+- star: favorite rate best featured review rating favourite important
+- pin: push stick keep thumbtack location attach fix
+- tag: label price category badge discount sale ticket
+- lock: secure password private closed padlock security protected encrypted login
+- unlock: open password public unsecured access decrypt padlock
+- key: password access secret credentials authentication unlock token license
+- login: sign in enter door signin authentication account
+- logout: sign out leave door signout exit quit
+- power: off on shut down shutdown restart standby button
+- info: about details note information help hint tooltip
+- help: question support faq unknown confused doubt assistance
+- warning: alert danger caution attention error important risk triangle
+- ban: block forbidden stop not allowed prohibited disabled cancel restricted denied
+- loading: spinner wait busy loader progress pending throbber
+- clock: time hour watch minute second duration schedule timer
+- history: past recent undo time recover previous timeline log
+- calendar: date day month schedule year event appointment planner deadline
+- zoom-in: bigger magnify plus enlarge increase closer
+- zoom-out: smaller magnify minus reduce decrease farther
+- crop: cut trim resize photo image frame select
+- scan: capture frame read scanner camera focus barcode
+- qr: code scan square barcode qrcode phone
+- target: aim goal crosshair focus bullseye objective dart archery
+- contrast: theme dark light mode brightness accessibility half
+- palette: colour theme paint art color artist design colors
+- brush: paint draw art color artist design painting
+- language: translate letter text font translation international locale
+- text: type font title letter typography character alphabet write
+- mail: email letter message inbox envelope newsletter contact send
+- inbox: tray mail receive messages email archive
+- chat: message comment talk bubble support reply conversation dialogue
+- chats: conversation messages talk forum discussion community comments
+- phone: call telephone contact mobile ringing
+- at: email address mention username handle contact
+- hash: number channel topic tag hashtag pound numbers
+- megaphone: announce news marketing loud announcement advertisement promote campaign speaker
+- rss: feed blog subscribe news podcast updates syndication
+- thumbs-up: like yes good approve recommend positive agree vote
+- thumbs-down: dislike no bad reject negative disagree downvote
+- smile: happy face emoji good laugh smiley joy emotion fun
+- frown: sad face emoji bad unhappy cry emotion upset disappointed
+- nobody: person anonymous visitor hidden unknown guest empty missing
+- people: users team group accounts community friends crowd members customers
+- person-add: user invite new account signup register follow friend avatar
+- id: badge card identity profile license passport identification avatar name
+- access: accessibility person a11y disability wheelchair inclusive human
+- rage: click angry frustrated pointer mad furious anger annoyed
+- support: lifebuoy help ring rescue lifesaver assistance customer
+- cookie: consent biscuit privacy snack dessert sweet bakery tracking
+- trend-up: growth increase chart analytics profit rise metrics improve stocks
+- trend-down: decline decrease chart analytics loss fall metrics drop stocks
+- pie: chart share analytics statistics diagram data percentage report
+- chart: line graph analytics statistics diagram data metrics report
+- bars: chart graph analytics statistics diagram data metrics report
+- slabs: server storage rack host database stack datacenter backend
+- mail-open: email read letter message envelope unread newsletter
+- hang-up: phone call end decline disconnect reject cancel
+- board: kanban tasks columns project trello agile cards planning
+- point: finger hand tap cursor press touch click index
 
 ### Horror
 
-- drops: blood rain bleed many
-- drop-off: none disabled dry bloodless
-- heart: love like favorite health
-- pulse: heartbeat activity monitor ecg
-- bag: transfusion donate donor iv
-- test: tube vial sample lab check
-- fangs: vampire teeth bite dracula
-- knife: blade cut stab weapon
-- eye: view watch visible look
-- candle: flame light ritual fire
-- coffin: dead death grave vampire delete
-- moon: dark night mode sleep
-- skull: dead death danger bone
-- ghost: spooky halloween boo spirit
-- ghost-scared: spooky halloween boo scream
-- bat: vampire halloween night fly
-- spider: insect halloween creepy web
-- web: spider cobweb halloween network
-- grave: tombstone dead death rip cemetery
-- pumpkin: halloween jack lantern autumn
-- bone: dog skeleton dead
-- axe: weapon chop cut tool
-- scythe: death reaper weapon
-- dagger: knife weapon stab blade
-- cleaver: knife butcher weapon chop
-- saw: cut tool weapon blade
-- chainsaw: weapon tool cut horror
-- guillotine: execute kill blade death
-- eyeball: eye look creepy organ nerve
-- witch: hat halloween magic
-- cauldron: witch potion brew halloween magic
-- potion: magic bottle poison flask drink
-- snake: reptile python poison animal
-- claw: scratch monster wound attack werewolf
-- mask: hockey slasher killer friday
-- scream: mask ghost face killer horror
-- devil: demon evil hell satan
-- trident: devil weapon hell fork poseidon
-- pentagram: ritual satan magic star occult
-- splatter: blood splash stain murder
-- brain: mind think smart organ zombie
-- tooth: dentist teeth health
-- hook: meat butcher hang fishing
-- chain: link iron prison bound
-- cage: prison jail trap bars
-- lantern: light lamp dark night
-- rat: mouse animal plague rodent
-- crow: raven bird omen black
-- wolf: werewolf animal howl dog
-- monster: frankenstein halloween creature
-- mummy: halloween egypt dead wrapped
-- vampire: dracula halloween fangs face
-- zombie: hand undead dead rise grave
-- reaper: death grim hood scythe
-- haunted: house mansion halloween ghost
-- castle: fortress tower dracula crypt
-- trap: bear teeth danger jaws
-- grimoire: spell book magic dark ritual
-- planchette: ouija spirit board ghost
-- ankh: egypt life cross vampire
-- crucifix: cross church holy religion jesus
-- stake: wood vampire kill weapon
-- garlic: vampire food repel
-- stitches: wound sew scar heal
-- virus: germ bacteria disease corona
-- biohazard: danger toxic warning science
-- radioactive: nuclear danger toxic radiation
-- poison: bottle toxic danger skull
-- heartbreak: broken heart love sad split
-- cell: blood red biology organ
-- tape: tape crime scene murder warning
-- outline: chalk crime scene body murder
+- drops: blood rain bleed many wet liquid drip
+- drop-off: none disabled dry bloodless clean remove empty
+- heart: love like favorite health romance valentine lives favourite
+- pulse: heartbeat activity monitor ecg vitals health life heart cardiogram
+- bag: transfusion donate donor iv blood hospital infusion medical
+- test: tube vial sample lab check laboratory experiment science blood
+- fangs: vampire teeth bite dracula monster mouth scary
+- knife: blade cut stab weapon kill murder slasher kitchen sharp
+- eye: view watch visible look see show preview visibility vision
+- candle: flame light ritual fire wax seance memorial
+- coffin: dead death grave vampire delete funeral burial corpse casket
+- moon: dark night mode sleep crescent lunar werewolf midnight theme
+- skull: dead death danger bone skeleton head kill deadly pirate
+- ghost: spooky halloween boo spirit haunt phantom apparition specter scary
+- ghost-scared: spooky halloween boo scream afraid fear terrified shock
+- bat: vampire halloween night fly animal dracula wings scary
+- spider: insect halloween creepy web arachnid bug tarantula scary
+- web: spider cobweb halloween network trap spooky corner
+- grave: tombstone dead death rip cemetery burial funeral gravestone headstone
+- pumpkin: halloween jack lantern autumn carved scary face october squash
+- bone: dog skeleton dead remains anatomy death treat
+- axe: weapon chop cut tool hatchet lumberjack blade murder
+- scythe: death reaper weapon harvest farm blade grim
+- dagger: knife weapon stab blade murder assassin kill sharp
+- cleaver: knife butcher weapon chop kitchen blade meat murder
+- saw: cut tool weapon blade carpenter wood sharp
+- chainsaw: weapon tool cut horror massacre slasher lumberjack
+- guillotine: execute kill blade death behead decapitate execution revolution
+- eyeball: eye look creepy organ nerve gross vision anatomy
+- witch: hat halloween magic wizard costume sorcery scary
+- cauldron: witch potion brew halloween magic cook spell poison pot
+- potion: magic bottle poison flask drink spell elixir alchemy vial
+- snake: reptile python poison animal serpent venom cobra viper
+- claw: scratch monster wound attack werewolf slash rip beast marks
+- mask: hockey slasher killer friday jason villain face scary
+- scream: mask ghost face killer horror ghostface fear scary shout
+- devil: demon evil hell satan horns satanic lucifer
+- trident: devil weapon hell fork poseidon spear pitchfork neptune sea
+- pentagram: ritual satan magic star occult wicca witchcraft pentacle demon summon
+- splatter: blood splash stain murder gore gory bloody massacre
+- brain: mind think smart organ zombie intelligence thought memory psychology head
+- tooth: dentist teeth health dental molar mouth
+- hook: meat butcher hang fishing fish catch pirate
+- chain: link iron prison bound shackle linked metal captive
+- cage: prison jail trap bars bird captive locked kidnap
+- lantern: light lamp dark night oil camping glow
+- rat: mouse animal plague rodent pest vermin mice disease
+- crow: raven bird omen black poe halloween death
+- wolf: werewolf animal howl dog wild howling beast moon
+- monster: frankenstein halloween creature undead bolts scary beast
+- mummy: halloween egypt dead wrapped bandage pharaoh tomb undead
+- vampire: dracula halloween fangs face undead bloodsucker nosferatu scary
+- zombie: hand undead dead rise grave walking corpse apocalypse
+- reaper: death grim hood scythe skeleton grave kill scary
+- haunted: house mansion halloween ghost creepy abandoned scary spooky
+- castle: fortress tower dracula crypt medieval palace kingdom defense
+- trap: bear teeth danger jaws hunting snare catch steel
+- grimoire: spell book magic dark ritual witchcraft sorcery occult wizard
+- planchette: ouija spirit board ghost seance occult medium divination
+- ankh: egypt life cross vampire pharaoh immortality symbol god
+- crucifix: cross church holy religion jesus christian exorcism faith god
+- stake: wood vampire kill weapon spike slayer hunter hammer
+- garlic: vampire food repel cook vegetable bulb clove
+- stitches: wound sew scar heal suture surgery injury cut gore
+- virus: germ bacteria disease corona infection covid pandemic illness malware
+- biohazard: danger toxic warning science infection contagious contaminated hazard
+- radioactive: nuclear danger toxic radiation hazard waste fallout atomic
+- poison: bottle toxic danger skull venom deadly lethal hazard
+- heartbreak: broken heart love sad split breakup divorce hurt unlike
+- cell: blood red biology organ microbe medicine plasma round
+- tape: tape crime scene murder warning caution police barrier forbidden
+- outline: chalk crime scene body murder victim corpse detective
 
 ### Code
 
-- arena: memory region allocate container
-- borrow: reference return loan refresh loop
-- move: ownership transfer arrow send
-- shield: safe memory-safe verify protect
-- gauge: fast speed benchmark performance
-- package: box dependency module library
-- terminal: console shell cli prompt command
-- file: document source code page
-- branch: git fork vein merge version
-- search: find magnifier look inspect
-- code: brackets source html developer
-- braces: json object curly brackets
-- bug: insect error issue debug beetle
-- commit: git node version change
-- merge: git join branch combine
-- pull: git request review change
-- cloud: weather storage hosting sky
-- cloud-up: upload deploy storage hosting
-- cloud-down: download storage hosting
-- container: docker boxes ship image
-- layers: stack levels group
-- cube: box 3d block object
-- puzzle: plugin extension piece addon
-- spark: ai magic new sparkles generate
-- wand: magic ai generate auto
-- workflow: flow steps pipeline automation
-- tree-view: hierarchy sitemap structure nodes
-- network: nodes graph mesh connected
-- log: output lines history text
-- queue: jobs waiting tasks worker
-- infinity: loop forever endless
-- variable: x value name
-- null: empty none nothing zero
-- leak: pipe drip memory plumbing
-- panic: siren alarm crash emergency
-- macro: repeat command clover key
+- arena: memory region allocate container pool block heap
+- borrow: reference return loan refresh loop lend share ampersand
+- move: ownership transfer arrow send relocate migrate
+- shield: safe memory-safe verify protect security defense guard antivirus safety
+- gauge: fast speed benchmark performance speedometer meter dashboard measure
+- package: box dependency module library delivery parcel shipping archive cardboard
+- terminal: console shell cli prompt command bash code programming developer
+- file: document source code page paper sheet text
+- branch: git fork vein merge version control split vcs
+- search: find magnifier look inspect magnifying lookup explore browse zoom
+- code: brackets source html developer programming coding script
+- braces: json object curly brackets data programming config set
+- bug: insect error issue debug beetle defect problem virus debugging
+- commit: git node version change save checkpoint history point
+- merge: git join branch combine unite version control together
+- pull: git request review change pr contribute merge github
+- cloud: weather storage hosting sky sync online server backup
+- cloud-up: upload deploy storage hosting backup sync online send
+- cloud-down: download storage hosting backup sync online receive
+- container: docker boxes ship image freight shipping cargo crate
+- layers: stack levels group pages pile design sheets
+- cube: box 3d block object model shape package dimension
+- puzzle: plugin extension piece addon jigsaw integration module component
+- spark: ai magic new sparkles generate shiny glitter stars clean assistant
+- wand: magic ai generate auto wizard spell sparkle automatic
+- workflow: flow steps pipeline automation process diagram nodes ci automate
+- tree-view: hierarchy sitemap structure nodes organization parent children folders
+- network: nodes graph mesh connected topology relationships web internet
+- log: output lines history text journal console records audit
+- queue: jobs waiting tasks worker line list order pending
+- infinity: loop forever endless unlimited eternal math devops
+- variable: x value name math algebra placeholder parameter
+- null: empty none nothing zero undefined missing slash void
+- leak: pipe drip memory plumbing water plumber tap dripping
+- panic: siren alarm crash emergency police alert danger failure
+- macro: repeat command clover key mac shortcut cmd
 
 ### Arrows
 
-- right: chevron next forward
-- left: chevron previous back
-- up: chevron collapse less
-- down: chevron expand open dropdown
-- first: chevrons start skip double
-- last: chevrons end skip double
-- arrow-up: direction north top
-- arrow-right: direction east next
-- arrow-down: direction south bottom
-- arrow-left: direction west back
-- arrow-out: up right diagonal external
-- swap: exchange switch transfer left right
-- sort: order up down arrows
-- enter: return key submit newline
-- undo: back revert arrow
-- redo: forward repeat arrow
-- refresh: reload again rotate
-- sync: reload update loop
-- expand: fullscreen maximize bigger
-- shrink: minimize smaller exit fullscreen
-- split: fork divide diverge
+- right: chevron next forward arrow navigate
+- left: chevron previous back arrow navigate return
+- up: chevron collapse less arrow navigate top
+- down: chevron expand open dropdown arrow navigate select
+- first: chevrons start skip double beginning previous chevron
+- last: chevrons end skip double final newest chevron
+- arrow-up: direction north top upward increase rise scroll
+- arrow-right: direction east next forward continue navigate
+- arrow-down: direction south bottom downward decrease scroll descend
+- arrow-left: direction west back previous return navigate
+- arrow-out: up right diagonal external leave link open launch
+- swap: exchange switch transfer left right replace convert trade reverse
+- sort: order up down arrows ascending descending arrange reorder
+- enter: return key submit newline keyboard confirm linebreak
+- undo: back revert arrow reverse previous history mistake
+- redo: forward repeat arrow again restore history
+- refresh: reload again rotate update restart retry reset
+- sync: reload update loop synchronize refresh exchange
+- expand: fullscreen maximize bigger enlarge resize unfold zoom
+- shrink: minimize smaller exit fullscreen collapse reduce compress resize
+- split: fork divide diverge branch separate two choose
 
 ### Media
 
-- play: start video resume
-- pause: hold break wait
-- stop: end halt square
-- record: start capture live rec
-- forth: next skip track
-- back: previous skip track
-- fast: forward speed skip
-- rewind: backward speed skip
-- eject: remove disc open
-- repeat: loop again cycle
-- shuffle: random mix order
-- volume: sound audio loud speaker
-- mute: silent sound off quiet
-- mic: microphone voice record audio
-- mic-off: microphone mute silent
-- headphones: music listen audio
-- music: note song audio
-- camera: photo picture lens
-- video: camera film record movie
-- video-off: camera disabled hidden
-- image: picture photo gallery
-- images: pictures photos gallery album
-- film: movie strip cinema video
-- clapper: movie scene film action
-- tv: television screen watch
-- speaker: audio sound loudspeaker music
-- radio: fm music broadcast
-- disc: cd vinyl record album
-- playlist: queue songs list music
-- captions: subtitles cc closed
-- cast: stream screen airplay chromecast
-- broadcast: live podcast antenna stream
+- play: start video resume run watch begin launch
+- pause: hold break wait suspend interrupt freeze
+- stop: end halt square cancel terminate quit
+- record: start capture live rec recording dot voice
+- forth: next skip track song forward player
+- back: previous skip track song backward player
+- fast: forward speed skip quick seek
+- rewind: backward speed skip backwards seek replay
+- eject: remove disc open unmount usb cd
+- repeat: loop again cycle replay refresh
+- shuffle: random mix order randomize reorder playlist
+- volume: sound audio loud speaker noise hear music
+- mute: silent sound off quiet volume disable noise
+- mic: microphone voice record audio podcast speak sing karaoke
+- mic-off: microphone mute silent disable quiet muted
+- headphones: music listen audio headset podcast sound earphones
+- music: note song audio melody tune sound musical
+- camera: photo picture lens photography photograph snapshot image
+- video: camera film record movie recording call webcam stream
+- video-off: camera disabled hidden disable webcam call
+- image: picture photo gallery img landscape thumbnail photograph
+- images: pictures photos gallery album slideshow collection multiple
+- film: movie strip cinema video reel theater movies
+- clapper: movie scene film action director cut cinema clapperboard
+- tv: television screen watch monitor display stream show
+- speaker: audio sound loudspeaker music bass stereo volume
+- radio: fm music broadcast antenna listen station
+- disc: cd vinyl record album dvd song spin turntable
+- playlist: queue songs list music tracks song collection
+- captions: subtitles cc closed text transcript accessibility
+- cast: stream screen airplay chromecast tv share wireless display
+- broadcast: live podcast antenna stream radio wireless transmit signal
 
 ### Devices
 
-- mobile: phone smartphone cell
-- tablet: ipad screen
-- laptop: computer notebook macbook
-- monitor: screen desktop display computer
-- mouse: pointer click scroll
-- print: printer paper
-- watch: smartwatch time wrist
-- gamepad: controller game play console
-- battery: power charge full energy
-- battery-low: power empty charge
-- charging: battery power bolt
-- plug: power electric connect
-- wifi: wireless internet network
-- wifi-off: offline no internet network
-- signal: bars reception network mobile
-- bluetooth: wireless connect pair
-- chip: cpu processor hardware ai
-- memory: ram module hardware
-- disk: drive storage hard ssd
-- usb: stick flash drive
-- calculator: math count sum
-- robot: bot ai assistant automation
-- sim: card mobile phone
+- mobile: phone smartphone cell iphone android device touchscreen
+- tablet: ipad screen device mobile touchscreen
+- laptop: computer notebook macbook device pc screen work
+- monitor: screen desktop display computer pc tv device
+- mouse: pointer click scroll computer device hardware
+- print: printer paper document hardware copy
+- watch: smartwatch time wrist clock apple wearable device
+- gamepad: controller game play console gaming joystick videogame xbox playstation
+- battery: power charge full energy electricity level device
+- battery-low: power empty charge dying dead warning drained
+- charging: battery power bolt electricity charger plugged energy
+- plug: power electric connect socket outlet charger energy
+- wifi: wireless internet network connection signal online
+- wifi-off: offline no internet network disconnected disconnect connection
+- signal: bars reception network mobile cellular wireless antenna strength
+- bluetooth: wireless connect pair headset connection device
+- chip: cpu processor hardware ai microchip circuit computer semiconductor
+- memory: ram module hardware computer chip upgrade
+- disk: drive storage hard ssd hdd harddrive computer backup
+- usb: stick flash drive thumb memory portable storage
+- calculator: math count sum mathematics budget accounting numbers
+- robot: bot ai assistant automation chatbot android machine artificial
+- sim: card mobile phone esim cellular carrier chip
 
 ### Text
 
-- align-left: paragraph lines format
-- align-center: paragraph lines format
-- align-right: paragraph lines format
-- justify: paragraph lines format align
-- bold: strong format letter weight
-- italic: slant emphasis format letter
-- underline: format letter line
-- strike: strikethrough format delete letter
-- quote: citation blockquote testimonial text
-- numbered: ordered list steps count
-- indent: tab nesting format
-- eraser: rubber delete clear remove
-- marker: highlight pen text colour
+- align-left: paragraph lines format text typography alignment
+- align-center: paragraph lines format text typography alignment middle
+- align-right: paragraph lines format text typography alignment
+- justify: paragraph lines format align typography alignment full
+- bold: strong format letter weight typography thick heavy font
+- italic: slant emphasis format letter typography cursive font
+- underline: format letter line typography underscore font
+- strike: strikethrough format delete letter crossed typography remove
+- quote: citation blockquote testimonial text quotation say saying
+- numbered: ordered list steps count numbers ranking sequence
+- indent: tab nesting format margin paragraph list
+- eraser: rubber delete clear remove undo wipe correct
+- marker: highlight pen text colour highlighter annotate draw
 
 ### Files
 
-- files: documents copies pages
-- file-add: new document create page
-- file-check: done document approved page
-- file-code: source script document page
-- file-lock: private secure document page
-- folder-open: directory files browse
-- folder-add: new directory create
-- clipboard: paste copy tasks notes
-- archive: box store old files
-- attach: paperclip file attachment
-- save: floppy disk store
-- book: read library docs manual
-- book-open: read library docs learn
-- note: sticky memo post
-- news: newspaper article press blog
-- scroll: parchment ancient document contract
-- signature: sign contract agreement write
+- files: documents copies pages multiple paperwork duplicate
+- file-add: new document create page insert upload
+- file-check: done document approved page complete verified success
+- file-code: source script document page programming developer html
+- file-lock: private secure document page protected encrypted confidential
+- folder-open: directory files browse load documents project
+- folder-add: new directory create insert organize
+- clipboard: paste copy tasks notes checklist list form
+- archive: box store old files storage backup records
+- attach: paperclip file attachment paper clip upload
+- save: floppy disk store diskette download backup
+- book: read library docs manual novel reading study knowledge
+- book-open: read library docs learn reading novel study story
+- note: sticky memo post reminder postit write comment
+- news: newspaper article press blog magazine headline journalist media
+- scroll: parchment ancient document contract letter history papyrus spell
+- signature: sign contract agreement write autograph handwriting approve legal
 
 ### Shop
 
-- cart: shopping buy checkout trolley
-- basket: shopping buy checkout
-- shopping: bag buy purchase order store
-- card: credit payment bank visa
-- wallet: money payment cash
-- dollar: money price coin currency pay
-- euro: money price coin currency pay
-- coins: money change savings stack
-- cash: money bill note payment
-- bank: finance building money institution
-- receipt: invoice bill order payment
-- percent: discount sale rate
-- sale: discount offer badge percent
-- gift: present box birthday
-- truck: delivery shipping transport order
-- store: shop market front business
-- barcode: scan product price
-- scales: balance justice law weigh
-- ticket: event pass admission coupon
-- trophy: cup win prize award
-- medal: award prize winner badge
-- crown: king queen premium royal
-- gem: diamond jewel premium ruby
-- safe: vault bank secure money
-- briefcase: work job business bag
-- handbag: purse fashion bag
-- hanger: clothes wardrobe fashion
-- pound: money price coin currency pay
+- cart: shopping buy checkout trolley purchase order ecommerce store
+- basket: shopping buy checkout purchase grocery ecommerce
+- shopping: bag buy purchase order store ecommerce retail
+- card: credit payment bank visa debit creditcard checkout mastercard subscription
+- wallet: money payment cash billfold budget finance pay
+- dollar: money price coin currency pay usd finance cost payment cash
+- euro: money price coin currency pay eur finance cost payment cash
+- coins: money change savings stack cash currency finance tokens
+- cash: money bill note payment dollar banknote currency pay
+- bank: finance building money institution government court museum investment
+- receipt: invoice bill order payment purchase expense total tax
+- percent: discount sale rate percentage tax interest offer
+- sale: discount offer badge percent promotion deal coupon price
+- gift: present box birthday surprise reward christmas party
+- truck: delivery shipping transport order van lorry vehicle freight
+- store: shop market front business retail supermarket ecommerce building
+- barcode: scan product price upc checkout retail
+- scales: balance justice law weigh court weight measure compare lawyer
+- ticket: event pass admission coupon voucher concert cinema entry
+- trophy: cup win prize award champion winner achievement victory success
+- medal: award prize winner badge achievement champion first sports
+- crown: king queen premium royal winner vip prince kingdom
+- gem: diamond jewel premium ruby jewelry crystal precious stone
+- safe: vault bank secure money deposit storage lock security
+- briefcase: work job business bag career portfolio office suitcase
+- handbag: purse fashion bag shopping accessory tote
+- hanger: clothes wardrobe fashion closet laundry shirt clothing
+- pound: money price coin currency pay gbp sterling finance cost payment
 
 ### Places
 
-- place: location pin map marker address
-- map: location route travel fold
-- compass: direction navigate explore safari
-- navigate: direction arrow location gps
-- route: path directions travel way
-- signpost: direction way sign choice
-- car: drive vehicle auto taxi
-- bus: transport vehicle public coach
-- train: transport metro rail subway
-- plane: flight airplane travel airport
-- boat: ship sail sea water
-- bike: bicycle cycle ride
-- rocket: launch deploy ship startup space
-- anchor: ship sea port harbour
-- fuel: gas petrol station pump
-- traffic: light signal stop road
-- parking: car sign place
-- luggage: suitcase travel baggage trip
-- bed: sleep hotel room night
-- building: office city company apartment
-- factory: industry plant manufacturing
-- hospital: medical health clinic doctor
-- church: religion chapel wedding cross
-- tent: camping outdoors camp night
-- door: exit enter room open
-- toilet: wc bathroom restroom
-- stairs: steps climb level floor
-- cone: traffic road work warning
+- place: location pin map marker address gps here destination waypoint
+- map: location route travel fold directions navigation geography atlas
+- compass: direction navigate explore safari north navigation adventure south
+- navigate: direction arrow location gps navigation maps compass pointer
+- route: path directions travel way journey navigation trip waypoint
+- signpost: direction way sign choice directions guide navigation crossroads
+- car: drive vehicle auto taxi automobile transport driving garage
+- bus: transport vehicle public coach transit passenger school
+- train: transport metro rail subway railway transit tram
+- plane: flight airplane travel airport flying aeroplane airline vacation
+- boat: ship sail sea water sailing yacht ocean vessel
+- bike: bicycle cycle ride cycling transport sport wheel
+- rocket: launch deploy ship startup space spaceship fast boost release
+- anchor: ship sea port harbour nautical marine sailor navy
+- fuel: gas petrol station pump gasoline diesel refuel
+- traffic: light signal stop road semaphore lights crossing
+- parking: car sign place park garage vehicle
+- luggage: suitcase travel baggage trip vacation airport
+- bed: sleep hotel room night rest furniture bedroom
+- building: office city company apartment business apartments work skyscraper
+- factory: industry plant manufacturing production industrial pollution
+- hospital: medical health clinic doctor emergency ambulance building
+- church: religion chapel wedding cross christian faith building
+- tent: camping outdoors camp night vacation circus
+- door: exit enter room open doorway entrance entry
+- toilet: wc bathroom restroom lavatory loo plumbing
+- stairs: steps climb level floor staircase upstairs downstairs
+- cone: traffic road work warning construction barrier safety
 
 ### Nature
 
-- sun: light day weather bright theme
-- rain: weather cloud wet
-- snow: weather cloud winter cold
-- storm: weather lightning thunder cloud
-- bolt: lightning fast power energy flash
-- wind: weather air breeze blow
-- fog: weather mist cloud haze
-- snowflake: cold winter freeze ice
-- thermometer: temperature fever heat weather
-- umbrella: rain weather protect insurance
-- rainbow: weather colour pride
-- sunrise: morning dawn day
-- fire: flame hot burn trending
-- waves: water sea ocean swim
-- mountain: landscape peak hike outdoors
-- leaf: plant nature eco green
-- tree: plant nature forest oak
-- pine: tree forest christmas nature
-- flower: plant nature bloom garden
-- rose: flower love valentine romance
-- seedling: sprout grow plant eco
-- mushroom: fungi nature toadstool
-- paw: animal pet dog cat
-- cat: animal pet kitten
-- dog: animal pet puppy
-- rabbit: animal pet bunny easter
-- fish: animal sea food swim
-- bird: animal fly tweet
-- butterfly: insect animal nature fly
-- feather: write quill light bird
-- planet: space saturn orbit world
-- globe: world web internet earth language
+- sun: light day weather bright theme sunny summer hot brightness
+- rain: weather cloud wet rainy shower forecast drizzle
+- snow: weather cloud winter cold snowy forecast christmas
+- storm: weather lightning thunder cloud thunderstorm rain forecast
+- bolt: lightning fast power energy flash electricity electric shock quick
+- wind: weather air breeze blow windy blowing forecast
+- fog: weather mist cloud haze foggy forecast smoke
+- snowflake: cold winter freeze ice frozen snow christmas frost
+- thermometer: temperature fever heat weather cold celsius degrees sick
+- umbrella: rain weather protect insurance coverage wet shelter
+- rainbow: weather colour pride lgbt colors spectrum
+- sunrise: morning dawn day sunset horizon weather
+- fire: flame hot burn trending burning hell heat popular campfire
+- waves: water sea ocean swim surf beach pool
+- mountain: landscape peak hike outdoors hiking climb summit nature
+- leaf: plant nature eco green sustainable vegan organic environment
+- tree: plant nature forest oak wood environment park
+- pine: tree forest christmas nature evergreen xmas wood
+- flower: plant nature bloom garden spring blossom floral
+- rose: flower love valentine romance romantic floral bouquet valentines
+- seedling: sprout grow plant eco seed growth nature gardening
+- mushroom: fungi nature toadstool fungus food forest
+- paw: animal pet dog cat footprint print track
+- cat: animal pet kitten feline meow halloween
+- dog: animal pet puppy canine hound bark
+- rabbit: animal pet bunny easter hare fast cute
+- fish: animal sea food swim fishing seafood aquarium
+- bird: animal fly tweet wings dove
+- butterfly: insect animal nature fly moth wings spring
+- feather: write quill light bird pen soft plume poetry
+- planet: space saturn orbit world astronomy rings solar
+- globe: world web internet earth language international country global website browser
 
 ### Things
 
-- bulb: light idea lamp tip
-- lamp: light desk interior
-- flashlight: torch light dark
-- chair: seat furniture interior
-- sofa: couch furniture interior lounge
-- hammer: tool build fix
-- wrench: tool fix repair spanner settings
-- screwdriver: tool fix repair
-- nut: bolt tool hardware hexagon
-- ruler: measure size length design
-- scissors: cut trim snip
-- magnet: attract pull physics
-- bomb: explode danger blast crash
-- dice: game random chance luck
-- spade: card game poker casino
-- club: card game poker casino
-- chess: knight game strategy horse
-- balloon: party birthday celebrate
-- glasses: read view specs
-- shirt: clothes fashion wear tshirt
-- hat: magic top clothes gentleman
-- ring: jewel wedding engagement
-- hourglass: time wait lifetime timer
-- alarm: clock wake time morning
-- stopwatch: timer time sport fast
-- broom: clean sweep witch tidy
-- ball: football soccer sport game
-- basketball: sport ball game
-- dumbbell: gym fitness sport weight
-- guitar: music instrument rock song
-- paint: roller colour wall decorate
-- pill: medicine drug health capsule
-- bandage: plaster heal health patch wound
-- syringe: needle vaccine inject medical
-- stethoscope: doctor medical health
-- dna: gene science biology helix
-- atom: science physics react nuclear
-- flask: chemistry lab science experiment
-- microscope: science lab research biology
-- telescope: space look stars astronomy scope
-- bath: tub wash bathroom clean
-- hand: stop palm wave five high
-- fist: punch power protest fight
-- foot: step walk footprint
-- ear: listen hear sound audio
-- lips: mouth kiss speak talk
-- school: education graduation cap learn study
-- sword: weapon fight knight game blade
-- swords: fight battle versus game weapon
+- bulb: light idea lamp tip lightbulb bright inspiration electricity
+- lamp: light desk interior furniture lighting bedroom
+- flashlight: torch light dark bright beam camping
+- chair: seat furniture interior sit office
+- sofa: couch furniture interior lounge living sit settee
+- hammer: tool build fix construction nail carpenter repair
+- wrench: tool fix repair spanner settings maintenance mechanic plumber
+- screwdriver: tool fix repair screw mechanic construction
+- nut: bolt tool hardware hexagon screw mechanic metal
+- ruler: measure size length design measurement inch centimeter dimensions
+- scissors: cut trim snip haircut barber craft clip
+- magnet: attract pull physics magnetic horseshoe metal
+- bomb: explode danger blast crash explosion explosive bang war
+- dice: game random chance luck gambling roll casino die
+- spade: card game poker casino gambling suit cards
+- club: card game poker casino gambling suit cards clubs
+- chess: knight game strategy horse strategic board piece
+- balloon: party birthday celebrate celebration helium festival
+- glasses: read view specs eyeglasses vision sunglasses
+- shirt: clothes fashion wear tshirt t-shirt clothing outfit merch
+- hat: magic top clothes gentleman tophat magician accessory
+- ring: jewel wedding engagement diamond jewelry marriage propose
+- hourglass: time wait lifetime timer sand countdown pending loading
+- alarm: clock wake time morning reminder wakeup ring bell
+- stopwatch: timer time sport fast countdown race seconds speed
+- broom: clean sweep witch tidy cleaning brush housekeeping halloween
+- ball: football soccer sport game soccerball goal kick play
+- basketball: sport ball game nba hoop team
+- dumbbell: gym fitness sport weight workout exercise training muscle
+- guitar: music instrument rock song acoustic band electric concert
+- paint: roller colour wall decorate painting decorating renovation brush
+- pill: medicine drug health capsule medication pharmacy tablet prescription
+- bandage: plaster heal health patch wound band-aid injury injured hurt care
+- syringe: needle vaccine inject medical injection medicine shot vaccination
+- stethoscope: doctor medical health nurse hospital checkup
+- dna: gene science biology helix genetics genome heredity
+- atom: science physics react nuclear molecule particle electron
+- flask: chemistry lab science experiment laboratory beaker potion test
+- microscope: science lab research biology laboratory magnify study
+- telescope: space look stars astronomy scope observe discover
+- bath: tub wash bathroom clean shower bathtub water
+- hand: stop palm wave five high hello greet hi
+- fist: punch power protest fight fighting strength revolution hit
+- foot: step walk footprint feet barefoot body walking
+- ear: listen hear sound audio hearing body accessibility
+- lips: mouth kiss speak talk lipstick makeup beauty love
+- school: education graduation cap learn study university college student graduate course
+- sword: weapon fight knight game blade battle war medieval warrior sharp
+- swords: fight battle versus game weapon war combat duel medieval
 
 ### Food
 
-- coffee: cup tea mug drink break hot
-- beer: drink pub glass alcohol
-- wine: drink glass alcohol bar
-- cocktail: drink martini bar alcohol
-- bottle: wine drink alcohol
-- pizza: food slice italian
-- burger: food fast hamburger
-- cutlery: food restaurant eat fork knife
-- cake: birthday party dessert celebrate
-- ice-cream: dessert cone summer sweet
-- apple: fruit food health
-- cherry: fruit food berry
-- carrot: vegetable food health
-- egg: food breakfast easter
-- candy: sweet treat halloween sugar
-- meat: steak food butcher beef
-- bread: food bakery toast loaf
-- pot: cook kitchen soup food
-- chef: cook kitchen food restaurant
+- coffee: cup tea mug drink break hot cafe espresso beverage mocha
+- beer: drink pub glass alcohol beverage brewery bar cheers
+- wine: drink glass alcohol bar beverage red winery
+- cocktail: drink martini bar alcohol beverage party alcoholic
+- bottle: wine drink alcohol beverage water glass
+- pizza: food slice italian pizzeria lunch dinner cheese
+- burger: food fast hamburger cheeseburger lunch dinner
+- cutlery: food restaurant eat fork knife dinner lunch meal dining
+- cake: birthday party dessert celebrate anniversary sweet candles bakery
+- ice-cream: dessert cone summer sweet icecream gelato cold treat
+- apple: fruit food health healthy diet snack teacher
+- cherry: fruit food berry cherries sweet snack
+- carrot: vegetable food health healthy vegan diet
+- egg: food breakfast easter chicken protein cook
+- candy: sweet treat halloween sugar lollipop snack dessert
+- meat: steak food butcher beef protein dinner barbecue ham
+- bread: food bakery toast loaf baking breakfast wheat
+- pot: cook kitchen soup food cooking saucepan dinner
+- chef: cook kitchen food restaurant cooking hat baker
 
 ### Brands
 
-- bloodtrail: session replay logo
-- nextjs: react framework vercel logo
-- express: node server framework logo
-- hono: server framework edge logo
-- svelte: framework kit logo
-- astro: framework site logo
-- javascript: js language logo
-- html5: web markup language logo
-- react: framework library logo
-- github: git code repository logo
-- npm: package node registry logo
-- typescript: ts language logo
-- vue: framework logo
-- docker: container logo
-- discord: chat community logo
-- youtube: video play logo
-- x: twitter social logo
+- bloodtrail: session replay logo blood analytics recording
+- nextjs: react framework vercel logo next javascript web
+- express: node server framework logo expressjs javascript backend
+- hono: server framework edge logo javascript backend flame
+- svelte: framework kit logo sveltekit javascript frontend
+- astro: framework site logo javascript frontend static
+- javascript: js language logo programming code ecmascript
+- html5: web markup language logo html code frontend
+- react: framework library logo reactjs javascript frontend
+- github: git code repository logo octocat social source
+- npm: package node registry logo javascript install library
+- typescript: ts language logo programming code javascript
+- vue: framework logo vuejs javascript frontend
+- docker: container logo devops whale deploy
+- discord: chat community logo voice server gaming
+- youtube: video play logo google channel stream social
+- x: twitter social logo tweet elon post

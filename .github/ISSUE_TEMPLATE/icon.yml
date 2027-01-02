@@ -1,0 +1,21 @@
+# The search of the site opens this form with `word` filled in, see site/search.js.
+name: Request an icon
+description: You looked for an icon that is not there.
+title: "Icon: "
+labels: [enhancement]
+body:
+  - type: input
+    id: word
+    attributes:
+      label: The word
+      description: What you searched for, or what the icon shows.
+      placeholder: avatar
+    validations:
+      required: true
+  - type: textarea
+    id: use
+    attributes:
+      label: What is it for?
+      description: Where you would use the icon, and what it has to say there. A link to an icon like it helps.
+    validations:
+      required: true
