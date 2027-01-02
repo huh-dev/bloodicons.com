@@ -35,6 +35,8 @@
 <script src="blood.js" defer></script>
 <script src="jelly.js" defer></script>
 <script src="drip.js" defer></script>
+<script src="moves.js" defer></script>
+<script src="signature.js" defer></script>
 <script src="touch.js" defer></script>
 <script src="motion.js" defer></script>
 <script src="kept.js" defer></script>
@@ -192,6 +194,7 @@
 <div class="strip" id="strip">
 <div class="motions" role="group" aria-label="motion">
 <button type="button" class="motion" data-put="motion" value=""><i></i>still</button>
+<button type="button" class="motion" data-put="motion" value="signature"><i></i>signature</button>
 <button type="button" class="motion" data-put="motion" value="drips"><i></i>drip</button>
 <button type="button" class="motion" data-put="motion" value="ooze"><i></i>ooze</button>
 <button type="button" class="motion" data-put="motion" value="pour"><i></i>pour</button>
@@ -199,6 +202,10 @@
 <button type="button" class="motion" data-put="motion" value="swing"><i></i>swing</button>
 <button type="button" class="motion" data-put="motion" value="shiver"><i></i>shiver</button>
 <button type="button" class="motion" data-put="motion" value="slam"><i></i>slam</button>
+</div>
+<div class="timing" id="plays" role="group" aria-labelledby="plays-when" hidden>
+<span id="plays-when">plays</span>
+<div class="either"><button type="button" data-put="plays" value="hover">when pointed at</button><button type="button" data-put="plays" value="loop">over and over</button></div>
 </div>
 <p class="why" id="needs-blood" hidden></p>
 <p class="why" id="stands-still" hidden>your device asks for less motion, so they stand still here. the copy moves for everyone else.</p>

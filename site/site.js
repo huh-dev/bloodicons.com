@@ -12,7 +12,7 @@ function filter({ dataset: { group } }) {
   document.querySelector(".shelf").scrollIntoView();
 }
 
-/** An icon answers: one of the gallery with its blood, a large one wobbles. Where motion is reduced it only dims for a moment. */
+/** An icon answers: one of the gallery with its signature, a large one wobbles. Where motion is reduced it only dims for a moment. */
 function answer(place) {
   if (!still.matches) return place.matches(".tile") ? wakeTile(place) : window.wobble?.(place);
   place.classList.add("dims");

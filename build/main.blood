@@ -3,15 +3,19 @@
 /// `--check` writes nothing, and fails if a generated file is out of date.
 namespace build
 
-/// Reads every icon in the order of `icons.json`, and refuses drawings and entries without each other.
+/// Reads every icon in the order of `icons.json`, and refuses drawings and entries without each other, or without a signature.
 fn read_icons() -> Vec<Icon> needs { std.sys.Fs } fails { Bad, std.sys.IoError, std.Malformed, std.json.Bad } {
     let entries = std.json.decode<Vec<Entry>>(std.sys.Fs.read_text("icons/icons.json")?)?
     let seen: Set<str> = Set.new()
     let icons: Vec<Icon> = []
+    let moves = std.sys.Fs.read_text("site/moves.js")?
     for entry in entries {
         if !seen.insert(entry.name.clone()) { fail Bad { name: entry.name.clone(), why: "it is in icons.json twice" } }
         let path = "icons/${entry.name}.svg"
         if !std.sys.Fs.exists(path)? { fail Bad { name: entry.name.clone(), why: "there is no $path" } }
+        if !moves.contains("\n  ${entry.name}: \"") && !moves.contains("\n  \"${entry.name}\": \"") {
+            fail Bad { name: entry.name.clone(), why: "it has no move in site/moves.js" }
+        }
         icons.push(read_icon(entry, std.sys.Fs.read_text(path)?)?)
     }
     for file in std.sys.Fs.list("icons")? {

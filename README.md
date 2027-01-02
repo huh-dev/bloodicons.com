@@ -92,7 +92,7 @@ These have one colour, because an image cannot see the CSS of your page.
 
 Without `--drop` the blood has the colour of the icon. Without a size an icon is 24 by 24.
 
-On [the site](https://bloodicons.com) you can give every icon another kind of blood, such as drips or a puddle, and copy them that way as SVG. An icon you open there can also move, in seven ways, such as dripping, beating or swinging. Paste that SVG into your page, as it has its own CSS. The packages and files have the icons as they were drawn.
+On [the site](https://bloodicons.com) you can give every icon another kind of blood, such as drips or a puddle, and copy them that way as SVG. An icon you open there can also move. Each has a signature, a move made for that icon that plays when somebody points at it, and there are seven others, such as dripping, beating or swinging. Paste that SVG into your page, as it has its own CSS. The packages and files have the icons as they were drawn.
 
 ## Names
 
