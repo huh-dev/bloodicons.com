@@ -114,12 +114,26 @@ test "the file of a removed icon is cleared away" {
     provide { std.sys.MemFs, std.sys.Stdio.Capture } {
         seed()?
         assert run(false)? == 0
-        for dir in ["dist/svg", "site/svg"] {
+        for dir in ["dist/svg", "site/svg", "iconify"] {
             std.sys.write_text("$dir/gone.svg", "old")?
             assert run(true)? == 1
             assert run(false)? == 0
             assert !std.sys.Fs.exists("$dir/gone.svg")?
         }
+    }
+}
+
+test "Iconify gets every icon but the logos" {
+    provide { std.sys.MemFs, std.sys.Stdio.Capture } {
+        seed()?
+        assert run(false)? == 0
+        assert std.sys.Fs.read_text("iconify/one.svg")? == std.sys.Fs.read_text("dist/svg/one.svg")?
+        let listed = std.sys.Fs.read_text("icons/icons.json")?
+        std.sys.write_text("icons/icons.json", listed.replace("Tools", "Brands"))?
+        assert run(true)? == 1
+        assert run(false)? == 0
+        assert !std.sys.Fs.exists("iconify/one.svg")?
+        assert std.sys.Fs.exists("dist/svg/one.svg")?
     }
 }
 

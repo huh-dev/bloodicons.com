@@ -23,6 +23,8 @@ struct Templates {
 fn outputs(icons: [Icon], alone: [Alone], from: Templates) -> Vec<File> fails { Bad } {
     let files: Vec<File> = [File { path: "dist/svg/${i.name}.svg", text: "${i.plain()}\n" } for i in icons]
     for i in icons { files.push(File { path: "site/svg/${i.name}.svg", text: pasted(i) }) }
+    // Iconify takes in this whole folder by itself, under the MIT license, which does not cover the logos.
+    for i in icons { if i.group != "Brands" { files.push(File { path: "iconify/${i.name}.svg", text: "${i.plain()}\n" }) } }
     files.push(File { path: "site/icons.json", text: listing(icons) })
     files.push(File { path: "site/llms.txt", text: guide(icons, from.llms) })
     files.push(File { path: "site/sitemap.xml", text: sitemap(alone) })
