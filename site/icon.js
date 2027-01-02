@@ -1,6 +1,6 @@
 // An icon opened from the gallery: its settings, the code they give and the files. Uses the helpers of site.js and blood.js.
 // The blood is that of the panel, so its colour changes everywhere.
-const FIRST = { size: 24, line: "currentColor", motion: "" };
+const FIRST = { size: 24, line: "currentColor", motion: "", plays: "hover" };
 // The settings stay when another icon is opened.
 const now = { ...FIRST, name: "", on: "#0a0a0a" };
 const box = $("icon");
@@ -15,24 +15,29 @@ const canMove = (name, motion) => bleeds(name) || !NEED_BLOOD.includes(motion);
 /** Whether an icon is to move, and can. */
 const moves = (name, set) => !!set.motion && canMove(name, set.motion);
 /** What makes it move, by the name of the motion, and what such an icon is called. */
-const MOTIONS = { drips: [dripping, "drip"], ...Object.fromEntries(Object.keys(LOOPS).map((kind) => [kind, [looping(kind), kind]])) };
+const MOTIONS = { signature: [(name, shapes, id, { plays }) => signing(name, shapes, id, { over: plays === "loop" }), "signature"], drips: [dripping, "drip"], ...Object.fromEntries(Object.keys(LOOPS).map((kind) => [kind, [looping(kind), kind]])) };
 const motionWord = ({ motion }) => MOTIONS[motion][1];
+/** Whether an icon only moves when it is pointed at. */
+const waits = (set) => set.motion === "signature" && set.plays === "hover";
 /** The shapes of an icon as they are copied. */
-const shapesOf = (name, set, id) => moves(name, set) ? MOTIONS[set.motion][0](name, bleeding(name, blood, id), id) : bleeding(name, blood, id);
+const shapesOf = (name, set, id) => moves(name, set) ? MOTIONS[set.motion][0](name, bleeding(name, blood, id), id, set) : bleeding(name, blood, id);
 
 /** The icon as it is on the page, in the colour that was picked. */
 function draw(name, set) {
   const svg = drawing(name);
   if (moves(name, set)) {
     svg.innerHTML = shapesOf(name, set);
-    // The drops are gone at the edge, as they are in a file.
-    svg.style.overflow = "hidden";
+    // The drops are gone at the edge, as they are in a file. A signature may jump over it.
+    svg.style.overflow = set.motion === "signature" ? "visible" : "hidden";
   }
   if (set.line !== FIRST.line) svg.style.color = set.line;
   return svg;
 }
 
-const svgText = (name, set) => `<svg xmlns="http://www.w3.org/2000/svg" width="${set.size}" height="${set.size}" viewBox="0 0 24 24" fill="${set.line}">${coloured(shapesOf(name, set, `${name}-`), set.line)}</svg>`;
+const svgText = (name, set) => set.motion === "signature"
+  // The blood goes from the text colour to red and back, so the colour of the icon has to be the text colour.
+  ? `<svg xmlns="http://www.w3.org/2000/svg" width="${set.size}" height="${set.size}" viewBox="0 0 24 24" fill="currentColor" style="${set.line === FIRST.line ? "" : `color:${set.line};`}overflow:visible">${coloured(shapesOf(name, set, `${name}-`))}</svg>`
+  : `<svg xmlns="http://www.w3.org/2000/svg" width="${set.size}" height="${set.size}" viewBox="0 0 24 24" fill="${set.line}">${coloured(shapesOf(name, set, `${name}-`), set.line)}</svg>`;
 
 /** Whether the blood of an icon has a colour of its own. */
 const inked = (name) => bleeds(name) && blood.colour !== AS_DRAWN.colour;
@@ -62,13 +67,13 @@ function code(name, set, css, format = chosen("formats").dataset.format) {
   return css || inked(name) ? line + cssText(name, set, format === "blood") : line;
 }
 
-let shown = "", drawn = "", paused = false;
+let shown = "", played = "", drawn = "", paused = false;
 /** The icon in every motion, to pick one. They play on while another is picked. */
 function showMotions() {
   const look = JSON.stringify([now.name, blood.kind, blood.amount, blood.seed, blood.colour === AS_DRAWN.colour]);
   for (const button of within(".motion")) {
     // In the text colour, as the one that is picked lies on white.
-    if (look !== drawn) button.querySelector("i").replaceChildren(draw(now.name, { ...FIRST, motion: button.value }));
+    if (look !== drawn) button.querySelector("i").replaceChildren(draw(now.name, { ...FIRST, motion: button.value, plays: "loop" }));
     button.disabled = !canMove(now.name, button.value);
   }
   drawn = look;
@@ -76,7 +81,8 @@ function showMotions() {
   $("needs-blood").hidden = bleeds(now.name);
   $("needs-blood").textContent = `${now.name} has no blood, so drip, ooze and pour have nothing to move.`;
   $("stands-still").hidden = !still.matches;
-  $("hold").hidden = !moves(now.name, now) || still.matches;
+  $("hold").hidden = !moves(now.name, now) || waits(now) || still.matches;
+  $("plays").hidden = now.motion !== "signature";
   $("hold").setAttribute("aria-label", paused ? "play" : "pause");
   box.classList.toggle("paused", paused);
 }
@@ -96,9 +102,11 @@ function show() {
 
   $("icon-name").textContent = now.name;
   // Drawing it again would start the dripping over, so that is only done when it looks different. The other colours are CSS.
-  const look = JSON.stringify([now.name, now.line, now.motion, blood.kind, blood.amount, blood.seed, blood.colour === AS_DRAWN.colour]);
+  const does = JSON.stringify([now.name, now.motion, now.plays, blood.kind, blood.amount, blood.seed, blood.colour === AS_DRAWN.colour]), look = does + now.line;
   if (look !== shown) $("big").replaceChildren(draw(now.name, now));
-  shown = look;
+  // One that waits for the pointer shows what it does. Not for another colour, which may be picked by dragging.
+  if (does !== played && waits(now)) playOnce($("big").firstElementChild);
+  [shown, played] = [look, does];
   $("big").style.setProperty("--size", now.size);
   $("stage").style.cssText = `--on: ${now.on}; --drop: ${blood.colour}; color: ${now.on === "#ffffff" ? "#0a0a0a" : "#ffffff"}`;
 
@@ -127,11 +135,12 @@ function show() {
     input.setAttribute("aria-valuetext", input.dataset.set === "size" ? `${value} pixels` : value);
   }
   for (const button of within("[data-put]")) button.setAttribute("aria-pressed", seen[button.dataset.put] === button.value);
-  $("reset").disabled = blood.colour === AS_DRAWN.colour && Object.keys(FIRST).every((key) => now[key] === FIRST[key]);
+  $("reset").disabled = blood.colour === AS_DRAWN.colour && Object.keys(FIRST).every((key) => now[key] === FIRST[key] || (key === "plays" && now.motion !== "signature"));
   $("png-now").textContent = now.size;
   $("png-now").setAttribute("aria-label", `${now.size} pixels`);
   $("formats").hidden = !!motion;
   $("with-motion").hidden = !motion;
+  $("with-motion").textContent = waits(now) ? "moves when somebody points at it, or at the button or link it is in. copied as SVG." : "a moving icon is copied as SVG. a .png stands still.";
   $("with-blood").hidden = !!motion || !reshaped();
   $("with-css").hidden = !!motion || !(format === "js" || format === "blood") || !cssText(now.name, now, format === "blood");
   showMotions();
@@ -155,7 +164,7 @@ let writing;
 function writeAddress() {
   clearTimeout(writing);
   const blooded = String(bloodAsked());
-  const address = `${PLAIN}?icon=${now.name}${blooded && `&${blooded}`}${now.motion && `&motion=${now.motion}`}`;
+  const address = `${PLAIN}?icon=${now.name}${blooded && `&${blooded}`}${now.motion && `&motion=${now.motion}`}${now.motion === "signature" && !waits(now) ? `&plays=${now.plays}` : ""}`;
   if (askedFor()) {
     history.replaceState(history.state, "", address);
     return;
@@ -205,9 +214,20 @@ function open(name, names = items.filter((item) => !item.hidden).map((item) => i
   box.showModal();
   box.scrollTop = 0;
   writeAddress();
-  // One that moves does so already.
-  if (!still.matches && !moves(name, now)) answer($("stage"));
+  // One that goes on and on moves already.
+  if (waits(now)) act();
+  else if (!still.matches && !moves(name, now)) answer($("stage"));
 }
+
+/** Plays the signature of the open icon, for which it is drawn again. */
+function act() {
+  if (still.matches) return;
+  $("big").replaceChildren(draw(now.name, now));
+  playOnce($("big").firstElementChild);
+}
+$("big").addEventListener("pointerenter", () => { if (waits(now) && !playing($("big"))) act(); });
+// A finger has nothing to point with.
+$("big").addEventListener("click", () => { if (waits(now)) act(); });
 
 /** Goes on to the next icon, or back. */
 function go(by) {
@@ -251,7 +271,11 @@ box.addEventListener("click", async (event) => {
     else now[put] = button.value;
     if (put === "motion") paused = false;
     show();
-    if (put === "motion") writeAddress();
+    if (put === "motion" || put === "plays") {
+      writeAddress();
+      // Also when it was picked already, to see it again.
+      if (waits(now)) act();
+    }
   } else if (format) {
     // The search and the panel press these too, while this is closed.
     if (box.open) show();
@@ -276,7 +300,8 @@ box.addEventListener("click", async (event) => {
     button.classList.add("done");
     button.textContent = "copied";
     resting = setTimeout(rest, 1600);
-    if (still.matches || !moves(now.name, now)) answer($("stage"));
+    if (waits(now) && !still.matches) act();
+    else if (still.matches || !moves(now.name, now)) answer($("stage"));
   }
 });
 box.addEventListener("input", (event) => {
@@ -308,5 +333,6 @@ if (askedFor()) {
   if (Object.hasOwn(MOTIONS, motion)) now.motion = motion;
   // Older links say it this way.
   else if (asked.get("dripping") === "yes") now.motion = "drips";
+  if (asked.get("plays") === "loop") now.plays = "loop";
   followAddress();
 }

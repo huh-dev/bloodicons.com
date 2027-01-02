@@ -345,6 +345,9 @@ html:has(dialog[open]) { overflow: hidden; }
 .motion[aria-pressed="true"], .motion[aria-pressed="true"] i { background: var(--ink); color: var(--ground); }
 .motion:disabled { opacity: .4; cursor: not-allowed; }
 .motion:focus-visible { outline-offset: -4px; }
+/* When a signature plays, as it is the only one that can wait for the pointer. */
+.timing { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 16px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 13px; }
+.timing[hidden] { display: none; }
 .motion[aria-pressed="true"]:focus-visible { outline-color: var(--red); }
 .paused :is(.big, .motion) svg * { animation-play-state: paused !important; }
 .head { grid-area: head; display: flex; align-items: center; padding: 20px 16px 0 28px; }
