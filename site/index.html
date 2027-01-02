@@ -35,6 +35,8 @@
 <script src="blood.js" defer></script>
 <script src="jelly.js" defer></script>
 <script src="drip.js" defer></script>
+<script src="touch.js" defer></script>
+<script src="motion.js" defer></script>
 <script src="kept.js" defer></script>
 <script src="icon.js" defer></script>
 <script src="search.js" defer></script>
@@ -707,12 +709,29 @@
 </dialog>
 <dialog class="icon" id="icon" aria-labelledby="icon-name">
 <div class="inside">
+<div class="shows">
 <div class="stage" id="stage">
 <div class="big" id="big"></div>
 <div class="on" role="group" aria-label="show on">
 <button type="button" class="swatch" data-put="on" value="#0a0a0a" style="--c: #0a0a0a" aria-label="black" title="black"></button>
 <button type="button" class="swatch" data-put="on" value="#ffffff" style="--c: #ffffff" aria-label="white" title="white"></button>
 <button type="button" class="swatch" data-put="on" value="#dc1f3a" style="--c: #dc1f3a" aria-label="red" title="red"></button>
+</div>
+<button type="button" class="hold" id="hold" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="holds" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="plays" d="M7 4v16l13-8z"/></svg></button>
+</div>
+<div class="strip" id="strip">
+<div class="motions" role="group" aria-label="motion">
+<button type="button" class="motion" data-put="motion" value=""><i></i>still</button>
+<button type="button" class="motion" data-put="motion" value="drips"><i></i>drip</button>
+<button type="button" class="motion" data-put="motion" value="ooze"><i></i>ooze</button>
+<button type="button" class="motion" data-put="motion" value="pour"><i></i>pour</button>
+<button type="button" class="motion" data-put="motion" value="beat"><i></i>beat</button>
+<button type="button" class="motion" data-put="motion" value="swing"><i></i>swing</button>
+<button type="button" class="motion" data-put="motion" value="shiver"><i></i>shiver</button>
+<button type="button" class="motion" data-put="motion" value="slam"><i></i>slam</button>
+</div>
+<p class="why" id="needs-blood" hidden></p>
+<p class="why" id="stands-still" hidden>your device asks for less motion, so they stand still here. the copy moves for everyone else.</p>
 </div>
 </div>
 <div class="head">
@@ -753,14 +772,6 @@
 </div>
 <p class="why"></p>
 </div>
-<div class="field moves" data-field="drips" role="group" aria-labelledby="set-drips">
-<div class="label"><span id="set-drips">motion</span></div>
-<div class="either">
-<button type="button" data-put="drips" value="">still</button>
-<button type="button" data-put="drips" value="yes">dripping</button>
-</div>
-<p class="why" id="stands-still" hidden>your device asks for less motion, so it stands still here. the copy drips for everyone else.</p>
-</div>
 </div>
 <div class="foot">
 <div class="either" id="formats" role="group" aria-label="Copy as">
@@ -770,7 +781,7 @@
 <button type="button" aria-pressed="false" data-format="sprite">Sprite</button>
 </div>
 <p class="why" id="with-blood" hidden>with your own blood it is copied as SVG.</p>
-<p class="why" id="with-drips" hidden>a dripping icon is copied as SVG. a .png stands still.</p>
+<p class="why" id="with-motion" hidden>a moving icon is copied as SVG. a .png stands still.</p>
 <p class="why" id="with-css" hidden>comes with CSS. put class="icon" on the element around it.</p>
 <div class="take">
 <button type="button" class="copy" id="copy"></button>

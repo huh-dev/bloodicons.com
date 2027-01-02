@@ -94,6 +94,7 @@ body:has(.docs) header:not(.back, :has(:focus-visible)) { background: none; }
 .set { display: grid; align-content: center; gap: 14px; padding: 20px 22px; }
 .bench .why { min-height: 1.45em; }
 .bench .why:empty { display: block; }
+.ways { display: grid; gap: 6px; margin: 20px 0; }
 
 .block { position: relative; margin: 20px 0; background: var(--box); }
 .block figcaption { min-height: 44px; padding: 14px 110px 0 22px; color: var(--ink-3); }

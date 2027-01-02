@@ -1,4 +1,4 @@
-// Groups and copying. The blood is in blood.js, the wobbling in jelly.js, an open icon in icon.js, the search in search.js. The icons themselves are in the page, so they show without this.
+// Groups and copying. The blood is in blood.js, how the icons react in touch.js, an open icon in icon.js, the search in search.js. The icons themselves are in the page, so they show without this.
 const items = [...document.querySelectorAll("[data-find]")];
 /** Shows the icons of one group, or all of them. */
 function filter({ dataset: { group } }) {
@@ -12,9 +12,9 @@ function filter({ dataset: { group } }) {
   document.querySelector(".shelf").scrollIntoView();
 }
 
-/** An icon answers: it wobbles, or only dims for a moment where motion is reduced. */
+/** An icon answers: one of the gallery with its blood, a large one wobbles. Where motion is reduced it only dims for a moment. */
 function answer(place) {
-  if (!still.matches) return window.wobble?.(place);
+  if (!still.matches) return place.matches(".tile") ? wakeTile(place) : window.wobble?.(place);
   place.classList.add("dims");
   setTimeout(() => place.classList.remove("dims"), 200);
 }
@@ -45,12 +45,14 @@ $("icons").addEventListener("click", (event) => {
 });
 $("icons").addEventListener("pointerover", (event) => {
   const tile = event.target.closest(".tile");
-  if (tile && event.pointerType !== "touch" && !tile.contains(event.relatedTarget)) answer(tile);
+  if (!tile || tile.contains(event.relatedTarget)) return;
+  // A finger does not point, but it presses.
+  if (event.pointerType !== "touch" || !still.matches) answer(tile);
 });
 $("icons").addEventListener("focusin", ({ target }) => { if (target.matches(".tile:focus-visible")) answer(target); });
 
 // The name of the icon that is pointed at, or has the focus. It is one stamp, that slides from icon to icon.
-// It lies over the grid and lets the pointer through, so the icon under it still wobbles. A finger points at nothing, so there every name shows.
+// It lies over the grid and lets the pointer through, so the icon under it still reacts. A finger points at nothing, so there every name shows.
 (() => {
   const grid = $("icons"), stamp = $("called");
   let at = null;
