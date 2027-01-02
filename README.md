@@ -19,7 +19,7 @@ This is for Blood. For anything else, see [other formats](#other-formats).
 **1. Add the package.**
 
 ```sh
-blood pkg add github:huh-dev/bloodicons.com@v0.1.0 --name bloodicons --path lib
+blood pkg add github:huh-dev/bloodicons.com@v0.2.0 --name bloodicons --path lib
 ```
 
 **2. Use an icon.** Every icon is a value of `Icon`, and `svg()` gives it to you as text.
