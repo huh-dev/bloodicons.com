@@ -1,6 +1,6 @@
 // An icon opened from the gallery: its settings, the code they give and the files. Uses the helpers of site.js and blood.js.
 // The blood is that of the panel, so its colour changes everywhere.
-const FIRST = { size: 24, line: "currentColor", drips: "" };
+const FIRST = { size: 24, line: "currentColor", motion: "" };
 // The settings stay when another icon is opened.
 const now = { ...FIRST, name: "", on: "#0a0a0a" };
 const box = $("icon");
@@ -9,15 +9,21 @@ const within = (selector) => [...box.querySelectorAll(selector)];
 const tileOf = (name) => document.querySelector(`.tile[data-name="${name}"]`);
 const formatName = () => chosen("formats").textContent;
 
-/** Whether an icon is to drip, and has blood for it. */
-const runs = (name, set) => !!set.drips && bleeds(name);
+/** The motions that are nothing without blood. */
+const NEED_BLOOD = ["drips", "ooze", "pour"];
+const canMove = (name, motion) => bleeds(name) || !NEED_BLOOD.includes(motion);
+/** Whether an icon is to move, and can. */
+const moves = (name, set) => !!set.motion && canMove(name, set.motion);
+/** What makes it move, by the name of the motion, and what such an icon is called. */
+const MOTIONS = { drips: [dripping, "drip"], ...Object.fromEntries(Object.keys(LOOPS).map((kind) => [kind, [looping(kind), kind]])) };
+const motionWord = ({ motion }) => MOTIONS[motion][1];
 /** The shapes of an icon as they are copied. */
-const shapesOf = (name, set, id) => runs(name, set) ? dripping(name, bleeding(name, blood, id)) : bleeding(name, blood, id);
+const shapesOf = (name, set, id) => moves(name, set) ? MOTIONS[set.motion][0](name, bleeding(name, blood, id), id) : bleeding(name, blood, id);
 
 /** The icon as it is on the page, in the colour that was picked. */
 function draw(name, set) {
   const svg = drawing(name);
-  if (runs(name, set)) {
+  if (moves(name, set)) {
     svg.innerHTML = shapesOf(name, set);
     // The drops are gone at the edge, as they are in a file.
     svg.style.overflow = "hidden";
@@ -43,7 +49,7 @@ function cssText(name, set, sized) {
 
 /** What copying an icon gives. Without `css`, the packages give their one line, and the colour of the blood if that was changed. */
 function code(name, set, css, format = chosen("formats").dataset.format) {
-  if (format === "svg" || runs(name, set)) return svgText(name, set);
+  if (format === "svg" || moves(name, set)) return svgText(name, set);
   if (format === "sprite") {
     const style = [];
     if (set.line !== FIRST.line) style.push(`color: ${set.line}`);
@@ -56,14 +62,41 @@ function code(name, set, css, format = chosen("formats").dataset.format) {
   return css || inked(name) ? line + cssText(name, set, format === "blood") : line;
 }
 
-let shown = "";
+let shown = "", drawn = "", paused = false;
+/** The icon in every motion, to pick one. They play on while another is picked. */
+function showMotions() {
+  const look = JSON.stringify([now.name, blood.kind, blood.amount, blood.seed, blood.colour === AS_DRAWN.colour]);
+  for (const button of within(".motion")) {
+    // In the text colour, as the one that is picked lies on white.
+    if (look !== drawn) button.querySelector("i").replaceChildren(draw(now.name, { ...FIRST, motion: button.value }));
+    button.disabled = !canMove(now.name, button.value);
+  }
+  drawn = look;
+  $("strip").style.setProperty("--drop", blood.colour);
+  $("needs-blood").hidden = bleeds(now.name);
+  $("needs-blood").textContent = `${now.name} has no blood, so drip, ooze and pour have nothing to move.`;
+  $("stands-still").hidden = !still.matches;
+  $("hold").hidden = !moves(now.name, now) || still.matches;
+  $("hold").setAttribute("aria-label", paused ? "play" : "pause");
+  box.classList.toggle("paused", paused);
+}
+
+/** Brings the motion that is picked into view, where the strip is too narrow for all of them. */
+function reachMotion() {
+  const strip = $("strip").firstElementChild, picked = strip.querySelector("[aria-pressed=true]");
+  // None is before the first icon is opened.
+  if (picked) strip.scrollLeft = picked.offsetLeft - strip.offsetLeft - (strip.clientWidth - picked.offsetWidth) / 2;
+}
+// It gets its width when the icon opens, and another when a phone is turned.
+new ResizeObserver(reachMotion).observe($("strip").firstElementChild);
+
 function show() {
-  const { format } = chosen("formats").dataset, drips = runs(now.name, now);
+  const { format } = chosen("formats").dataset, motion = moves(now.name, now) ? now.motion : "";
   const seen = { ...now, drop: blood.colour };
 
   $("icon-name").textContent = now.name;
   // Drawing it again would start the dripping over, so that is only done when it looks different. The other colours are CSS.
-  const look = JSON.stringify([now.name, now.line, now.drips, blood.kind, blood.amount, blood.seed, blood.colour === AS_DRAWN.colour]);
+  const look = JSON.stringify([now.name, now.line, now.motion, blood.kind, blood.amount, blood.seed, blood.colour === AS_DRAWN.colour]);
   if (look !== shown) $("big").replaceChildren(draw(now.name, now));
   shown = look;
   $("big").style.setProperty("--size", now.size);
@@ -71,10 +104,9 @@ function show() {
 
   for (const field of within("[data-field]")) {
     const key = field.dataset.field, value = seen[key];
-    const why = (key === "drop" || key === "drips") && !bleeds(now.name) ? `${now.name} has no blood. pick another kind beside the icons.` : "";
+    const why = key === "drop" && !bleeds(now.name) ? `${now.name} has no blood. pick another kind beside the icons.` : "";
     field.classList.toggle("off", !!why);
-    // Once is enough.
-    if (key === "drop") field.querySelector(".why").textContent = why;
+    field.querySelector(".why").textContent = why;
     for (const control of field.querySelectorAll("button, input")) control.disabled = !!why;
     const out = field.querySelector("output");
     if (out) out.textContent = key === "size" ? `${value} px` : key === "drop" && why ? "" : value === "currentColor" ? "text colour" : value;
@@ -98,11 +130,11 @@ function show() {
   $("reset").disabled = blood.colour === AS_DRAWN.colour && Object.keys(FIRST).every((key) => now[key] === FIRST[key]);
   $("png-now").textContent = now.size;
   $("png-now").setAttribute("aria-label", `${now.size} pixels`);
-  $("formats").hidden = drips;
-  $("with-drips").hidden = !drips;
-  $("stands-still").hidden = !drips || !still.matches;
-  $("with-blood").hidden = drips || !reshaped();
-  $("with-css").hidden = drips || !(format === "js" || format === "blood") || !cssText(now.name, now, format === "blood");
+  $("formats").hidden = !!motion;
+  $("with-motion").hidden = !motion;
+  $("with-blood").hidden = !!motion || !reshaped();
+  $("with-css").hidden = !!motion || !(format === "js" || format === "blood") || !cssText(now.name, now, format === "blood");
+  showMotions();
   rest();
 }
 
@@ -111,7 +143,7 @@ let resting;
 function rest() {
   clearTimeout(resting);
   $("copy").classList.remove("done");
-  $("copy").textContent = runs(now.name, now) ? "copy dripping SVG" : `copy ${formatName()}`;
+  $("copy").textContent = moves(now.name, now) ? `copy ${motionWord(now)} SVG` : `copy ${formatName()}`;
   $("trouble").textContent = "";
 }
 
@@ -123,7 +155,7 @@ let writing;
 function writeAddress() {
   clearTimeout(writing);
   const blooded = String(bloodAsked());
-  const address = `${PLAIN}?icon=${now.name}${blooded && `&${blooded}`}${now.drips && "&dripping=yes"}`;
+  const address = `${PLAIN}?icon=${now.name}${blooded && `&${blooded}`}${now.motion && `&motion=${now.motion}`}`;
   if (askedFor()) {
     history.replaceState(history.state, "", address);
     return;
@@ -167,12 +199,14 @@ function open(name, names = items.filter((item) => !item.hidden).map((item) => i
   among = names;
   for (const step of within("[data-go]")) step.disabled = names.length < 2;
   now.name = name;
+  paused = false;
   show();
   $("said-name").textContent = "";
   box.showModal();
   box.scrollTop = 0;
   writeAddress();
-  if (!still.matches) answer($("stage"));
+  // One that moves does so already.
+  if (!still.matches && !moves(name, now)) answer($("stage"));
 }
 
 /** Goes on to the next icon, or back. */
@@ -185,11 +219,11 @@ function go(by) {
 
 /** Saves the icon as a file. `px` is how large a picture is, when that is not the size that was set. */
 function download(kind, px) {
-  const size = px || now.size, text = svgText(now.name, { ...now, size, drips: kind === "svg" ? now.drips : "" });
+  const size = px || now.size, text = svgText(now.name, { ...now, size, motion: kind === "svg" ? now.motion : "" });
   const save = (url) => {
     const link = document.createElement("a");
     link.href = url;
-    link.download = `${now.name}${px ? `-${px}` : ""}${kind === "svg" && runs(now.name, now) ? "-dripping" : ""}.${kind}`;
+    link.download = `${now.name}${px ? `-${px}` : ""}${kind === "svg" && moves(now.name, now) ? `-${motionWord(now)}` : ""}.${kind}`;
     link.click();
   };
   if (kind === "svg") {
@@ -215,17 +249,22 @@ box.addEventListener("click", async (event) => {
   if (put) {
     if (put === "drop") setBlood({ colour: button.value });
     else now[put] = button.value;
+    if (put === "motion") paused = false;
     show();
-    if (put === "drips") writeAddress();
+    if (put === "motion") writeAddress();
   } else if (format) {
     // The search and the panel press these too, while this is closed.
     if (box.open) show();
   } else if (by) go(Number(by));
   else if (save) download(save, Number(px));
-  else if (button.id === "reset") {
+  else if (button.id === "hold") {
+    paused = !paused;
+    showMotions();
+  } else if (button.id === "reset") {
     Object.assign(now, FIRST);
     setBlood({ colour: AS_DRAWN.colour });
     show();
+    reachMotion();
     // The button is gone now, so the focus needs a place.
     $("icon-name").focus();
   } else if (button.id === "copy") {
@@ -237,7 +276,7 @@ box.addEventListener("click", async (event) => {
     button.classList.add("done");
     button.textContent = "copied";
     resting = setTimeout(rest, 1600);
-    answer($("stage"));
+    if (still.matches || !moves(now.name, now)) answer($("stage"));
   }
 });
 box.addEventListener("input", (event) => {
@@ -265,6 +304,9 @@ $("shut").addEventListener("click", () => box.close());
 if (askedFor()) {
   const asked = new URLSearchParams(location.search);
   lend(asked);
-  if (asked.get("dripping") === "yes") now.drips = "yes";
+  const motion = asked.get("motion");
+  if (Object.hasOwn(MOTIONS, motion)) now.motion = motion;
+  // Older links say it this way.
+  else if (asked.get("dripping") === "yes") now.motion = "drips";
   followAddress();
 }

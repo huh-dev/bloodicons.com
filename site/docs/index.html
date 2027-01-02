@@ -76,6 +76,7 @@
 <ul>
 <li><a href="#colour"><i><svg class="ic" viewBox="3.484375 -0.453125 17.03125 17.03125" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 1.2S7.05 6.78 7.05 9.85a4.95 4.95 0 0 0 9.9 0C16.95 6.78 12 1.2 12 1.2ZM9.09 9.85h1.49A1.49 1.49 0 0 0 12 11.34v1.5A2.99 2.99 0 0 1 9.09 9.85Z"/></svg></i>Colour</a></li>
 <li><a href="#sizes"><i><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-sliders"/></svg></i>Size</a></li>
+<li><a href="#motion"><i><svg class="ic" viewBox="-0.5 -4.625 25.0 25.0" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4 1.2H20a2 2 0 0 1 2 2v9.4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V3.2a2 2 0 0 1 2-2Zm.4 8.1H8.54L9.96 6.62l3.29 6.99L15.54 9.3H19.6V7.5H14.46L13.35 9.59 10.04 2.58 7.46 7.5H4.4Z"/></svg></i>Motion</a></li>
 </ul>
 </li>
 <li><a href="#reference"><i><svg class="ic drips" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill="var(--drop,currentColor)" d="M5.5 14v4.7a1.5 1.5 0 0 0 3 0V16.2a.9.9 0 0 1 1.8 0V21a1.7 1.7 0 0 0 3.4 0V16.2a.9.9 0 0 1 1.8 0v.3a1.5 1.5 0 0 0 3 0V14Z"/><path fill-rule="evenodd" d="M5.4 1.2h8.4L19.6 7v7.6H4.4V2.2a1 1 0 0 1 1-1ZM7.2 6.4V8.1H12V6.4Zm0 3.6v1.7h9.6V10Z"/></svg></i><span>Reference</span></a>
@@ -231,7 +232,7 @@ element.innerHTML = icon<mark data-is="pascal">Arena</mark>;</code></pre></figur
 <div data-for="svg">
 <p>The files have one colour, because an image cannot see the CSS of your page. Use one of the other formats to colour the blood.</p>
 </div>
-<p>Some icons have no blood of their own. <a href="../">The gallery</a> can put other blood on every icon, such as drips or a puddle. Copy those as SVG, since the packages only have the icons as they were drawn. An icon you open there can also drip: that is one SVG with its own CSS. Paste it into the page, so that it stands still for people who ask for less motion. As an image it may keep moving.</p>
+<p>Some icons have no blood of their own. <a href="../">The gallery</a> can put other blood on every icon, such as drips or a puddle. Copy those as SVG, since the packages only have the icons as they were drawn.</p>
 <h3 id="sizes">Size</h3>
 <div data-for="blood">
 <figure class="block"><figcaption>Blood</figcaption><pre tabindex="0"><code>let html = bloodicons.Icon.<span data-is="pascal">Arena</span>.sized(<mark data-is="size">48</mark>)</code></pre></figure>
@@ -250,6 +251,18 @@ element.innerHTML = icon<mark data-is="pascal">Arena</mark>;</code></pre></figur
 <div data-for="svg">
 <figure class="block"><figcaption>HTML</figcaption><pre tabindex="0"><code>&lt;img src=<span class="s">"/<span data-is="name">arena</span>.svg"</span> width=<span class="s">"<mark data-is="size">48</mark>"</span> height=<span class="s">"<mark data-is="size">48</mark>"</span> alt=""&gt;</code></pre></figure>
 </div>
+<h3 id="motion">Motion</h3>
+<p>An icon you open in <a href="../">the gallery</a> can move. Pick a motion under the icon, and copy the SVG. It brings its own CSS, and needs no script. The packages only have icons that stand still.</p>
+<ul class="ways">
+<li><a href="../?icon=heart&amp;motion=drips">Drip</a>: the blood grows, lets a drop fall and springs back.</li>
+<li><a href="../?icon=heart&amp;motion=ooze">Ooze</a>: the blood creeps down and back up, and no drop falls.</li>
+<li><a href="../?icon=heart&amp;motion=pour">Pour</a>: the blood runs out, lets go all at once, and the icon is dry for a moment.</li>
+<li><a href="../?icon=heart&amp;motion=beat">Beat</a>: the icon beats like a heart, and every beat pushes the blood out.</li>
+<li><a href="../?icon=heart&amp;motion=swing">Swing</a>: the icon swings, and the blood lags behind.</li>
+<li><a href="../?icon=heart&amp;motion=shiver">Shiver</a>: the blood gathers, and the icon shakes it off.</li>
+<li><a href="../?icon=heart&amp;motion=slam">Slam</a>: the icon drops in, is squashed and splashes.</li>
+</ul>
+<p>Drip, ooze and pour need an icon with blood. They all go on for as long as the icon is there. Paste the SVG into the page, so that it stands still for people who ask for less motion: in an <code>&lt;img&gt;</code> it may keep moving.</p>
 </section>
 <section aria-labelledby="reference">
 <h2 id="reference">Reference</h2>

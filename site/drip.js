@@ -62,12 +62,28 @@ function cutDrips(d) {
   return out;
 }
 
+/** Tells whether a drop that falls at `x` lands in the puddle, where it is gone. The puddle is that of blood.js. */
+function overPuddle(name) {
+  const reach = 3.4 + 6 * Math.max(.12, blood.amount), side = (drawings.get(name).at + blood.seed) % 2 ? 1 : -1;
+  return (x) => blood.kind === "puddle" && (x - 12) * side > 1.8 - reach && (x - 12) * side < reach - 1.2;
+}
+
+/** The shape of a drop `r` wide each way, with its lowest point at `low`. */
+function dropOf(x, low, r, more = "") {
+  const y = low - r, place = (right, up) => `${trim(x + right * r)} ${trim(low - up * r)}`;
+  return `<path${more} fill="${PAINT}" d="M${place(0, 3.2)}C${place(.3, 2.3)} ${place(1, 1.8)} ${trim(x + r)} ${trim(y)}A${trim(r)} ${trim(r)} 0 0 1 ${trim(x - r)} ${trim(y)}C${place(-1, 1.8)} ${place(-.3, 2.3)} ${place(0, 3.2)}Z"/>`;
+}
+
+/** Draws every path of blood in the shapes again. `redraw` gets the path, and how its group makes it longer or shorter. */
+function withBlood(shapes, redraw) {
+  const path = `<path fill="${PAINT.replace(/[()]/g, "\\$&")}" d="([^"]*)"(?:/>|></path>)`;
+  const blooded = new RegExp(`<g transform="matrix\\(1 0 0 ([\\d.]+) 0 (-?[\\d.]+)\\)">${path}</g>|${path}`, "g");
+  return shapes.replace(blooded, (_, tall, down, inside, d) => inside ? redraw(inside, Number(tall), Number(down)) : redraw(d));
+}
+
 /** The shapes of an icon from blood.js, with its blood running. */
 function dripping(name, shapes) {
-  const { at } = drawings.get(name), much = Math.max(.12, blood.amount);
-  // A drop that lands in the puddle is gone in it. The puddle is that of blood.js.
-  const reach = 3.4 + 6 * much, side = (at + blood.seed) % 2 ? 1 : -1;
-  const lands = (x) => blood.kind === "puddle" && (x - 12) * side > 1.8 - reach && (x - 12) * side < reach - 1.2;
+  const { at } = drawings.get(name), lands = overPuddle(name);
   let count = 0;
   const animated = (d, tall = 1, down = 0) => {
     let runs = "", drops = "";
@@ -81,15 +97,12 @@ function dripping(name, shapes) {
         runs += `<g class="bloodicons-run" style="${pace};transform-origin:0 ${trim(from)}px"><path fill="${PAINT}" d="${drip.d}"/></g>`;
         // Of many thin drips only some let go, or it rains.
         if (++count > 4 && count % 3) continue;
-        const pool = lands(drip.mid), r = Math.min(drip.half * .78, pool ? .7 : 1.1), x = drip.mid, low = drip.end * tall + down - .1, y = low - r;
+        const pool = lands(drip.mid), r = Math.min(drip.half * .78, pool ? .7 : 1.1), x = drip.mid, low = drip.end * tall + down - .1;
         const fall = pool ? 22.6 - low : 24.4 - (low - 3.2 * r);
-        const place = (right, up) => `${trim(x + right * r)} ${trim(low - up * r)}`;
-        drops += `<path class="bloodicons-fall" opacity="0" style="${pace};--fall:${trim(Math.max(0, fall))}px" fill="${PAINT}" d="M${place(0, 3.2)}C${place(.3, 2.3)} ${place(1, 1.8)} ${trim(x + r)} ${trim(y)}A${trim(r)} ${trim(r)} 0 0 1 ${trim(x - r)} ${trim(y)}C${place(-1, 1.8)} ${place(-.3, 2.3)} ${place(0, 3.2)}Z"/>`;
+        drops += dropOf(x, low, r, ` class="bloodicons-fall" opacity="0" style="${pace};--fall:${trim(Math.max(0, fall))}px"`);
       }
     }
     return drops + (tall === 1 ? runs : `<g transform="matrix(1 0 0 ${tall} 0 ${down})">${runs}</g>`);
   };
-  const path = `<path fill="${PAINT.replace(/[()]/g, "\\$&")}" d="([^"]*)"(?:/>|></path>)`;
-  const blooded = new RegExp(`<g transform="matrix\\(1 0 0 ([\\d.]+) 0 (-?[\\d.]+)\\)">${path}</g>|${path}`, "g");
-  return `<style>${DRIP_CSS}</style>${shapes.replace(blooded, (_, tall, down, inside, d) => inside ? animated(inside, Number(tall), Number(down)) : animated(d))}`;
+  return `<style>${DRIP_CSS}</style>${withBlood(shapes, animated)}`;
 }

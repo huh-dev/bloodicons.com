@@ -1,4 +1,4 @@
-// The icons are jelly. They dent where the pointer touches them, deeper while it is pressed, and wobble back.
+// A large icon is jelly: it wobbles when it is opened or copied. That of the search also dents where the pointer touches it, deeper while it is pressed.
 // An icon lies in a grid of springs that are tied to their neighbours, and its shapes follow the grid. At rest it is exactly
 // as it was drawn. What is copied is drawn afresh in blood.js, so a dent is never in it.
 (() => {
@@ -211,7 +211,6 @@
     frame = requestAnimationFrame(tick);
   }
 
-  const PLACES = ".tile, .stage, .hit-large";
   const svgIn = (place) => place.querySelector(":scope > svg, .big > svg");
   /** Knocks an icon, so that it wobbles without being touched. */
   window.wobble = (place, much = 1) => {
@@ -237,8 +236,7 @@
     touched = null;
   }
   function touch(event) {
-    const place = event.target.closest?.(PLACES), svg = place && !event.target.closest(".on") && svgIn(place);
-    const body = svg ? bodyOf(svg) : null;
+    const place = event.target.closest?.(".hit-large"), svg = place && svgIn(place), body = svg ? bodyOf(svg) : null;
     if (body !== touched) leave();
     if (!body) return;
     const box = svg.getBoundingClientRect();
