@@ -7,11 +7,11 @@
 <title>Docs: use the SVG icons in your project | Bloodicons</title>
 <link rel="canonical" href="https://bloodicons.com/docs/">
 <meta name="robots" content="max-image-preview:large">
-<meta name="description" content="How to install bloodicons, put an icon on a page, colour its blood and size it. For Blood, JavaScript, a sprite and SVG files.">
+<meta name="description" content="How to install bloodicons, put an icon on a page, colour its blood and size it. For React, Vue, Svelte, JavaScript, Blood, a sprite and SVG files.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="bloodicons">
 <meta property="og:title" content="Docs: use the SVG icons in your project">
-<meta property="og:description" content="How to install bloodicons, put an icon on a page, colour its blood and size it. For Blood, JavaScript, a sprite and SVG files.">
+<meta property="og:description" content="How to install bloodicons, put an icon on a page, colour its blood and size it. For React, Vue, Svelte, JavaScript, Blood, a sprite and SVG files.">
 <meta property="og:url" content="https://bloodicons.com/docs/">
 <meta property="og:image" content="https://bloodicons.com/card.png">
 <meta property="og:image:width" content="2400">
@@ -67,7 +67,7 @@
 <!-- The format picked here decides which data-for below is shown. The rules are in pages.css. -->
 <div class="asks">
 <span id="your-format">Your format</span>
-<div class="tabs" id="ways" role="radiogroup" aria-labelledby="your-format"><label><input type="radio" name="format" value="blood" autocomplete="off" checked>Blood</label><label><input type="radio" name="format" value="js" autocomplete="off">JavaScript</label><label><input type="radio" name="format" value="sprite" autocomplete="off">Sprite</label><label><input type="radio" name="format" value="svg" autocomplete="off">SVG file</label></div>
+<div class="tabs" id="ways" role="radiogroup" aria-labelledby="your-format"><label><input type="radio" name="format" value="blood" autocomplete="off" checked>Blood</label><label><input type="radio" name="format" value="js" autocomplete="off">JavaScript</label><label><input type="radio" name="format" value="react" autocomplete="off">React</label><label><input type="radio" name="format" value="vue" autocomplete="off">Vue</label><label><input type="radio" name="format" value="svelte" autocomplete="off">Svelte</label><label><input type="radio" name="format" value="sprite" autocomplete="off">Sprite</label><label><input type="radio" name="format" value="svg" autocomplete="off">SVG file</label></div>
 <span class="live" id="your-icon">Your icon</span>
 <div class="picks live" id="picks" role="group" aria-labelledby="your-icon">
 <!-- picks -->
@@ -78,8 +78,8 @@
 <p>This adds the package to your project.</p>
 <figure class="block shell"><figcaption>Terminal</figcaption><pre tabindex="0"><code>blood pkg add github:huh-dev/bloodicons.com@v0.1.0 <span class="flag">--name bloodicons</span> <span class="flag">--path lib</span></code></pre></figure>
 </div>
-<div data-for="js">
-<p>Icons you do not import are left out of your bundle.</p>
+<div data-for="js react vue svelte">
+<p>Icons you do not import are left out of your bundle.<span data-for="vue"> The components need Vue 3.</span><span data-for="svelte"> The components need Svelte 5.</span></p>
 <div class="tabs with live" role="group" aria-label="Package manager"><button type="button" data-with="npm" aria-pressed="true">npm</button><button type="button" data-with="pnpm" aria-pressed="false">pnpm</button><button type="button" data-with="yarn" aria-pressed="false">yarn</button><button type="button" data-with="bun" aria-pressed="false">bun</button></div>
 <figure class="block shell"><figcaption>Terminal</figcaption><pre tabindex="0"><code><span data-install="bloodicons">npm install bloodicons</span></code></pre></figure>
 </div>
@@ -101,10 +101,40 @@ cp node_modules/bloodicons/dist/svg/<mark data-is="name">arena</mark>.svg public
 <figure class="block"><figcaption>Blood</figcaption><pre tabindex="0"><code>let html = bloodicons.Icon.<mark data-is="pascal">Arena</mark>.svg()</code></pre></figure>
 </div>
 <div data-for="js">
-<p>Every icon is a string of SVG, so it works in any framework.</p>
+<p>Every icon is a string of SVG, so it works anywhere.</p>
 <figure class="block"><figcaption>JavaScript</figcaption><pre tabindex="0"><code>import { icon<mark data-is="pascal">Arena</mark> } from "bloodicons";
 
 element.innerHTML = icon<mark data-is="pascal">Arena</mark>;</code></pre></figure>
+</div>
+<div data-for="react">
+<p>Every icon is a component.</p>
+<figure class="block"><figcaption>React</figcaption><pre tabindex="0"><code>import { <mark data-is="pascal">Arena</mark> } from "bloodicons/react";
+
+&lt;<mark data-is="pascal">Arena</mark> /&gt;</code></pre></figure>
+<p>It is the <code>&lt;svg&gt;</code> itself, so it takes everything an <code>&lt;svg&gt;</code> takes, such as <code>className</code> and <code>onClick</code>. It works on the server too.</p>
+<p>Some names are also something in JavaScript, such as <code>Map</code> and <code>Error</code>. Give those another name when you import them: <code>import { Map as MapIcon }</code>.</p>
+</div>
+<div data-for="vue">
+<p>Every icon is a component.</p>
+<figure class="block"><figcaption>Vue</figcaption><pre tabindex="0"><code>&lt;script setup&gt;
+  import { <mark data-is="pascal">Arena</mark> } from "bloodicons/vue";
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;<mark data-is="pascal">Arena</mark> /&gt;
+&lt;/template&gt;</code></pre></figure>
+<p>It is the <code>&lt;svg&gt;</code> itself, so it takes everything an <code>&lt;svg&gt;</code> takes, such as <code>class</code> and <code>@click</code>. It works on the server too.</p>
+<p>Some names are also something in JavaScript, such as <code>Map</code> and <code>Error</code>. Give those another name when you import them: <code>import { Map as MapIcon }</code>.</p>
+</div>
+<div data-for="svelte">
+<p>Every icon is a component.</p>
+<figure class="block"><figcaption>Svelte</figcaption><pre tabindex="0"><code>&lt;script&gt;
+  import { <mark data-is="pascal">Arena</mark> } from "bloodicons/svelte";
+&lt;/script&gt;
+
+&lt;<mark data-is="pascal">Arena</mark> /&gt;</code></pre></figure>
+<p>It is the <code>&lt;svg&gt;</code> itself, so it takes everything an <code>&lt;svg&gt;</code> takes, such as <code>class</code> and <code>onclick</code>. It works on the server too.</p>
+<p>Some names are also something in JavaScript, such as <code>Map</code> and <code>Error</code>. Give those another name when you import them: <code>import { Map as MapIcon }</code>.</p>
 </div>
 <div data-for="sprite">
 <p>Point at the icon by its name, after the <code>#</code>.</p>
@@ -126,6 +156,14 @@ element.innerHTML = icon<mark data-is="pascal">Arena</mark>;</code></pre></figur
 &lt;button aria-label="Search"&gt;
   &lt;span class="icon" aria-hidden="true"&gt;…&lt;/span&gt;
 &lt;/button&gt;</code></pre></figure>
+</div>
+<div data-for="react vue svelte">
+<p>An icon is hidden from screen readers, so beside a word it needs nothing. When a button has only an icon, name the button. An icon that stands alone and says something gets an <code>aria-label</code>.</p>
+<figure class="block"><figcaption>Component</figcaption><pre tabindex="0"><code>&lt;Search /&gt; Search
+
+&lt;button aria-label="Search"&gt;&lt;Search /&gt;&lt;/button&gt;
+
+&lt;Lock aria-label="Locked" /&gt;</code></pre></figure>
 </div>
 <div data-for="svg">
 <p>Leave <code>alt</code> empty for an icon that stands beside a word. When a button has only an icon, say in <code>alt</code> what the button does.</p>
@@ -166,6 +204,11 @@ element.innerHTML = icon<mark data-is="pascal">Arena</mark>;</code></pre></figur
   --drop: <span class="s"><mark data-is="colour">#f23652</mark></span>;
 }</code></pre></figure>
 </div>
+<div data-for="react vue svelte">
+<p>An icon takes the text colour. So does its blood, until you set <code class="flag">drop</code>.</p>
+<figure class="block"><figcaption>Component</figcaption><pre tabindex="0"><code>&lt;<span data-is="pascal">Arena</span> drop=<span class="s">"<mark data-is="colour">#f23652</mark>"</span> /&gt;</code></pre></figure>
+<p>To colour the blood of many icons at once, set <code class="flag">--drop</code> in CSS on an element around them.</p>
+</div>
 <div data-for="svg">
 <p>The files have one colour, because an image cannot see the CSS of your page. Use one of the other formats to colour the blood.</p>
 </div>
@@ -179,6 +222,15 @@ element.innerHTML = icon<mark data-is="pascal">Arena</mark>;</code></pre></figur
   width: <mark data-is="size">48</mark>px;
   height: <mark data-is="size">48</mark>px;
 }</code></pre></figure>
+</div>
+<div data-for="react">
+<figure class="block"><figcaption>React</figcaption><pre tabindex="0"><code>&lt;<span data-is="pascal">Arena</span> size={<mark data-is="size">48</mark>} /&gt;</code></pre></figure>
+</div>
+<div data-for="vue">
+<figure class="block"><figcaption>Vue</figcaption><pre tabindex="0"><code>&lt;<span data-is="pascal">Arena</span> :size=<span class="s">"<mark data-is="size">48</mark>"</span> /&gt;</code></pre></figure>
+</div>
+<div data-for="svelte">
+<figure class="block"><figcaption>Svelte</figcaption><pre tabindex="0"><code>&lt;<span data-is="pascal">Arena</span> size={<mark data-is="size">48</mark>} /&gt;</code></pre></figure>
 </div>
 <div data-for="sprite">
 <figure class="block"><figcaption>HTML</figcaption><pre tabindex="0"><code>&lt;svg class="icon" width=<span class="s">"<mark data-is="size">48</mark>"</span> height=<span class="s">"<mark data-is="size">48</mark>"</span>&gt;
@@ -215,6 +267,7 @@ element.innerHTML = icon<mark data-is="pascal">Arena</mark>;</code></pre></figur
 <tr><th scope="row">Gallery</th><td><code data-is="name">arena</code></td></tr>
 <tr><th scope="row">Blood</th><td><code>Icon.<span data-is="pascal">Arena</span></code></td></tr>
 <tr><th scope="row">JavaScript</th><td><code>icon<span data-is="pascal">Arena</span></code></td></tr>
+<tr><th scope="row">React, Vue and Svelte</th><td><code>&lt;<span data-is="pascal">Arena</span> /&gt;</code></td></tr>
 <tr><th scope="row">Sprite</th><td><code>sprite.svg#<span data-is="name">arena</span></code></td></tr>
 <tr><th scope="row">SVG file</th><td><code><span data-is="name">arena</span>.svg</code></td></tr>
 </tbody>

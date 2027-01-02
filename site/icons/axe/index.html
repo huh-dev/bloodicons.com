@@ -77,7 +77,8 @@
 <p>Paste the SVG into your page. It takes the colour of your text, and <code>--drop</code> gives the blood a colour of its own.</p>
 <figure class="block"><figcaption>SVG</figcaption><pre tabindex="0"><code id="svg">&lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"&gt;&lt;path fill="var(--drop,currentColor)" d="M11.95 9.85V13.7a.75.75 0 0 0 1.5 0V9.85Zm2.9 2.4v8.3a.75.75 0 0 0 1.5 0v-8.3Z"/&gt;&lt;path fill-rule="evenodd" d="M11.74 3.3l.78.28a.67.67 0 0 1 .4.86L7.5 19.34a.67.67 0 0 1-.86.39l-.78-.28a.67.67 0 0 1-.4-.86L10.88 3.7a.67.67 0 0 1 .86-.4Zm1.82 2.08l2.03.74 2.6-.23a.33.33 0 0 1 .35.44l-2.55 6.99a.33.33 0 0 1-.6.06l-1.51-2.55-2.04-.75Z"/&gt;&lt;/svg&gt;</code></pre></figure>
 <figure class="block"><figcaption>CSS</figcaption><pre tabindex="0"><code>.icon { color: #fff; --drop: #f23652; }</code></pre></figure>
-<p>Or import it from the package, after <code>npm install bloodicons</code>. It is a string of SVG, so it works in any framework.</p>
+<p>Or import it from the package, after <code>npm install bloodicons</code>. There it is a component for React, Vue and Svelte, and a string of SVG for everything else.</p>
+<figure class="block"><figcaption>React</figcaption><pre tabindex="0"><code>import { Axe } from "bloodicons/react";</code></pre></figure>
 <figure class="block"><figcaption>JavaScript</figcaption><pre tabindex="0"><code>import { iconAxe } from "bloodicons";</code></pre></figure>
 <p>In a project written in Blood it is a value of <code>Icon</code>.</p>
 <figure class="block"><figcaption>Blood</figcaption><pre tabindex="0"><code>let html = bloodicons.Icon.Axe.svg()</code></pre></figure>

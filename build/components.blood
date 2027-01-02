@@ -1,0 +1,94 @@
+/// The components for React, Vue and Svelte in the npm package. Each is the `<svg>` itself, with the shapes as its HTML:
+/// so there is no element around it, and the shapes need no other spelling for a framework.
+namespace build
+
+/// What is on every `<svg>` besides its size, as the keys of an object.
+priv const FIXED: str = "xmlns: \"http://www.w3.org/2000/svg\", width: size, height: size, viewBox: \"0 0 24 24\", fill: \"currentColor\""
+
+/// An icon is hidden from screen readers, unless it has a name. `from` holds what was written on the component.
+priv fn hidden(from: str) -> str { "...($from[\"aria-label\"] || $from[\"aria-labelledby\"] ? { role: \"img\" } : { \"aria-hidden\": \"true\" })" }
+
+/// What the components take besides everything an `<svg>` takes.
+priv const PROPS: str = "  /** The width and height. 24 without it. */\n  size?: number | string;\n  /** The colour of the blood. Without it the blood has the colour of the icon, or that of `--drop` in CSS. */\n  drop?: string;\n"
+
+/// `head`, and then a component for each icon. The mark tells bundlers that an icon nobody imports can go.
+priv fn made(icons: [Icon], head: str) -> str {
+    let lines = ["export const ${pascal(i.name)} = /*#__PURE__*/ icon(\"${pascal(i.name)}\", '${i.themed()}');\n" for i in icons]
+    "// $NOTE\n$head\n${std.text.join(lines, "")}"
+}
+
+/// `head`, and then the type of each icon.
+priv fn declared(icons: [Icon], head: str, kind: str) -> str {
+    let lines = ["export declare const ${pascal(i.name)}: $kind;\n" for i in icons]
+    "// $NOTE\n$head\n${std.text.join(lines, "")}"
+}
+
+/// It has no hooks, so it also works in a server component.
+priv fn react(icons: [Icon]) -> str {
+    made(icons, std.text.join([
+        "import { createElement, forwardRef } from \"react\";",
+        "const icon = (displayName, __html) => Object.assign(forwardRef(({ size = 24, drop, style, ...rest }, ref) => createElement(\"svg\", {",
+        "  $FIXED,",
+        "  ${hidden("rest")},",
+        "  ...rest, ref, style: drop ? { \"--drop\": drop, ...style } : style, dangerouslySetInnerHTML: { __html },",
+        "})), { displayName });",
+    ], "\n"))
+}
+
+priv fn react_types(icons: [Icon]) -> str {
+    let head = "import type { ForwardRefExoticComponent, RefAttributes, SVGProps } from \"react\";\nexport interface IconProps extends Omit<SVGProps<SVGSVGElement>, \"ref\" | \"children\" | \"dangerouslySetInnerHTML\"> {\n$PROPS}\nexport type Icon = ForwardRefExoticComponent<IconProps & RefAttributes<SVGSVGElement>>;"
+    declared(icons, head, "Icon")
+}
+
+/// Vue puts everything that is not in `props` on the `<svg>` by itself.
+priv fn vue(icons: [Icon]) -> str {
+    made(icons, std.text.join([
+        "import { h } from \"vue\";",
+        "const icon = (displayName, innerHTML) => Object.assign(({ size = 24, drop }, { attrs }) => h(\"svg\", {",
+        "  $FIXED,",
+        "  ${hidden("attrs")},",
+        "  ...(drop && { style: { \"--drop\": drop } }), innerHTML,",
+        "}), { displayName, props: [\"size\", \"drop\"] });",
+    ], "\n"))
+}
+
+priv fn vue_types(icons: [Icon]) -> str {
+    let head = "import type { FunctionalComponent, SVGAttributes } from \"vue\";\nexport interface IconProps extends /* @vue-ignore */ Omit<SVGAttributes, \"innerHTML\"> {\n$PROPS}\nexport type Icon = FunctionalComponent<IconProps>;"
+    declared(icons, head, "Icon")
+}
+
+/// The one all Svelte icons are made with. Svelte compiles it in the project that uses it.
+priv fn svelte_base() -> str {
+    std.text.join([
+        "<!-- $NOTE -->",
+        "<script>",
+        "  let { shapes, size = 24, drop, ...rest } = $$props();",
+        "  const named = $$derived(rest[\"aria-label\"] || rest[\"aria-labelledby\"]);",
+        "</script>",
+        "",
+        "<svg xmlns=\"http://www.w3.org/2000/svg\" width={size} height={size} viewBox=\"0 0 24 24\" fill=\"currentColor\" role={named ? \"img\" : undefined} aria-hidden={named ? undefined : \"true\"} {...rest} style:--drop={drop}>{@html shapes}</svg>",
+        "",
+    ], "\n")
+}
+
+priv fn svelte_types(icons: [Icon]) -> str {
+    let head = "import type { Component } from \"svelte\";\nimport type { SVGAttributes } from \"svelte/elements\";\nexport interface IconProps extends Omit<SVGAttributes<SVGSVGElement>, \"children\"> {\n$PROPS}\nexport type Icon = Component<IconProps>;"
+    declared(icons, head, "Icon")
+}
+
+/// Every file of the components. Svelte has one for each icon, in a folder of their own, so that none can be called `Icon`.
+fn components(icons: [Icon]) -> Vec<File> {
+    let files: Vec<File> = [File {
+        path: "dist/svelte/icons/${i.name}.svelte",
+        text: "<script>\n  import Icon from \"../Icon.svelte\";\n  let props = $$props();\n</script>\n\n<Icon {...props} shapes={'${i.themed()}'}/>\n",
+    } for i in icons]
+    let index = std.text.join(["export { default as ${pascal(i.name)} } from \"./icons/${i.name}.svelte\";\n" for i in icons], "")
+    files.push(File { path: "dist/svelte/Icon.svelte", text: svelte_base() })
+    files.push(File { path: "dist/svelte/index.js", text: "// $NOTE\n$index" })
+    files.push(File { path: "dist/svelte/index.d.ts", text: svelte_types(icons) })
+    files.push(File { path: "dist/react.js", text: react(icons) })
+    files.push(File { path: "dist/react.d.ts", text: react_types(icons) })
+    files.push(File { path: "dist/vue.js", text: vue(icons) })
+    files.push(File { path: "dist/vue.d.ts", text: vue_types(icons) })
+    files
+}

@@ -45,9 +45,28 @@ Point your agent at [bloodicons.com/llms.txt](https://bloodicons.com/llms.txt). 
 | | | Blood in its own colour |
 | --- | --- | --- |
 | **[Blood](#quick-start)** | A package with every icon as a value | Yes |
-| **[JavaScript](#javascript)** | A package with every icon as a string, for any framework | Yes |
+| **[React, Vue and Svelte](#react-vue-and-svelte)** | A package with every icon as a component | Yes |
+| **[JavaScript](#javascript)** | The same package, with every icon as a string | Yes |
 | **[Sprite](#sprite)** | One file with every icon in it | Yes |
 | **[SVG files](#svg-files)** | One file for each icon | No |
+
+### React, Vue and Svelte
+
+```sh
+npm install bloodicons
+```
+
+```jsx
+import { Arena } from 'bloodicons/react';
+
+<Arena size={32} drop="#f23652" />
+```
+
+For Vue 3 import from `bloodicons/vue`, and for Svelte 5 from `bloodicons/svelte`. In Vue a number is written `:size="32"`.
+
+It is the `<svg>` itself, so it takes everything an `<svg>` takes, such as a class and a click. It works on the server, types are included, and icons you do not import are left out of your bundle.
+
+Some names are also something in JavaScript, such as `Map` and `Error`. Give those another name: `import { Map as MapIcon }`.
 
 ### JavaScript
 
@@ -86,6 +105,7 @@ These have one colour, because an image cannot see the CSS of your page.
 | | Colour | Size |
 | --- | --- | --- |
 | **Blood** | `color` and `--drop` around the icon | `Icon.Arena.sized(48)` |
+| **React, Vue, Svelte** | `color` around the icon, and `drop` or `--drop` | `size` |
 | **JavaScript** | `color` and `--drop` around the icon | `width` and `height` on the `svg`, in CSS |
 | **Sprite** | `color` and `--drop` on the `svg` or around it | `width` and `height` on the `svg` |
 | **SVG files** | Black | `width` and `height` on the `img` |
@@ -102,6 +122,7 @@ An icon has one name, spelled the way each format needs it:
 | --- | --- |
 | **Gallery** | `drop-off` |
 | **Blood** | `Icon.DropOff` |
+| **React, Vue, Svelte** | `DropOff` |
 | **JavaScript** | `iconDropOff` |
 | **Sprite** | `sprite.svg#drop-off` |
 | **SVG file** | `drop-off.svg` |
@@ -119,7 +140,7 @@ An icon has one name, spelled the way each format needs it:
 
 ## Screen readers
 
-Hide an icon that stands beside a word. When a button has only an icon, name the button.
+The components are hidden from screen readers, unless you give them an `aria-label`. Hide any other icon that stands beside a word. When a button has only an icon, name the button.
 
 ```html
 <span class="icon" aria-hidden="true">…</span> Search

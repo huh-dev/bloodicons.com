@@ -12,6 +12,7 @@ struct Listed {
     tags: Vec<str>,
     svg: str,
     js: str,
+    component: str,
     blood: str,
 }
 
@@ -23,6 +24,7 @@ fn listing(icons: [Icon]) -> str {
         tags: [tag.clone() for tag in i.tags.split(" ") if !tag.is_empty()],
         svg: "$SITE/svg/${i.name}.svg",
         js: js_name(i.name),
+        component: pascal(i.name),
         blood: "Icon.${pascal(i.name)}",
     }) for i in icons]
     "[\n${std.text.join(lines, ",\n")}\n]\n"
