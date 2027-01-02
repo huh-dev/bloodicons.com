@@ -287,8 +287,8 @@ html:has(dialog[open]) { overflow: hidden; }
 .first > span { color: var(--ink); }
 .first i:not(.stamped) { color: var(--red-text); }
 .missed { padding: 20px 22px 12px; color: var(--ink-2); overflow-wrap: anywhere; }
-.missed button { min-height: 44px; margin-right: 24px; color: var(--red-text); text-decoration: underline; text-underline-offset: .28em; }
-.missed button:hover { color: var(--ink); }
+.missed :is(a, button) { display: inline-block; min-height: 44px; margin-right: 24px; line-height: 44px; color: var(--red-text); text-decoration: underline; text-underline-offset: .28em; }
+.missed :is(a, button):hover { color: var(--ink); }
 .search .trouble { margin: 0; padding: 12px 22px; background: var(--ground); }
 .search .trouble:empty { display: none; }
 @media (prefers-reduced-motion: no-preference) {
