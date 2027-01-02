@@ -39,6 +39,7 @@
 <script src="signature.js" defer></script>
 <script src="touch.js" defer></script>
 <script src="motion.js" defer></script>
+<script src="gif.js" defer></script>
 <script src="kept.js" defer></script>
 <script src="icon.js" defer></script>
 <script src="search.js" defer></script>
@@ -694,7 +695,7 @@
 <li><a href="icons/">Horror icons</a></li>
 <li><a href="llms.txt">For AI agents</a></li>
 <li><a href="https://github.com/huh-dev/bloodicons.com" target="_blank" rel="noopener">GitHub</a></li>
-<li><a href="https://github.com/huh-dev/bloodicons.com/issues/new" target="_blank" rel="noopener">Request an icon</a></li>
+<li><a href="https://github.com/huh-dev/bloodicons.com/issues/new?template=icon.yml" target="_blank" rel="noopener">Request an icon</a></li>
 </ul>
 </nav>
 </footer>
@@ -705,7 +706,7 @@
 <button type="button" id="search-shut">close</button>
 </div>
 <ul class="hits" id="hits" aria-label="Found"></ul>
-<div class="missed" id="missed" hidden><p id="missed-what"></p><button type="button" id="missed-meant"></button><button type="button" id="missed-clear">show all icons</button></div>
+<div class="missed" id="missed" hidden><p id="missed-what"></p><button type="button" id="missed-meant"></button><a id="missed-ask" target="_blank" rel="noopener">request this icon</a><button type="button" id="missed-clear">show all icons</button></div>
 <p class="trouble" id="search-trouble" role="alert"></p>
 <p class="said" id="search-said" role="status"></p>
 </dialog>
@@ -802,6 +803,19 @@
 <button type="button" class="file" data-save="png" data-px="1024" aria-label="1024 pixels">1024</button>
 </div>
 <p class="trouble" id="trouble" role="status"></p>
+</div>
+<div class="gifs" id="gifs" hidden>
+<div class="take pngs" role="group" aria-label="download .gif" aria-describedby="gif-moves">
+<span aria-hidden="true">.gif</span>
+<button type="button" class="file" data-gif="128" aria-label="128 pixels, for an emoji">128</button>
+<button type="button" class="file" data-gif="256" aria-label="256 pixels">256</button>
+<button type="button" class="file" data-gif="512" aria-label="512 pixels">512</button>
+</div>
+<div class="timing" role="group" aria-labelledby="gif-behind">
+<span id="gif-behind">behind the .gif</span>
+<div class="either"><button type="button" data-put="behind" value="">nothing</button><button type="button" data-put="behind" value="stage" id="gif-stage"></button></div>
+</div>
+<p class="why" id="gif-moves">a .gif goes on and on, also for people who ask for less motion.</p>
 </div>
 </div>
 <p class="said" id="said-name" role="status"></p>

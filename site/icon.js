@@ -1,6 +1,6 @@
 // An icon opened from the gallery: its settings, the code they give and the files. Uses the helpers of site.js and blood.js.
 // The blood is that of the panel, so its colour changes everywhere.
-const FIRST = { size: 24, line: "currentColor", motion: "", plays: "hover" };
+const FIRST = { size: 24, line: "currentColor", motion: "", plays: "hover", behind: "" };
 // The settings stay when another icon is opened.
 const now = { ...FIRST, name: "", on: "#0a0a0a" };
 const box = $("icon");
@@ -135,9 +135,11 @@ function show() {
     input.setAttribute("aria-valuetext", input.dataset.set === "size" ? `${value} pixels` : value);
   }
   for (const button of within("[data-put]")) button.setAttribute("aria-pressed", seen[button.dataset.put] === button.value);
-  $("reset").disabled = blood.colour === AS_DRAWN.colour && Object.keys(FIRST).every((key) => now[key] === FIRST[key] || (key === "plays" && now.motion !== "signature"));
+  $("reset").disabled = blood.colour === AS_DRAWN.colour && Object.keys(FIRST).every((key) => now[key] === FIRST[key] || (key === "plays" && now.motion !== "signature") || (key === "behind" && !motion));
   $("png-now").textContent = now.size;
   $("png-now").setAttribute("aria-label", `${now.size} pixels`);
+  $("gifs").hidden = !motion;
+  $("gif-stage").textContent = box.querySelector(`[data-put="on"][value="${now.on}"]`).title;
   $("formats").hidden = !!motion;
   $("with-motion").hidden = !motion;
   $("with-motion").textContent = waits(now) ? "moves when somebody points at it, or at the button or link it is in. copied as SVG." : "a moving icon is copied as SVG. a .png stands still.";
@@ -237,35 +239,67 @@ function go(by) {
   writeAddress();
 }
 
+/** Has the browser save a file. */
+function save(url, name) {
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = name;
+  link.click();
+}
+function saveBlob(blob, name) {
+  const url = URL.createObjectURL(blob);
+  save(url, name);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+/** A picture has no text colour to follow, so it takes the one on show. */
+const shownColour = () => getComputedStyle($("stage")).color;
+
+let making = false;
+/** Saves the motion as a GIF. That takes a moment, and what is picked meanwhile does not change it. */
+async function downloadGif(button) {
+  if (making) return;
+  making = true;
+  const px = Number(button.dataset.gif), name = `${now.name}-${px}-${motionWord(now)}.gif`;
+  // Nobody can point at a GIF, so there a signature goes on and on.
+  const text = svgText(now.name, { ...now, plays: "loop", line: now.line === FIRST.line ? shownColour() : now.line });
+  const behind = now.behind && now.on;
+  $("trouble").textContent = "";
+  $("said-name").textContent = "making the GIF";
+  button.style.setProperty("--far", "0%");
+  button.setAttribute("aria-busy", "true");
+  try {
+    saveBlob(await gifOf(text, px, behind, (far) => button.style.setProperty("--far", `${Math.round(far * 100)}%`)), name);
+    $("said-name").textContent = `${name} is ready`;
+  } catch {
+    $("said-name").textContent = "";
+    $("trouble").textContent = "the browser could not make the GIF. try a smaller one.";
+  } finally {
+    making = false;
+    button.removeAttribute("aria-busy");
+  }
+}
+
 /** Saves the icon as a file. `px` is how large a picture is, when that is not the size that was set. */
 function download(kind, px) {
   const size = px || now.size, text = svgText(now.name, { ...now, size, motion: kind === "svg" ? now.motion : "" });
-  const save = (url) => {
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `${now.name}${px ? `-${px}` : ""}${kind === "svg" && moves(now.name, now) ? `-${motionWord(now)}` : ""}.${kind}`;
-    link.click();
-  };
+  const file = `${now.name}${px ? `-${px}` : ""}${kind === "svg" && moves(now.name, now) ? `-${motionWord(now)}` : ""}.${kind}`;
   if (kind === "svg") {
-    const url = URL.createObjectURL(new Blob([text], { type: "image/svg+xml" }));
-    save(url);
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    saveBlob(new Blob([text], { type: "image/svg+xml" }), file);
     return;
   }
   const image = new Image(), canvas = document.createElement("canvas");
   canvas.width = canvas.height = size;
   image.onload = () => {
     canvas.getContext("2d").drawImage(image, 0, 0, size, size);
-    save(canvas.toDataURL("image/png"));
+    save(canvas.toDataURL("image/png"), file);
   };
-  // A picture has no text colour to follow, so it takes the one on show.
-  image.src = `data:image/svg+xml,${encodeURIComponent(text.replaceAll("currentColor", getComputedStyle($("stage")).color))}`;
+  image.src = `data:image/svg+xml,${encodeURIComponent(text.replaceAll("currentColor", shownColour()))}`;
 }
 
 box.addEventListener("click", async (event) => {
   const button = event.target.closest("button");
   if (!button) return;
-  const { put, format, go: by, save, px } = button.dataset;
+  const { put, format, go: by, save: kind, px, gif } = button.dataset;
   if (put) {
     if (put === "drop") setBlood({ colour: button.value });
     else now[put] = button.value;
@@ -280,7 +314,8 @@ box.addEventListener("click", async (event) => {
     // The search and the panel press these too, while this is closed.
     if (box.open) show();
   } else if (by) go(Number(by));
-  else if (save) download(save, Number(px));
+  else if (kind) download(kind, Number(px));
+  else if (gif) downloadGif(button);
   else if (button.id === "hold") {
     paused = !paused;
     showMotions();
